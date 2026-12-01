@@ -7,6 +7,7 @@ interface Props {
   image?: string; // site-relative path to a 1200x630 png
   type?: 'website' | 'article';
   published?: Date;
+  jsonLd?: Record<string, unknown>; // structured data for search engines
 }
 const {
   title = 'what i think',
@@ -14,10 +15,25 @@ const {
   image = '/og.png',
   type = 'website',
   published,
+  jsonLd,
 } = Astro.props;
 const year = new Date().getFullYear();
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
+const author = {
+  '@type': 'Person',
+  name: 'Dhruv Pradeep',
+  url: 'https://www.linkedin.com/in/dhruvprad/',
+  sameAs: ['https://www.linkedin.com/in/dhruvprad/', 'https://x.com/dhruvprad'],
+};
+const schema = jsonLd ?? {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'what i think',
+  url: Astro.site?.href,
+  description,
+  author,
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -56,6 +72,7 @@ const imageUrl = new URL(image, Astro.site).href;
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={imageUrl}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
