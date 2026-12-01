@@ -1,0 +1,9 @@
+---
+import { tagSlug } from '../lib/tags';
+const { tags = [] } = Astro.props as { tags?: string[] };
+---
+{tags.length > 0 && (
+  <ul class="tags" aria-label="tags">
+    {tags.map((t) => <li><a href={`/tags/${tagSlug(t)}/`}>#{tagSlug(t)}</a></li>)}
+  </ul>
+)}

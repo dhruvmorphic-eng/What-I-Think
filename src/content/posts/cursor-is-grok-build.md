@@ -1,6 +1,7 @@
 ---
 title: Cursor Is Grok Build Now. Here's How Elon Got There in 8 Months.
 date: 2026-12-01
+tags: [ai, elon, spacex, cursor]
 summary: from hiring two engineers to owning cursor and putting the grok name on it, in about eight months.
 sources:
   - title: SpaceX gives Cursor a new name and faster interface (9to5Mac)
@@ -31,6 +32,6 @@ So what actually changes? Not much if you're a user. The Cursor desktop app is n
 
 The interesting part: Grok Build is not Grok only. [You can still use models from Anthropic, Google and open-source providers](https://dev.to/paullovelace/cursor-is-now-grok-build-what-the-spacex-rebrand-means-for-developers-15nd). One small thing to note: if your team tags @Cursor in Slack, GitHub, Linear or Jira, that becomes @Build from December 7.
 
-Look at that timeline again. From hiring a few engineers to owning the company and putting his own brand on it, in about eight months. Most companies take that long just to sign a partnership. He just gets things done.
+Look at that timeline again. ==From hiring a few engineers to owning the company and putting his own brand on it, in about eight months.== Most companies take that long just to sign a partnership. He just gets things done.
 
 Such a goated guy, bro.

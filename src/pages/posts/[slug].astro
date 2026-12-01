@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { fmt } from '../../lib/date';
+import Tags from '../../components/Tags.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -23,11 +24,20 @@ const minutes = Math.max(1, Math.round(words / 160));
   type="article"
   published={post.data.date}
 >
+  <div class="progress" aria-hidden="true"></div>
+  <!-- hide the post until the loader has run; skipped for reduced motion -->
+  <script is:inline>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-loading');
+      setTimeout(() => document.documentElement.classList.remove('js-loading'), 2500); // safety net
+    }
+  </script>
   <a class="back" href="/">&larr; all thoughts</a>
 
   <header>
     <h1 class="post-title">{post.data.title}</h1>
     <p class="post-date">[{fmt(post.data.date)}] &middot; by Dhruv Pradeep</p>
+    <Tags tags={post.data.tags} />
     <p class="listen" hidden>
       <button type="button" class="listen-play" aria-label="Listen to this post">&#9654; listen &middot; {minutes} min</button>
       <button type="button" class="listen-stop" aria-label="Stop listening" hidden>&#9632; stop</button>
@@ -37,6 +47,7 @@ const minutes = Math.max(1, Math.round(words / 160));
   <hr>
 
   <article>
+    <p class="loader" aria-hidden="true"><span class="loader-text"></span><span class="cursor"></span></p>
     <div class="post-body">
       <Content />
     </div>
@@ -57,6 +68,40 @@ const minutes = Math.max(1, Math.round(words / 160));
     )}
   </article>
 </Base>
+
+<script>
+  // "> loading thought..." typed out, then the post fades in
+  const root = document.documentElement;
+  if (root.classList.contains('js-loading')) {
+    const out = document.querySelector<HTMLElement>('.loader-text');
+    const text = '> loading thought...';
+    let i = 0;
+    const tick = setInterval(() => {
+      if (out) out.textContent = text.slice(0, ++i);
+      if (i >= text.length) {
+        clearInterval(tick);
+        setTimeout(() => {
+          root.classList.remove('js-loading');
+          document.querySelectorAll('.post-body, .sources').forEach((el) => el.classList.add('reveal'));
+        }, 250);
+      }
+    }, 28);
+  }
+
+  // reading progress bar along the top
+  const bar = document.querySelector<HTMLElement>('.progress');
+  const article = document.querySelector<HTMLElement>('article');
+  const update = () => {
+    if (!bar || !article) return;
+    const start = article.offsetTop;
+    const end = start + article.offsetHeight - window.innerHeight;
+    const p = end <= start ? 1 : Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+    bar.style.transform = `scaleX(${window.scrollY <= 0 ? 0 : p})`;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+</script>
 
 <script>
   // Reads the post aloud with the browser's built-in voice (Web Speech API).

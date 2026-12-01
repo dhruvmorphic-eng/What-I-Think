@@ -27,6 +27,17 @@ const imageUrl = new URL(image, Astro.site).href;
   <title>{title}</title>
   <meta name="description" content={description}>
   <link rel="canonical" href={url}>
+  <link rel="alternate" type="application/rss+xml" title="what i think" href="/rss.xml">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+
+  <!-- apply saved theme before paint, so there's no flash -->
+  <script is:inline>
+    try {
+      const t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
 
   <!-- link previews -->
   <meta property="og:site_name" content="what i think">
@@ -45,6 +56,7 @@ const imageUrl = new URL(image, Astro.site).href;
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={imageUrl}>
+
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -57,6 +69,27 @@ const imageUrl = new URL(image, Astro.site).href;
   <hr>
   <footer>
     <p>&copy; {year} whatithink.blog &middot; written by a human.</p>
+    <span class="footer-links">
+      <a href="/rss.xml">rss</a>
+      <button type="button" class="theme-toggle" aria-label="Switch light or dark mode">dark</button>
+    </span>
   </footer>
+
+  <script>
+    // light/dark toggle; with no saved choice it follows the system setting
+    const root = document.documentElement;
+    const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
+    const sysDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches);
+    const label = () => { if (btn) btn.textContent = isDark() ? 'light' : 'dark'; };
+    btn?.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+      label();
+    });
+    sysDark.addEventListener('change', label);
+    label();
+  </script>
 </body>
 </html>
