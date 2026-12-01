@@ -12,6 +12,9 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 // matches the file names written by scripts/favicons.mjs
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+// rough listening time at a calm speaking pace
+const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 160));
 ---
 <Base
   title={`${post.data.title} · what i think`}
@@ -25,12 +28,18 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
   <header>
     <h1 class="post-title">{post.data.title}</h1>
     <p class="post-date">[{fmt(post.data.date)}] &middot; by Dhruv Pradeep</p>
+    <p class="listen" hidden>
+      <button type="button" class="listen-play" aria-label="Listen to this post">&#9654; listen &middot; {minutes} min</button>
+      <button type="button" class="listen-stop" aria-label="Stop listening" hidden>&#9632; stop</button>
+    </p>
   </header>
 
   <hr>
 
   <article>
-    <Content />
+    <div class="post-body">
+      <Content />
+    </div>
 
     {post.data.sources.length > 0 && (
       <div class="sources">
@@ -48,3 +57,93 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     )}
   </article>
 </Base>
+
+<script>
+  // Reads the post aloud with the browser's built-in voice (Web Speech API).
+  const synth = window.speechSynthesis;
+  const box = document.querySelector<HTMLElement>('.listen');
+  const play = document.querySelector<HTMLButtonElement>('.listen-play');
+  const stop = document.querySelector<HTMLButtonElement>('.listen-stop');
+  const body = document.querySelector<HTMLElement>('.post-body');
+  const title = document.querySelector<HTMLElement>('.post-title');
+
+  if (synth && box && play && stop && body && title) {
+    box.hidden = false;
+    const label = play.textContent ?? '';
+    let state: 'idle' | 'playing' | 'paused' = 'idle';
+    let queue: string[] = [];
+    let index = 0;
+
+    // Prefer natural-sounding English voices when the device has them.
+    const pickVoice = () => {
+      const en = synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith('en'));
+      const prefs = [/natural/i, /premium/i, /enhanced/i, /google us english/i, /samantha/i, /daniel/i, /google uk english male/i];
+      for (const p of prefs) {
+        const v = en.find((x) => p.test(x.name));
+        if (v) return v;
+      }
+      return en.find((v) => v.default) ?? en[0];
+    };
+
+    // Short chunks: some browsers cut off long utterances after ~15s.
+    const chunks = () => {
+      const paras = [title.innerText, ...[...body.querySelectorAll('p, li, h2, h3')].map((el) => (el as HTMLElement).innerText)];
+      return paras
+        .flatMap((p) => p.match(/[^.!?]+[.!?]+["')\]]*|[^.!?]+$/g) ?? [])
+        .map((s) => s.trim())
+        .filter(Boolean);
+    };
+
+    const render = () => {
+      play.textContent = state === 'playing' ? '❚❚ pause' : state === 'paused' ? '▶ resume' : label;
+      play.setAttribute('aria-pressed', String(state === 'playing'));
+      stop.hidden = state === 'idle';
+    };
+
+    const speakNext = () => {
+      if (index >= queue.length) {
+        state = 'idle';
+        render();
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(queue[index]);
+      const voice = pickVoice();
+      if (voice) u.voice = voice;
+      u.lang = voice?.lang ?? 'en-US';
+      u.rate = 1;
+      u.onend = () => {
+        if (state !== 'playing') return;
+        index += 1;
+        speakNext();
+      };
+      synth.speak(u);
+    };
+
+    play.addEventListener('click', () => {
+      if (state === 'idle') {
+        synth.cancel();
+        queue = chunks();
+        index = 0;
+        state = 'playing';
+        speakNext();
+      } else if (state === 'playing') {
+        synth.pause();
+        state = 'paused';
+      } else {
+        synth.resume();
+        state = 'playing';
+      }
+      render();
+    });
+
+    stop.addEventListener('click', () => {
+      state = 'idle';
+      synth.cancel();
+      render();
+    });
+
+    // voices load asynchronously in some browsers
+    synth.getVoices();
+    window.addEventListener('pagehide', () => synth.cancel());
+  }
+</script>
