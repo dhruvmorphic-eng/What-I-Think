@@ -31,3 +31,8 @@ The homepage lists every non-draft post, newest first, automatically.
 
 Each source in a post gets a small colored logo. `npm run build` (and `npm run favicons`) fetches any
 missing ones into `public/favicons/<domain>.webp`. Commit those files along with the post.
+
+## Link previews
+
+Every page has Open Graph + Twitter tags. Images are drawn at build time (`src/og/render.ts`, fonts in
+`src/og/fonts`): `/og.png` for the homepage and `/og/<slug>.png` for each post, using the post title.

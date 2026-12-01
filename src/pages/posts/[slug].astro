@@ -13,7 +13,13 @@ const { Content } = await render(post);
 // matches the file names written by scripts/favicons.mjs
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 ---
-<Base title={`${post.data.title} · what i think`} description={post.data.summary}>
+<Base
+  title={`${post.data.title} · what i think`}
+  description={post.data.summary}
+  image={`/og/${post.id}.png`}
+  type="article"
+  published={post.data.date}
+>
   <a class="back" href="/">&larr; all thoughts</a>
 
   <header>
