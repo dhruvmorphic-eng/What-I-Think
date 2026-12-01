@@ -3,11 +3,14 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "favicons": "node scripts/favicons.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/favicons.mjs",
     "build": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^5.18.2"
+    "astro": "^5.18.2",
+    "sharp": "^0.34.5"
   }
 }

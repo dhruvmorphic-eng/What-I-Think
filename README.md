@@ -26,3 +26,8 @@ The homepage lists every non-draft post, newest first, automatically.
 
 - `npm run dev` runs a local preview at http://localhost:4321
 - `npm run build` builds the static site into `dist/`
+
+## Source favicons
+
+Each source in a post gets a small colored logo. `npm run build` (and `npm run favicons`) fetches any
+missing ones into `public/favicons/<domain>.webp`. Commit those files along with the post.

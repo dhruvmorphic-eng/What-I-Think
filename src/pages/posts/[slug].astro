@@ -10,6 +10,8 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+// matches the file names written by scripts/favicons.mjs
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 ---
 <Base title={`${post.data.title} · what i think`} description={post.data.summary}>
   <a class="back" href="/">&larr; all thoughts</a>
@@ -29,7 +31,11 @@ const { Content } = await render(post);
         <strong>sources</strong>
         <ol>
           {post.data.sources.map((s) => (
-            <li><a href={s.url} target="_blank" rel="noopener">{s.title}</a></li>
+            <li>
+              <a href={s.url} target="_blank" rel="noopener">
+                <img class="favicon" src={`/favicons/${host(s.url)}.webp`} width="16" height="16" alt="" onerror="this.remove()" /><span>{s.title}</span>
+              </a>
+            </li>
           ))}
         </ol>
       </div>

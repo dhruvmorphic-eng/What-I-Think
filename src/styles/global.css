@@ -38,5 +38,11 @@ h1, h2 { font-size: 15px; font-weight: 600; margin: 0; }
 article p { margin: 0 0 16px; }
 .sources { font-size: 13px; }
 .sources ol { padding-left: 20px; margin: 4px 0 0; }
+.sources li { margin-bottom: 4px; }
+.sources .favicon { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; border-radius: 3px; }
+.sources a { text-decoration: none; }
+.sources a span { text-decoration: underline; }
+.sources a:hover span { text-decoration: none; }
+.sources a:hover .favicon { background: #fff; }
 
 footer { font-size: 13px; }
