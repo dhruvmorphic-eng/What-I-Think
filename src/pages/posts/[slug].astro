@@ -26,7 +26,7 @@ const jsonLd = {
   url: new URL(`/posts/${post.id}/`, site).href,
   image: new URL(`/og/${post.id}.png`, site).href,
   keywords: post.data.tags.join(', '),
-  author: { '@type': 'Person', name: 'Dhruv Pradeep', url: 'https://www.linkedin.com/in/dhruvprad/' },
+  author: { '@type': 'Person', name: 'Dhruv Pradeep', url: 'https://dhruvpradeep.in/' },
   publisher: { '@type': 'Person', name: 'Dhruv Pradeep' },
   mainEntityOfPage: new URL(`/posts/${post.id}/`, site).href,
   citation: post.data.sources.map((s) => s.url),
