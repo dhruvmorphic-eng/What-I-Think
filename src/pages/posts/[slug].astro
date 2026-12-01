@@ -74,18 +74,17 @@ const minutes = Math.max(1, Math.round(words / 160));
     let queue: string[] = [];
     let index = 0;
 
-    // A calm, soothing male voice. Browsers don't expose gender, so we go by
+    // A simple, plain female voice. Browsers don't expose gender, so we go by
     // known voice names, best first (Edge/Windows, Apple, Chrome), then fall back
-    // to any English voice that isn't a known female or novelty voice.
-    const MALE = [
-      /andrew.*natural/i, /brian.*natural/i, /guy.*natural/i, /ryan.*natural/i, /christopher/i,
-      /^evan/i, /^nathan/i, /^aaron/i, /^arthur/i, /^daniel/i, /google uk english male/i,
-      /^oliver/i, /^rishi/i, /^alex$/i, /^tom/i, /^albert/i,
+    // to any English voice that isn't a known male or novelty voice.
+    const FEMALE = [
+      /aria.*natural/i, /jenny.*natural/i, /^samantha/i, /^ava/i, /^allison/i,
+      /google us english/i, /zira/i, /^susan/i, /^victoria/i, /google uk english female/i, /^karen/i,
     ];
-    const NOT = /samantha|karen|moira|tessa|kathy|flo|sandy|shelley|grandma|victoria|zira|aria|jenny|susan|hazel|ava|allison|zoe|serena|fiona|female|google us english|bad news|good news|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|fred|ralph|eddy|reed|rocko|grandpa/i;
+    const NOT = /andrew|brian|guy|ryan|christopher|davis|mark|david|evan|nathan|aaron|arthur|daniel|oliver|rishi|alex|tom|albert|fred|ralph|eddy|reed|rocko|grandpa|grandma|male|bad news|good news|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior/i;
     const pickVoice = () => {
       const en = synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith('en'));
-      for (const p of MALE) {
+      for (const p of FEMALE) {
         const v = en.find((x) => p.test(x.name));
         if (v) return v;
       }
@@ -117,9 +116,9 @@ const minutes = Math.max(1, Math.round(words / 160));
       const voice = pickVoice();
       if (voice) u.voice = voice;
       u.lang = voice?.lang ?? 'en-US';
-      // a little slower and lower for a calmer read
-      u.rate = 0.92;
-      u.pitch = 0.9;
+      // plain, natural read
+      u.rate = 1;
+      u.pitch = 1;
       u.onend = () => {
         if (state !== 'playing') return;
         index += 1;
