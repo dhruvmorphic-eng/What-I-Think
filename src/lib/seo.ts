@@ -1,0 +1,40 @@
+// Shared structured-data pieces (schema.org), so search engines and AI answer
+// engines see one consistent author, site and blog across every page.
+export const SITE = 'https://whatithink.blog/';
+export const SITE_NAME = 'what i think';
+export const PERSON_ID = 'https://dhruvpradeep.in/#person';
+export const WEBSITE_ID = `${SITE}#website`;
+export const BLOG_ID = `${SITE}#blog`;
+
+export const person = {
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: 'Dhruv Pradeep',
+  url: 'https://dhruvpradeep.in/',
+  jobTitle: 'Co-founder & CEO, Cnvrted',
+  sameAs: [
+    'https://dhruvpradeep.in/',
+    'https://www.linkedin.com/in/dhruvprad/',
+    'https://x.com/dhruvprad',
+    SITE,
+  ],
+};
+
+export const website = {
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  name: SITE_NAME,
+  alternateName: ['whatithink.blog', 'What I Think'],
+  url: SITE,
+  inLanguage: 'en',
+  description: 'Quick, sourced takes on AI, tech and the news everyone is talking about, by Dhruv Pradeep.',
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': PERSON_ID },
+};
+
+export const graph = (...nodes: Record<string, unknown>[]) => ({
+  '@context': 'https://schema.org',
+  '@graph': [website, person, ...nodes],
+});
+
+export const wordCount = (body = '') => body.split(/\s+/).filter(Boolean).length;

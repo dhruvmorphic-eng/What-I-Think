@@ -4,11 +4,33 @@ import Base from '../layouts/Base.astro';
 import { fmt } from '../lib/date';
 import Tags from '../components/Tags.astro';
 import SourceIcons from '../components/SourceIcons.astro';
+import { graph, PERSON_ID, WEBSITE_ID, BLOG_ID, SITE } from '../lib/seo';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// the homepage is the blog: list every post for search and answer engines
+const jsonLd = graph({
+  '@type': 'Blog',
+  '@id': BLOG_ID,
+  name: 'what i think',
+  url: SITE,
+  description: 'Quick, sourced takes on AI, tech and whatever the world is talking about.',
+  inLanguage: 'en',
+  author: { '@id': PERSON_ID },
+  publisher: { '@id': PERSON_ID },
+  isPartOf: { '@id': WEBSITE_ID },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    '@id': `${SITE}posts/${p.id}/#post`,
+    headline: p.data.title,
+    description: p.data.summary,
+    datePublished: p.data.date.toISOString(),
+    url: `${SITE}posts/${p.id}/`,
+    author: { '@id': PERSON_ID },
+  })),
+});
 ---
-<Base>
+<Base jsonLd={jsonLd}>
   <!-- [block: header] -->
   <header>
     <h1 class="site-title">what i think_</h1>
@@ -35,7 +57,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
     <ul class="posts">
       {posts.map((p) => (
         <li class="post">
-          <span class="meta">[{fmt(p.data.date)}] <a href={`/posts/${p.id}/`}>{p.data.title}</a></span>
+          <span class="meta">[<time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>] <a href={`/posts/${p.id}/`}>{p.data.title}</a></span>
           <p>{p.data.summary}</p>
           <SourceIcons sources={p.data.sources} href={`/posts/${p.id}/`} />
           <Tags tags={p.data.tags} />

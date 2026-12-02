@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { fmt } from '../../lib/date';
 import Tags from '../../components/Tags.astro';
+import { graph, PERSON_ID, WEBSITE_ID, BLOG_ID, wordCount } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -17,20 +18,30 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 160));
 const site = Astro.site!;
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: post.data.title,
-  description: post.data.summary,
-  datePublished: post.data.date.toISOString(),
-  url: new URL(`/posts/${post.id}/`, site).href,
-  image: new URL(`/og/${post.id}.png`, site).href,
-  keywords: post.data.tags.join(', '),
-  author: { '@type': 'Person', name: 'Dhruv Pradeep', url: 'https://dhruvpradeep.in/' },
-  publisher: { '@type': 'Person', name: 'Dhruv Pradeep' },
-  mainEntityOfPage: new URL(`/posts/${post.id}/`, site).href,
-  citation: post.data.sources.map((s) => s.url),
-};
+const url = new URL(`/posts/${post.id}/`, site).href;
+const jsonLd = graph(
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#post`,
+    headline: post.data.title,
+    description: post.data.summary,
+    datePublished: post.data.date.toISOString(),
+    dateModified: post.data.date.toISOString(),
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    image: { '@type': 'ImageObject', url: new URL(`/og/${post.id}.png`, site).href, width: 1200, height: 630 },
+    keywords: post.data.tags,
+    articleSection: post.data.tags[0],
+    inLanguage: 'en',
+    wordCount: wordCount(post.body),
+    timeRequired: `PT${minutes}M`,
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    isPartOf: { '@id': BLOG_ID },
+    citation: post.data.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
+  },
+  { '@type': 'Blog', '@id': BLOG_ID, name: 'what i think', url: site.href, isPartOf: { '@id': WEBSITE_ID } },
+);
 ---
 <Base
   title={`${post.data.title} · what i think`}
@@ -38,6 +49,7 @@ const jsonLd = {
   image={`/og/${post.id}.png`}
   type="article"
   published={post.data.date}
+  tags={post.data.tags}
   jsonLd={jsonLd}
 >
   <div class="progress" aria-hidden="true"></div>
@@ -52,7 +64,7 @@ const jsonLd = {
 
   <header>
     <h1 class="post-title">{post.data.title}</h1>
-    <p class="post-date">[{fmt(post.data.date)}] &middot; by Dhruv Pradeep</p>
+    <p class="post-date">[<time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>] &middot; by <a rel="author" href="https://dhruvpradeep.in/">Dhruv Pradeep</a></p>
     <Tags tags={post.data.tags} />
     <p class="listen" hidden>
       <button type="button" class="listen-play" aria-label="Listen to this post">&#9654; listen &middot; {minutes} min</button>

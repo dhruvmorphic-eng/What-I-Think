@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 const { tag } = Astro.params;
 const { posts } = Astro.props;
 ---
-<Base title={`#${tag} · what i think`} description={`every take tagged #${tag}.`}>
+<Base title={`#${tag} · what i think`} description={`every take tagged #${tag}.`} noindex>
   <a class="back" href="/">&larr; all thoughts</a>
   <h1 class="tag-page-title">#{tag}</h1>
   <p class="post-date">{posts.length} {posts.length === 1 ? 'thought' : 'thoughts'}</p>
@@ -29,7 +29,7 @@ const { posts } = Astro.props;
   <ul class="posts">
     {posts.map((p) => (
       <li class="post">
-        <span class="meta">[{fmt(p.data.date)}] <a href={`/posts/${p.id}/`}>{p.data.title}</a></span>
+        <span class="meta">[<time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>] <a href={`/posts/${p.id}/`}>{p.data.title}</a></span>
         <p>{p.data.summary}</p>
           <SourceIcons sources={p.data.sources} href={`/posts/${p.id}/`} />
         <Tags tags={p.data.tags} />
