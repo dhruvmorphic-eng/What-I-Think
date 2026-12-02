@@ -8,9 +8,9 @@ export async function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
-export const GET: APIRoute = ({ props }) => {
+export const GET: APIRoute = async ({ props }) => {
   const { post } = props as { post: Awaited<ReturnType<typeof getCollection<'posts'>>>[number] };
-  return new Response(new Uint8Array(postImage(post.data.title, fmt(post.data.date))), {
+  return new Response(new Uint8Array(await postImage(post.data.title, fmt(post.data.date), post.data.sources)), {
     headers: { 'Content-Type': 'image/png' },
   });
 };

@@ -2,6 +2,8 @@
 // Uses the bundled font files so output is identical locally and on Vercel.
 import { Resvg } from '@resvg/resvg-js';
 import path from 'node:path';
+import fs from 'node:fs';
+import sharp from 'sharp';
 
 const W = 1200;
 const H = 630;
@@ -44,17 +46,52 @@ function png(svg: string): Buffer {
   return r.render().asPng();
 }
 
-export function postImage(title: string, date: string): Buffer {
-  // pick the largest size that fits in 4 lines
+// same overlapping favicon stack as the post list, drawn into the image
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+async function sourceStack(sources: { url: string }[], cy: number): Promise<string> {
+  const hosts = [...new Set(sources.map((s) => host(s.url)))];
+  if (!hosts.length) return '';
+  const MAX = 8, R = 22, STEP = 34, ICON = 26;
+  const icons: string[] = [];
+  for (const h of hosts.slice(0, MAX)) {
+    const file = path.join(process.cwd(), 'public/favicons', `${h}.webp`);
+    if (!fs.existsSync(file)) continue;
+    const png = await sharp(file).resize(64, 64).png().toBuffer();
+    icons.push(`data:image/png;base64,${png.toString('base64')}`);
+  }
+  const more = hosts.length - Math.min(hosts.length, MAX);
+  const count = icons.length + (more > 0 ? 1 : 0);
+  let x = PAD + R + STEP * (count - 1);
+  let out = '';
+  // draw right to left so the first icon sits on top
+  if (more > 0) {
+    out += `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff" stroke="#000" stroke-width="2"/>
+      <text x="${x}" y="${cy + 7}" text-anchor="middle" font-family="Fira Code" font-weight="700" font-size="19" fill="#000">+${more}</text>`;
+    x -= STEP;
+  }
+  for (let i = icons.length - 1; i >= 0; i--, x -= STEP) {
+    out += `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff" stroke="#000" stroke-width="2"/>
+      <image href="${icons[i]}" x="${x - ICON / 2}" y="${cy - ICON / 2}" width="${ICON}" height="${ICON}"/>`;
+  }
+  const n = sources.length;
+  const tx = PAD + R * 2 + STEP * (count - 1) + 18;
+  out += `<text x="${tx}" y="${cy + 9}" font-family="Fira Code" font-size="26" fill="#000" text-decoration="underline">${n} ${n === 1 ? 'source' : 'sources'}</text>`;
+  return out;
+}
+
+export async function postImage(title: string, date: string, sources: { url: string }[] = []): Promise<Buffer> {
+  const stack = await sourceStack(sources, H - 152);
+  const maxLines = stack ? 3 : 4;
+  // pick the largest size that fits
   const usable = W - PAD * 2;
   let size = 64;
   let lines = wrap(title, Math.floor(usable / (size * 0.6)));
-  while (lines.length > 4 && size > 40) {
+  while (lines.length > maxLines && size > 36) {
     size -= 4;
     lines = wrap(title, Math.floor(usable / (size * 0.6)));
   }
   const lh = Math.round(size * 1.25);
-  const top = 200 + size;
+  const top = (stack ? 186 : 200) + size;
   const titleSvg = lines
     .map((l, i) => `<text x="${PAD}" y="${top + i * lh}" font-family="Fira Code" font-weight="700" font-size="${size}" fill="#000">${esc(l)}</text>`)
     .join('');
@@ -65,6 +102,7 @@ export function postImage(title: string, date: string): Buffer {
   ${badge}
   ${dashed(160)}
   ${titleSvg}
+  ${stack}
   ${dashed(H - 110)}
   <text x="${PAD}" y="${H - 55}" font-family="Fira Code" font-size="28" fill="#000">[${esc(date)}] · by Dhruv Pradeep</text>
   <text x="${W - PAD}" y="${H - 55}" text-anchor="end" font-family="Fira Code" font-size="28" fill="#000">whatithink.blog</text>

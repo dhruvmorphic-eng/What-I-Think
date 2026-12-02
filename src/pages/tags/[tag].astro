@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Tags from '../../components/Tags.astro';
+import SourceIcons from '../../components/SourceIcons.astro';
 import { fmt } from '../../lib/date';
 import { tagSlug } from '../../lib/tags';
 
@@ -30,6 +31,7 @@ const { posts } = Astro.props;
       <li class="post">
         <span class="meta">[{fmt(p.data.date)}] <a href={`/posts/${p.id}/`}>{p.data.title}</a></span>
         <p>{p.data.summary}</p>
+          <SourceIcons sources={p.data.sources} href={`/posts/${p.id}/`} />
         <Tags tags={p.data.tags} />
       </li>
     ))}

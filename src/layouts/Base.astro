@@ -19,7 +19,8 @@ const {
 } = Astro.props;
 const year = new Date().getFullYear();
 const url = new URL(Astro.url.pathname, Astro.site).href;
-const imageUrl = new URL(image, Astro.site).href;
+// bump v when the preview design changes, so apps fetch the new image
+const imageUrl = `${new URL(image, Astro.site).href}?v=2`;
 const author = {
   '@type': 'Person',
   name: 'Dhruv Pradeep',
@@ -44,16 +45,7 @@ const schema = jsonLd ?? {
   <meta name="description" content={description}>
   <link rel="canonical" href={url}>
   <link rel="alternate" type="application/rss+xml" title="what i think" href="/rss.xml">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
-
-  <!-- apply saved theme before paint, so there's no flash -->
-  <script is:inline>
-    try {
-      const t = localStorage.getItem('theme');
-      if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
-    } catch {}
-  </script>
+  <meta name="theme-color" content="#ffffff">
 
   <!-- link previews -->
   <meta property="og:site_name" content="what i think">
@@ -88,25 +80,8 @@ const schema = jsonLd ?? {
     <p>&copy; {year} whatithink.blog &middot; written by a human.</p>
     <span class="footer-links">
       <a href="/rss.xml">rss</a>
-      <button type="button" class="theme-toggle" aria-label="Switch light or dark mode">dark</button>
     </span>
   </footer>
 
-  <script>
-    // light/dark toggle; with no saved choice it follows the system setting
-    const root = document.documentElement;
-    const btn = document.querySelector<HTMLButtonElement>('.theme-toggle');
-    const sysDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches);
-    const label = () => { if (btn) btn.textContent = isDark() ? 'light' : 'dark'; };
-    btn?.addEventListener('click', () => {
-      const next = isDark() ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try { localStorage.setItem('theme', next); } catch {}
-      label();
-    });
-    sysDark.addEventListener('change', label);
-    label();
-  </script>
 </body>
 </html>

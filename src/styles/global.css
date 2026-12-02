@@ -8,16 +8,6 @@
   --head-font: "VT323", ui-monospace, monospace; /* swap to try another display face */
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b0b0b; --fg: #eaeaea; --link: #8ab4ff; --mark-bg: #eaeaea; --mark-fg: #0b0b0b;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b0b0b; --fg: #eaeaea; --link: #8ab4ff; --mark-bg: #eaeaea; --mark-fg: #0b0b0b;
-  color-scheme: dark;
-}
 
 /* ---------- base ---------- */
 * { box-sizing: border-box; }
@@ -107,5 +97,21 @@ article p { margin: 0 0 16px; }
 footer { font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
 footer p { margin: 0; }
 .footer-links { display: flex; gap: 12px; }
-.theme-toggle { font: inherit; font-size: 13px; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
-.theme-toggle:hover { background: var(--fg); color: var(--bg); text-decoration: none; }
+
+/* ---------- source favicon stack (post list) ---------- */
+.src-stack { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 0; font-size: 12px; text-decoration: none; }
+.src-stack:hover { background: none; color: var(--fg); }
+.src-icons { display: inline-flex; padding-left: 5px; }
+.src-icon {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; margin-left: -5px; background: #fff;
+  border: 1px solid var(--fg); border-radius: 50%;
+  transition: margin .2s ease, transform .2s ease;
+}
+.src-icon img { width: 14px; height: 14px; border-radius: 3px; }
+.src-more { font-size: 10px; font-weight: 600; }
+.src-stack:hover .src-icon { margin-left: 2px; }
+.src-stack:hover .src-icon:hover { transform: translateY(-3px); }
+.src-count { text-decoration: underline; text-underline-offset: 2px; }
+.src-stack:hover .src-count { background: var(--fg); color: var(--bg); text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .src-icon { transition: none; } }
