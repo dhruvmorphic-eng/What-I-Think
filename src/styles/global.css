@@ -115,3 +115,5 @@ footer p { margin: 0; }
 .src-count { text-decoration: underline; text-underline-offset: 2px; }
 .src-stack:hover .src-count { background: var(--fg); color: var(--bg); text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .src-icon { transition: none; } }
+.post-body img { display: block; max-width: 100%; height: auto; border: 1px solid var(--fg); margin: 8px 0 16px; }
+.post-body a:has(img):hover { background: none; }

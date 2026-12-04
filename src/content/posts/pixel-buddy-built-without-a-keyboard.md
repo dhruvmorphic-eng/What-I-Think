@@ -36,6 +36,8 @@ It was honestly the most fun I've had making something in a while. It felt like 
 
 It's free and open source (MIT). Anyone can use it, change it, or build on it.
 
+[![The Pixel Buddy README on GitHub](/images/pixel-buddy-readme.webp)](https://github.com/dhruvmorphic-eng/claude-buddy)
+
 ```
 claude plugin install pixel-buddy --marketplace dhruvmorphic-eng/claude-buddy
 ```
