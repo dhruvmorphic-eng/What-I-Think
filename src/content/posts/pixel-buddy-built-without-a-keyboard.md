@@ -1,0 +1,45 @@
+---
+title: I Built a Claude Code Plugin Without Touching My Keyboard
+date: 2026-12-04
+tags: [claude, vibe-coding, open-source]
+summary: a tiny orange pixel buddy for claude code, built by just talking to claude with wispr flow. free, open source, and anyone can use it.
+sources:
+  - title: Pixel Buddy on GitHub (dhruvmorphic-eng/claude-buddy)
+    url: https://github.com/dhruvmorphic-eng/claude-buddy
+---
+
+I kept switching tabs while Claude Code worked, then coming back to find it stuck on a permission prompt, waiting for me. Annoying.
+
+So I built it a little buddy.
+
+## What it is
+
+Pixel Buddy is a tiny orange pixel guy that lives in Claude Code. He sits above your prompt and shows what Claude is up to, with silly words like "Flibbertigibbeting…" and "Moonwalking…". He hops when Claude needs your OK and sparkles when it's done. While Claude works, he floats over whatever app you're in, so you know when to go back. There's also a little pixel battery for your 5-hour limit, plus soft 8-bit chirps.
+
+## How I built it
+
+I didn't write the code. I didn't even type.
+
+I just talked. I used Wispr Flow to dictate everything to Claude Code: "make him hop when Claude needs me", "this looks bad, make it simpler", "push it". Claude wrote the plugin, the Mac version, the Windows version, the README and the icon, and even made the launch video and its music in code.
+
+My job was taste. Saying what felt off, what looked cheap, what to cut. A lot of my messages were just "nah, not good, forget it". That's still building.
+
+It was honestly the most fun I've had making something in a while. It felt like building with a friend who never gets tired.
+
+## What I learned
+
+- You don't need to write code to ship something real. You need to know what good looks like and keep saying no until you get there.
+- Voice is faster than typing for this. You say things the way you'd say them to a person.
+- Small and fun beats big and serious. This took one long session, not weeks.
+
+## Use it
+
+It's free and open source (MIT). Anyone can use it, change it, or build on it.
+
+```
+claude plugin install pixel-buddy --marketplace dhruvmorphic-eng/claude-buddy
+```
+
+It works in Claude Code on Mac and Windows. It's a community project and isn't affiliated with Anthropic.
+
+If you try it, tell me what he should say while Claude works.
