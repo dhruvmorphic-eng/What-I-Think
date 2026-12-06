@@ -11,7 +11,7 @@ const posts = defineCollection({
     updatedDate: z.coerce.date().optional(),
     summary: z.string(),
     sources: z
-      .array(z.object({ title: z.string(), url: z.string().url() }))
+      .array(z.object({ title: z.string(), url: z.url() }))
       .default([]),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
