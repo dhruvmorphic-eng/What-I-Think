@@ -32,7 +32,16 @@ for (const [file, html] of content) {
   const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.length, 1, `${route}: one schema graph`);
   const graph = JSON.parse(scripts[0][1])['@graph'];
-  assert.ok(graph.some((node) => node['@type'] === 'Person'), `${route}: author entity`);
+  const author = graph.find((node) => node['@type'] === 'Person');
+  assert.ok(author, `${route}: author entity`);
+  assert.equal(author.name, 'Dhruv Pradeep');
+  assert.equal(author.url, `${site}/about/`, `${route}: author points to local profile`);
+  if (route === '/about/') {
+    const profile = graph.find((node) => node['@type'] === 'ProfilePage');
+    assert.equal(profile?.mainEntity['@id'], author['@id'], 'profile identifies the article author');
+    assert.match(html, /<h1\b[^>]*>Dhruv Pradeep<\/h1>/, 'profile has a visible author heading');
+    assert.ok(profile.hasPart.every((post) => post.author['@id'] === author['@id']), 'profile links the author’s writing');
+  }
   if (route.startsWith('/posts/')) {
     const article = graph.find((node) => node['@type'] === 'BlogPosting');
     assert.equal(article.url, url);

@@ -3,6 +3,7 @@
 export const SITE = 'https://whatithink.blog/';
 export const SITE_NAME = 'what i think';
 export const PERSON_ID = 'https://dhruvpradeep.in/#person';
+export const AUTHOR_URL = `${SITE}about/`;
 export const WEBSITE_ID = `${SITE}#website`;
 export const BLOG_ID = `${SITE}#blog`;
 
@@ -10,7 +11,9 @@ export const person = {
   '@type': 'Person',
   '@id': PERSON_ID,
   name: 'Dhruv Pradeep',
-  url: 'https://dhruvpradeep.in/',
+  url: AUTHOR_URL,
+  mainEntityOfPage: { '@id': AUTHOR_URL },
+  description: 'Dhruv Pradeep is the author of what i think, a personal blog about AI, technology and the news, and co-founder and CEO of Cnvrted.',
   jobTitle: 'Co-founder & CEO, Cnvrted',
   sameAs: [
     'https://dhruvpradeep.in/',

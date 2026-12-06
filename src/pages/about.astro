@@ -1,24 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { graph, breadcrumbs, SITE, PERSON_ID, WEBSITE_ID } from '../lib/seo';
 const url = `${SITE}about/`;
 const description = 'About Dhruv Pradeep and what i think: personal writing on AI, technology and the news, with links to the sources behind each post.';
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 5);
 const jsonLd = graph(breadcrumbs([{ name: 'what i think', url: SITE }, { name: 'About', url }]), {
-  '@type': 'AboutPage', '@id': url, url, name: 'About Dhruv Pradeep and what i think', description,
+  '@type': 'ProfilePage', '@id': url, url, name: 'Dhruv Pradeep — author of what i think', description,
   mainEntity: { '@id': PERSON_ID }, isPartOf: { '@id': WEBSITE_ID },
+  hasPart: posts.map((post) => ({
+    '@type': 'BlogPosting', '@id': `${SITE}posts/${post.id}/#post`,
+    headline: post.data.title, url: `${SITE}posts/${post.id}/`,
+    datePublished: post.data.date.toISOString(), author: { '@id': PERSON_ID },
+  })),
 });
 ---
-<Base title="About Dhruv Pradeep · what i think" description={description} jsonLd={jsonLd}>
+<Base title="Dhruv Pradeep — Author & Cnvrted Co-founder | What I Think" description={description} jsonLd={jsonLd}>
   <main id="main-content" class="prose">
     <a class="back" href="/">&larr; all thoughts</a>
-    <h1 class="post-title">about what i think</h1>
+    <h1 class="post-title">Dhruv Pradeep</h1>
     <p>I’m Dhruv Pradeep, co-founder and CEO of Cnvrted. This is my personal blog: quick takes on AI, tech and whatever the world is talking about.</p>
     <h2>what you’ll find here</h2>
     <p>Some posts explain an idea; others offer an opinion on the news or describe something I built. Read the <a href="/">latest thoughts</a> or <a href="/topics/">browse by topic</a>.</p>
+    <p>I write about <a href="/tags/ai/">artificial intelligence</a>, <a href="/tags/ai-safety/">AI safety</a>, <a href="/tags/claude/">building with Claude Code</a> and <a href="/tags/politics/">politics and representation</a>. My first-hand projects include <a href="/posts/pixel-buddy-built-without-a-keyboard/">Pixel Buddy, an open-source Claude Code plugin I built using voice</a>.</p>
+    <h2>recent writing by Dhruv Pradeep</h2>
+    <ul>{posts.map((post) => <li><a href={`/posts/${post.id}/`}>{post.data.title}</a><p>{post.data.summary}</p></li>)}</ul>
     <h2>sources and personal views</h2>
     <p>Posts link to the reporting, research or projects they discuss. The sources section makes those links easy to find. My opinions and predictions are personal views; follow the original sources for their evidence and context.</p>
     <h2>dates and corrections</h2>
-    <p>The publication date appears beneath each title. When an article has a recorded update, an updated date appears alongside it. Found a mistake? <a href="https://github.com/dhruvmorphic-eng/What-I-Think/issues">Open an issue on the blog’s repository</a> with the post URL, the passage and a supporting source.</p>
+    <p>The publication date appears beneath each title. When an article has a recorded update, an updated date appears alongside it. Found a mistake? <a href="https://x.com/dhruvprad">Contact me on X</a> with the post URL, the passage and a supporting source.</p>
     <h2>find me elsewhere</h2>
     <ul>
       <li><a rel="me" href="https://dhruvpradeep.in/">my personal website</a></li>
