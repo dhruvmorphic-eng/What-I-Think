@@ -1,9 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { sourceIcon } from '../../lib/source-icon';
 import Base from '../../layouts/Base.astro';
 import { fmt } from '../../lib/date';
+import { tagSlug } from '../../lib/tags';
 import Tags from '../../components/Tags.astro';
-import { graph, PERSON_ID, WEBSITE_ID, BLOG_ID, wordCount } from '../../lib/seo';
+import { graph, PERSON_ID, WEBSITE_ID, BLOG_ID, wordCount, breadcrumbs } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -11,7 +13,14 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const toc = headings.filter((heading) => heading.depth === 2);
+const related = (await getCollection('posts', ({ data }) => !data.draft))
+  .filter((candidate) => candidate.id !== post.id)
+  .map((candidate) => ({ post: candidate, score: candidate.data.tags.filter((tag) => post.data.tags.map(tagSlug).includes(tagSlug(tag))).length }))
+  .filter((candidate) => candidate.score > 0)
+  .sort((a, b) => b.score - a.score || b.post.data.date.valueOf() - a.post.data.date.valueOf() || a.post.id.localeCompare(b.post.id))
+  .slice(0, 3).map((candidate) => candidate.post);
 // matches the file names written by scripts/favicons.mjs
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 // rough listening time at a calm speaking pace
@@ -20,13 +29,14 @@ const minutes = Math.max(1, Math.round(words / 160));
 const site = Astro.site!;
 const url = new URL(`/posts/${post.id}/`, site).href;
 const jsonLd = graph(
+  breadcrumbs([{ name: 'what i think', url: site.href }, { name: post.data.title, url }]),
   {
     '@type': 'BlogPosting',
     '@id': `${url}#post`,
     headline: post.data.title,
     description: post.data.summary,
     datePublished: post.data.date.toISOString(),
-    dateModified: post.data.date.toISOString(),
+    dateModified: (post.data.updatedDate ?? post.data.date).toISOString(),
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     image: { '@type': 'ImageObject', url: new URL(`/og/${post.id}.png`, site).href, width: 1200, height: 630 },
@@ -49,22 +59,18 @@ const jsonLd = graph(
   image={`/og/${post.id}.png`}
   type="article"
   published={post.data.date}
+  modified={post.data.updatedDate ?? post.data.date}
   tags={post.data.tags}
   jsonLd={jsonLd}
 >
   <div class="progress" aria-hidden="true"></div>
-  <!-- hide the post until the loader has run; skipped for reduced motion -->
-  <script is:inline>
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-loading');
-      setTimeout(() => document.documentElement.classList.remove('js-loading'), 2500); // safety net
-    }
-  </script>
-  <a class="back" href="/">&larr; all thoughts</a>
+  <main id="main-content">
+  <nav aria-label="Breadcrumb"><a class="back" href="/">&larr; all thoughts</a> / <span>thought</span></nav>
 
   <header>
     <h1 class="post-title">{post.data.title}</h1>
     <p class="post-date">[<time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>] &middot; by <a rel="author" href="https://dhruvpradeep.in/">Dhruv Pradeep</a></p>
+    {post.data.updatedDate && <p class="post-date">updated <time datetime={post.data.updatedDate.toISOString()}>{fmt(post.data.updatedDate)}</time></p>}
     <Tags tags={post.data.tags} />
     <p class="listen" hidden>
       <button type="button" class="listen-play" aria-label="Listen to this post">&#9654; listen &middot; {minutes} min</button>
@@ -75,19 +81,23 @@ const jsonLd = graph(
   <hr>
 
   <article>
-    <p class="loader" aria-hidden="true"><span class="loader-text"></span><span class="cursor"></span></p>
+    <p class="post-summary">{post.data.summary}</p>
+    {toc.length >= 3 && <nav class="toc" aria-label="On this page">
+      <h2>on this page</h2>
+      <ul>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+    </nav>}
     <div class="post-body">
       <Content />
     </div>
 
     {post.data.sources.length > 0 && (
       <div class="sources" id="sources">
-        <strong>sources</strong>
+        <h2>sources</h2>
         <ol>
           {post.data.sources.map((s) => (
             <li>
               <a href={s.url} target="_blank" rel="noopener">
-                <img class="favicon" src={`/favicons/${host(s.url)}.webp`} width="16" height="16" alt="" onerror="this.remove()" /><span>{s.title}</span>
+                <img class="favicon" src={sourceIcon(host(s.url))} width="16" height="16" alt="" /><span>{s.title}</span>
               </a>
             </li>
           ))}
@@ -95,27 +105,17 @@ const jsonLd = graph(
       </div>
     )}
   </article>
+  {related.length > 0 && <section class="related" aria-labelledby="related-title">
+    <h2 id="related-title">related thoughts</h2>
+    <ul>{related.map((p) => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a><p>{p.data.summary}</p></li>)}</ul>
+  </section>}
+  <aside class="author-note" aria-label="About the author">
+    <p>Written by <a href="/about/">Dhruv Pradeep</a>. Personal views on AI, tech and the news, with sources linked above.</p>
+  </aside>
+  </main>
 </Base>
 
 <script>
-  // "> loading thought..." typed out, then the post fades in
-  const root = document.documentElement;
-  if (root.classList.contains('js-loading')) {
-    const out = document.querySelector<HTMLElement>('.loader-text');
-    const text = '> loading thought...';
-    let i = 0;
-    const tick = setInterval(() => {
-      if (out) out.textContent = text.slice(0, ++i);
-      if (i >= text.length) {
-        clearInterval(tick);
-        setTimeout(() => {
-          root.classList.remove('js-loading');
-          document.querySelectorAll('.post-body, .sources').forEach((el) => el.classList.add('reveal'));
-        }, 250);
-      }
-    }, 28);
-  }
-
   // reading progress bar along the top
   const bar = document.querySelector<HTMLElement>('.progress');
   const article = document.querySelector<HTMLElement>('article');

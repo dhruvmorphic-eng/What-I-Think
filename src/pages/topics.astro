@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { tagSlug } from '../lib/tags';
+import { topicFor } from '../lib/topics';
+import { graph, breadcrumbs, SITE, WEBSITE_ID } from '../lib/seo';
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+const topics = [...new Set(posts.flatMap((p) => p.data.tags.map(tagSlug)))].map((slug) => ({
+  slug, ...topicFor(slug), count: posts.filter((p) => p.data.tags.map(tagSlug).includes(slug)).length,
+})).sort((a, b) => a.title.localeCompare(b.title));
+const url = `${SITE}topics/`;
+const description = 'Browse thoughts on artificial intelligence, coding tools, India and politics by topic. Written by Dhruv Pradeep.';
+const jsonLd = graph(breadcrumbs([{ name: 'what i think', url: SITE }, { name: 'Topics', url }]), {
+  '@type': 'CollectionPage', '@id': url, url, name: 'Topics', description, isPartOf: { '@id': WEBSITE_ID },
+  mainEntity: { '@type': 'ItemList', numberOfItems: topics.length, itemListElement: topics.map((topic, index) => ({
+    '@type': 'ListItem', position: index + 1, name: topic.title, url: `${SITE}tags/${topic.slug}/`,
+  })) },
+});
+---
+<Base title="Browse topics · what i think" description={description} jsonLd={jsonLd}>
+  <main id="main-content">
+    <a class="back" href="/">&larr; all thoughts</a>
+    <h1 class="post-title">browse topics</h1>
+    <p>Find a thread to follow: AI capabilities and safety, building with coding assistants, or politics and representation.</p>
+    <ul class="topic-list">{topics.map((topic) => <li>
+      <a href={`/tags/${topic.slug}/`}>{topic.title}</a> <span>({topic.count})</span>
+      <p>{topic.description}</p>
+    </li>)}</ul>
+  </main>
+</Base>

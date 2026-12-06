@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { graph } from '../lib/seo';
+import { graph, serializeJsonLd } from '../lib/seo';
 
 interface Props {
   title?: string;
@@ -8,8 +8,9 @@ interface Props {
   image?: string; // site-relative path to a 1200x630 png
   type?: 'website' | 'article';
   published?: Date;
+  modified?: Date;
   tags?: string[];
-  noindex?: boolean; // thin pages (tag lists): keep out of search, still follow links
+  noindex?: boolean; // utility/error pages only
   jsonLd?: Record<string, unknown>; // structured data for search engines
 }
 const {
@@ -18,12 +19,14 @@ const {
   image = '/og.png',
   type = 'website',
   published,
+  modified,
   tags = [],
   noindex = false,
   jsonLd,
 } = Astro.props;
 const year = new Date().getFullYear();
-const url = new URL(Astro.url.pathname, Astro.site).href;
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const url = new URL(pathname, Astro.site).href;
 // bump v when the preview design changes, so apps fetch the new image
 const imageUrl = `${new URL(image, Astro.site).href}?v=2`;
 const schema = jsonLd ?? graph();
@@ -55,6 +58,7 @@ const schema = jsonLd ?? graph();
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content={title}>
   {published && <meta property="article:published_time" content={published.toISOString()}>}
+  {modified && <meta property="article:modified_time" content={modified.toISOString()}>}
   {published && <meta property="article:author" content="https://dhruvpradeep.in/">}
   {tags.map((t) => <meta property="article:tag" content={t}>)}
   <meta name="twitter:card" content="summary_large_image">
@@ -63,7 +67,7 @@ const schema = jsonLd ?? graph();
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={imageUrl}>
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script type="application/ld+json" set:html={serializeJsonLd(schema)} />
 
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
@@ -73,11 +77,14 @@ const schema = jsonLd ?? graph();
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=VT323&display=swap" rel="stylesheet">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">skip to content</a>
   <slot />
   <hr>
   <footer>
     <p>&copy; {year} whatithink.blog &middot; written by a human.</p>
     <span class="footer-links">
+      <a href="/topics/">topics</a>
+      <a href="/about/">about</a>
       <a href="/rss.xml">rss</a>
     </span>
   </footer>

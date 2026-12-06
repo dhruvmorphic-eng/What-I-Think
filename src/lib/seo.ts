@@ -38,3 +38,18 @@ export const graph = (...nodes: Record<string, unknown>[]) => ({
 });
 
 export const wordCount = (body = '') => body.split(/\s+/).filter(Boolean).length;
+
+// Escape HTML-sensitive characters: frontmatter must never terminate a script tag.
+export const serializeJsonLd = (value: unknown) => JSON.stringify(value)
+  .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+
+export const breadcrumbs = (items: { name: string; url: string }[]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem', position: index + 1, name: item.name, item: item.url,
+  })),
+});
+
+export const escapeXml = (value: string) => value.replace(/[<>&"']/g, (character) => ({
+  '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;',
+})[character]!);
