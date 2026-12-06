@@ -1,39 +1,75 @@
 <div align="center">
 
-# `what i think_`
+```
+ ██╗    ██╗██╗  ██╗ █████╗ ████████╗    ██╗    ████████╗██╗  ██╗██╗███╗   ██╗██╗  ██╗
+ ██║    ██║██║  ██║██╔══██╗╚══██╔══╝    ██║    ╚══██╔══╝██║  ██║██║████╗  ██║██║ ██╔╝
+ ██║ █╗ ██║███████║███████║   ██║       ██║       ██║   ███████║██║██╔██╗ ██║█████╔╝
+ ██║███╗██║██╔══██║██╔══██║   ██║       ██║       ██║   ██╔══██║██║██║╚██╗██║██╔═██╗
+ ╚███╔███╔╝██║  ██║██║  ██║   ██║       ██║       ██║   ██║  ██║██║██║ ╚████║██║  ██╗
+  ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝       ╚═╝       ╚═╝   ╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝
+```
 
-**quick takes on whatever the world is talking about.**
-short, sourced, opinionated. one idea per post.
+### quick takes on whatever the world is talking about_
+short. sourced. opinionated. one idea per post.
 
-[**whatithink.blog**](https://whatithink.blog) · [RSS](https://whatithink.blog/rss.xml) · [llms.txt](https://whatithink.blog/llms.txt)
+[**🌐 whatithink.blog**](https://whatithink.blog) &nbsp;·&nbsp; [📡 RSS](https://whatithink.blog/rss.xml) &nbsp;·&nbsp; [🤖 llms.txt](https://whatithink.blog/llms.txt) &nbsp;·&nbsp; [🧑‍💻 about](https://whatithink.blog/about/)
 
-![Astro](https://img.shields.io/badge/Astro_5-000?logo=astro&logoColor=fff)
-![Markdown](https://img.shields.io/badge/posts-Markdown-000?logo=markdown&logoColor=fff)
-![Vercel](https://img.shields.io/badge/deploy-Vercel-000?logo=vercel&logoColor=fff)
-![Static](https://img.shields.io/badge/100%25-static-000)
+![Astro](https://img.shields.io/badge/Astro_5-000?style=for-the-badge&logo=astro&logoColor=fff)
+![Markdown](https://img.shields.io/badge/posts-Markdown-000?style=for-the-badge&logo=markdown&logoColor=fff)
+![Vercel](https://img.shields.io/badge/deploy-Vercel-000?style=for-the-badge&logo=vercel&logoColor=fff)
+![JS](https://img.shields.io/badge/client_JS-~0kb-000?style=for-the-badge)
+![Tracking](https://img.shields.io/badge/tracking-none-000?style=for-the-badge)
+
+<img src="docs/preview.png" alt="what i think, link preview" width="720">
 
 </div>
 
 ---
 
-## What this is
+## ⚡ the pitch
 
-A tiny blog by [Dhruv Pradeep](https://dhruvpradeep.in). Plain black and white, Fira Code body text, a VT323 header. No client-side framework, no tracking, no dark-mode toggle. Push a Markdown file and it's live.
+```text
+$ echo "my take" > src/content/posts/my-take.md
+$ git push
+✔ built  ✔ favicons  ✔ og image  ✔ rss  ✔ sitemap  ✔ llms.txt
+→ live at whatithink.blog in about a minute
+```
 
-## Features
+No CMS. No database. No dark-mode toggle. Plain black and white, Fira Code body text, a VT323 header. A post is a Markdown file, and everything else is generated.
 
-- **Markdown posts** with front matter: title, date, summary, tags, sources
-- **Source favicon stack** on every post card, with an "N sources" link to the post's source list
-- **Per-post OG images** generated at build time (Fira Code + VT323, favicon stack drawn in)
-- **Full-content RSS** at `/rss.xml`: whole article, images and sources, not just a teaser
-- **SEO / AEO / GEO**: JSON-LD graph (WebSite, Person, Blog, BlogPosting), sitemap with real `lastmod`, canonical URLs, `robots.txt` that welcomes AI crawlers
-- **`/llms.txt` and `/llms-full.txt`** so language models can read the whole blog cleanly
-- **Reading extras**: progress bar, read-time, listen button (Web Speech)
-- **Topic archives** at `/tags/<tag>/` plus a `/topics/` index, with editorial descriptions in `src/lib/topics.ts`
-- **Related posts and heading links**, rendered as static HTML (works without JavaScript)
-- **About page** at `/about/`
+## ✨ what's inside
 
-## Write a post
+| | |
+|---|---|
+| 📝 **Markdown posts** | front matter for title, date, summary, tags, sources |
+| 🔵 **Source favicon stack** | overlapping logos of every source on each post card, plus an "N sources" jump link |
+| 🖼️ **OG images at build time** | one per post, drawn with resvg in Fira Code + VT323, favicon stack included |
+| 📡 **Full-content RSS** | the whole article, images and sources in `/rss.xml`, not a teaser |
+| 🔍 **SEO / AEO / GEO** | JSON-LD graph (WebSite, Person, Blog, BlogPosting), real `lastmod`, canonical URLs, AI-crawler-friendly `robots.txt` |
+| 🤖 **`/llms.txt` + `/llms-full.txt`** | the whole blog as clean text for language models |
+| 🏷️ **Topic archives** | `/tags/<tag>/` and `/topics/` with editorial descriptions |
+| 🔗 **Related posts, heading links** | static HTML, works without JavaScript |
+| 🎧 **Reading extras** | progress bar, read time, listen button (Web Speech) |
+
+<div align="center">
+<img src="docs/post-card.png" alt="a post's link preview" width="560">
+<br><sub>every post gets its own card like this, generated at build time</sub>
+</div>
+
+## 🛠️ how a post becomes a page
+
+```mermaid
+flowchart LR
+  A[post.md] --> B[Astro content collection]
+  B --> C[HTML page]
+  B --> D[OG image]
+  B --> E[RSS item]
+  B --> F[sitemap + llms.txt]
+  G[source URLs] --> H[favicon .webp] --> C
+  C & D & E & F --> I[git push] --> J[Vercel] --> K((whatithink.blog))
+```
+
+## ✍️ write a post
 
 Create `src/content/posts/<slug>.md`. The slug becomes the URL: `/posts/<slug>/`.
 
@@ -53,39 +89,48 @@ draft: false   # true hides it from the site
 the take, in a few short paragraphs. ==wrap a line in double equals== to highlight it.
 ```
 
-Put images in `public/images/` and reference them as `/images/name.webp`. Titles that contain a colon or quotes need double quotes in the front matter.
+> Images go in `public/images/` and are used as `/images/name.webp`. Titles with a colon or quotes need double quotes in the front matter.
 
-## Run it
-
-Use Node 24 LTS.
+## 🚀 run it
 
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # validate and build the static site into dist/
+npm run build    # validate and build into dist/
 npm run verify   # type check, unit tests, build and SEO checks
 ```
 
-`npm run build` first fetches each source's favicon into `public/favicons/` (the `prebuild` step), then builds the pages, feeds and OG images.
+Node 24 LTS. The `prebuild` step fetches each source's favicon into `public/favicons/`, so commit those with the post.
 
-## Project map
+<details>
+<summary><b>📂 project map</b></summary>
 
 ```
 src/
   content/posts/   the posts (Markdown)
   components/      SourceIcons and friends
-  layouts/         Base.astro (head, SEO, theme)
-  lib/             seo.ts, llms.ts
+  layouts/         Base.astro (head, SEO)
+  lib/             seo.ts, llms.ts, topics.ts
   og/              OG image renderer (resvg + sharp)
-  pages/           index, posts, tags, rss.xml, llms.txt, og/
+  pages/           index, posts, tags, topics, about, rss.xml, llms.txt, og/
 public/            images, favicons, robots.txt
 scripts/           favicons.mjs
+docs/              README images
 ```
+</details>
 
-## Deploy
+<details>
+<summary><b>🔎 search and AI discovery rules</b></summary>
 
-Push to `main`. Vercel builds and publishes to [whatithink.blog](https://whatithink.blog). Clean URLs and trailing slashes are set in `vercel.json`.
+- Drafts stay out of pages, sitemaps, RSS, related posts and text exports.
+- Tag archives are indexable, with editorial descriptions in `src/lib/topics.ts`. Add context there for new topics.
+- Canonical URLs use trailing slashes, matching `vercel.json`. Don't submit alternate variants.
+- Set `updatedDate` only after a substantive edit.
+- `npm run check:seo` checks every generated page for unique metadata, canonicals, JSON-LD, sitemap coverage and internal links.
+</details>
 
-## License
+## 📜 license
 
-Code is free to borrow. The posts are © Dhruv Pradeep, please don't republish them as your own.
+Code is free to borrow. The posts are © [Dhruv Pradeep](https://dhruvpradeep.in), so please don't republish them as your own.
+
+<div align="center"><sub>built by <a href="https://dhruvpradeep.in">dhruv</a> · written in markdown · shipped with git push</sub></div>
