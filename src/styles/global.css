@@ -81,18 +81,6 @@ article p { margin: 0 0 16px; }
 /* ---------- reading progress ---------- */
 .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--fg); transform-origin: 0 50%; transform: scaleX(0); z-index: 10; pointer-events: none; }
 
-/* ---------- thinking loader ---------- */
-.loader { display: none; margin: 0 0 16px; }
-.js-loading .loader { display: block; }
-.loader .cursor { display: inline-block; width: .6em; height: 1em; background: var(--fg); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
-.js-loading .post-body, .js-loading .sources { visibility: hidden; }
-.reveal { animation: fadein .35s ease-out; }
-@keyframes blink { 50% { opacity: 0; } }
-@keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  .reveal, .loader .cursor { animation: none; }
-}
-
 /* ---------- footer ---------- */
 footer { font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
 footer p { margin: 0; }
@@ -117,3 +105,22 @@ footer p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .src-icon { transition: none; } }
 .post-body img { display: block; max-width: 100%; height: auto; border: 1px solid var(--fg); margin: 8px 0 16px; }
 .post-body a:has(img):hover { background: none; }
+
+/* Readable immediately, with keyboard-accessible navigation. */
+.skip-link { position: absolute; left: -10000px; }
+.skip-link:focus { position: static; display: block; margin-bottom: 16px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+[id] { scroll-margin-top: 24px; }
+.post-summary { border-left: 3px solid var(--fg); padding-left: 16px; }
+.toc, .related, .author-note { margin: 24px 0; }
+.toc ul, .related ul { padding-left: 20px; }
+.related li { margin-bottom: 16px; }
+.related p { margin: 4px 0; font-size: 13px; }
+.author-note { border-top: 1px dashed var(--fg); padding-top: 16px; font-size: 13px; }
+.post-body h2, .post-body h3, .prose h2 { margin: 24px 0 12px; }
+.topic-intro { margin: 16px 0; }
+.topic-list { padding-left: 20px; }
+.topic-list li { margin: 16px 0; }
+.topic-list p { margin: 4px 0; }
+.footer-links { flex-wrap: wrap; }
+body { overflow-wrap: break-word; }

@@ -1,0 +1,81 @@
+// Check generated output, not just templates. Run after `npm run build`.
+import assert from 'node:assert/strict';
+import { readdir, readFile, access } from 'node:fs/promises';
+import path from 'node:path';
+const root = path.resolve('dist');
+const site = 'https://whatithink.blog';
+const walk = async (directory) => (await Promise.all((await readdir(directory, { withFileTypes: true })).map((entry) => entry.isDirectory() ? walk(path.join(directory, entry.name)) : path.join(directory, entry.name)))).flat();
+const files = await walk(root);
+const pages = files.filter((file) => file.endsWith('.html'));
+const decode = (text) => text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((match) => [match[1], decode(match[2])]));
+const content = new Map(await Promise.all(pages.map(async (file) => [file, await readFile(file, 'utf8')])));
+const canonicalPages = new Set();
+const titles = new Set();
+const descriptions = new Set();
+let internalLinks = 0;
+for (const [file, html] of content) {
+  const route = '/' + path.relative(root, file).replace(/index\.html$/, '').replaceAll(path.sep, '/');
+  const url = site + route;
+  const links = [...html.matchAll(/<link\b[^>]*>/g)].map((match) => attrs(match[0]));
+  const meta = [...html.matchAll(/<meta\b[^>]*>/g)].map((match) => attrs(match[0]));
+  assert.equal(links.filter((link) => link.rel === 'canonical').length, 1, `${route}: one canonical`);
+  assert.equal(links.find((link) => link.rel === 'canonical').href, url, `${route}: canonical matches built route`);
+  assert.equal(meta.find((item) => item.name === 'robots')?.content.includes('noindex'), false, `${route}: indexable`);
+  assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${route}: one H1`);
+  assert.match(html, /<main\b[^>]*id="main-content"/, `${route}: accessible main landmark`);
+  const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '');
+  const description = meta.find((item) => item.name === 'description')?.content;
+  assert.ok(title && !titles.has(title), `${route}: unique title`);
+  assert.ok(description && !descriptions.has(description), `${route}: unique description`);
+  titles.add(title); descriptions.add(description); canonicalPages.add(url);
+  const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 1, `${route}: one schema graph`);
+  const graph = JSON.parse(scripts[0][1])['@graph'];
+  assert.ok(graph.some((node) => node['@type'] === 'Person'), `${route}: author entity`);
+  if (route.startsWith('/posts/')) {
+    const article = graph.find((node) => node['@type'] === 'BlogPosting');
+    assert.equal(article.url, url);
+    assert.ok(new Date(article.dateModified) >= new Date(article.datePublished));
+    assert.ok(graph.some((node) => node['@type'] === 'BreadcrumbList'));
+    assert.ok(!html.includes('js-loading'), `${route}: no delayed content visibility`);
+    assert.match(html, /class="post-summary"/);
+    assert.ok((html.match(/class="post-body"[\s\S]*?<\/div>/)?.[0].length ?? 0) > 200, `${route}: article in static HTML`);
+  }
+  if (route.startsWith('/tags/') || route === '/topics/') {
+    assert.ok(graph.some((node) => node['@type'] === 'CollectionPage' && node.mainEntity['@type'] === 'ItemList'));
+  }
+  const references = [...html.matchAll(/<(?:a|img|script|link)\b[^>]*>/g)].flatMap((match) => {
+    const attributes = attrs(match[0]);
+    return [attributes.href, attributes.src].filter(Boolean);
+  });
+  references.push(meta.find((item) => item.property === 'og:image')?.content);
+  for (const reference of references.filter(Boolean)) {
+    const target = new URL(reference, url);
+    if (target.origin !== site) continue;
+    const targetPath = path.join(root, decodeURIComponent(target.pathname), target.pathname.endsWith('/') ? 'index.html' : '');
+    await access(targetPath).catch(() => assert.fail(`${route}: missing local target ${reference}`));
+    if (target.hash && content.has(targetPath)) {
+      const ids = [...content.get(targetPath).matchAll(/\bid="([^"]+)"/g)].map((match) => decode(match[1]));
+      assert.ok(ids.includes(decodeURIComponent(target.hash.slice(1))), `${route}: missing anchor ${reference}`);
+    }
+    internalLinks++;
+  }
+}
+const sitemap = await readFile(path.join(root, 'sitemap-0.xml'), 'utf8');
+const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => decode(match[1]));
+assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'sitemap has no duplicate URLs');
+assert.deepEqual(new Set(sitemapUrls), canonicalPages, 'sitemap covers exactly the canonical HTML pages');
+const rss = await readFile(path.join(root, 'rss.xml'), 'utf8');
+const llms = await readFile(path.join(root, 'llms.txt'), 'utf8');
+const full = await readFile(path.join(root, 'llms-full.txt'), 'utf8');
+for (const url of canonicalPages) {
+  if (url.includes('/posts/')) {
+    assert.ok(rss.includes(url), `${url}: RSS coverage`);
+    assert.ok(llms.includes(url), `${url}: llms.txt coverage`);
+    assert.ok(full.includes(url), `${url}: full-text coverage`);
+  }
+}
+assert.match(await readFile(path.join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/whatithink\.blog\/sitemap-index\.xml/);
+assert.match(await readFile(path.join(root, 'sitemap-index.xml'), 'utf8'), /<loc>https:\/\/whatithink\.blog\/sitemap-0\.xml<\/loc>/);
+console.log(`SEO checks passed: ${pages.length} HTML pages, ${sitemapUrls.length} sitemap URLs, ${internalLinks} local links/assets/anchors, valid JSON-LD and feed coverage.`);

@@ -6,14 +6,25 @@
     "favicons": "node scripts/favicons.mjs",
     "dev": "astro dev",
     "prebuild": "node scripts/favicons.mjs",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "astro check && node --test scripts/seo.test.mjs && astro build && node scripts/check-seo.mjs",
+    "preview": "astro preview",
+    "test": "node --test scripts/seo.test.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "verify": "npm run build",
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.6",
     "@resvg/resvg-js": "^2.6.2",
     "astro": "^5.18.2",
     "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

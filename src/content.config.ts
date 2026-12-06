@@ -7,12 +7,16 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    updatedDate: z.coerce.date().optional(),
     summary: z.string(),
     sources: z
       .array(z.object({ title: z.string(), url: z.string().url() }))
       .default([]),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+  }).refine((post) => !post.updatedDate || post.updatedDate >= post.date, {
+    message: 'updatedDate must not precede date',
+    path: ['updatedDate'],
   }),
 });
 

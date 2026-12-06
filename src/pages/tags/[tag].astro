@@ -5,35 +5,42 @@ import Tags from '../../components/Tags.astro';
 import SourceIcons from '../../components/SourceIcons.astro';
 import { fmt } from '../../lib/date';
 import { tagSlug } from '../../lib/tags';
+import { topicFor } from '../../lib/topics';
+import { graph, breadcrumbs, SITE, WEBSITE_ID } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('posts', ({ data }) => !data.draft))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   const tags = [...new Set(posts.flatMap((p) => p.data.tags.map(tagSlug)))];
-  return tags.map((tag) => ({
-    params: { tag },
-    props: { posts: posts.filter((p) => p.data.tags.map(tagSlug).includes(tag)) },
-  }));
+  return tags.map((tag) => ({ params: { tag }, props: { tag, posts: posts.filter((p) => p.data.tags.map(tagSlug).includes(tag)) } }));
 }
-
-const { tag } = Astro.params;
-const { posts } = Astro.props;
+const { tag, posts } = Astro.props;
+const topic = topicFor(tag);
+const url = `${SITE}tags/${tag}/`;
+const jsonLd = graph(
+  breadcrumbs([{ name: 'what i think', url: SITE }, { name: 'Topics', url: `${SITE}topics/` }, { name: topic.title, url }]),
+  { '@type': 'CollectionPage', '@id': url, url, name: topic.title, description: topic.description,
+    inLanguage: 'en', isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@type': 'ItemList', numberOfItems: posts.length, itemListElement: posts.map((p, index) => ({
+      '@type': 'ListItem', position: index + 1, name: p.data.title, url: `${SITE}posts/${p.id}/`,
+    })) },
+  },
+);
 ---
-<Base title={`#${tag} · what i think`} description={`every take tagged #${tag}.`} noindex>
-  <a class="back" href="/">&larr; all thoughts</a>
-  <h1 class="tag-page-title">#{tag}</h1>
-  <p class="post-date">{posts.length} {posts.length === 1 ? 'thought' : 'thoughts'}</p>
-
-  <hr>
-
-  <ul class="posts">
-    {posts.map((p) => (
-      <li class="post">
+<Base title={`${topic.title} · what i think`} description={topic.description} jsonLd={jsonLd}>
+  <main id="main-content">
+    <nav aria-label="Breadcrumb"><a href="/">all thoughts</a> / <a href="/topics/">topics</a> / <span>{topic.title}</span></nav>
+    <h1 class="tag-page-title">{topic.title}</h1>
+    <p class="topic-intro">{topic.intro}</p>
+    <p class="post-date">{posts.length} {posts.length === 1 ? 'thought' : 'thoughts'} by <a href="/about/">Dhruv Pradeep</a></p>
+    <hr>
+    <ul class="posts">
+      {posts.map((p) => <li class="post">
         <span class="meta">[<time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>] <a href={`/posts/${p.id}/`}>{p.data.title}</a></span>
         <p>{p.data.summary}</p>
-          <SourceIcons sources={p.data.sources} href={`/posts/${p.id}/`} />
+        <SourceIcons sources={p.data.sources} href={`/posts/${p.id}/`} />
         <Tags tags={p.data.tags} />
-      </li>
-    ))}
-  </ul>
+      </li>)}
+    </ul>
+  </main>
 </Base>
