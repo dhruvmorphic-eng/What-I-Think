@@ -1,4 +1,5 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 // one markdown file per take, in src/content/posts/<slug>.md
@@ -10,7 +11,7 @@ const posts = defineCollection({
     updatedDate: z.coerce.date().optional(),
     summary: z.string(),
     sources: z
-      .array(z.object({ title: z.string(), url: z.string().url() }))
+      .array(z.object({ title: z.string(), url: z.url() }))
       .default([]),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
