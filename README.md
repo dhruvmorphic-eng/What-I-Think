@@ -1,18 +1,49 @@
-# whatithink.blog
+<div align="center">
 
-Quick takes on whatever the world is talking about. Built with Astro.
+# `what i think_`
 
-## Add a post
+**quick takes on whatever the world is talking about.**
+short, sourced, opinionated. one idea per post.
 
-Create `src/content/posts/<slug>.md` (the slug becomes the URL, `/posts/<slug>/`):
+[**whatithink.blog**](https://whatithink.blog) · [RSS](https://whatithink.blog/rss.xml) · [llms.txt](https://whatithink.blog/llms.txt)
+
+![Astro](https://img.shields.io/badge/Astro_5-000?logo=astro&logoColor=fff)
+![Markdown](https://img.shields.io/badge/posts-Markdown-000?logo=markdown&logoColor=fff)
+![Vercel](https://img.shields.io/badge/deploy-Vercel-000?logo=vercel&logoColor=fff)
+![Static](https://img.shields.io/badge/100%25-static-000)
+
+</div>
+
+---
+
+## What this is
+
+A tiny blog by [Dhruv Pradeep](https://dhruvpradeep.in). Plain black and white, Fira Code body text, a VT323 header. No client-side framework, no tracking, no dark-mode toggle. Push a Markdown file and it's live.
+
+## Features
+
+- **Markdown posts** with front matter: title, date, summary, tags, sources
+- **Source favicon stack** on every post card, with an "N sources" link to the post's source list
+- **Per-post OG images** generated at build time (Fira Code + VT323, favicon stack drawn in)
+- **Full-content RSS** at `/rss.xml`: whole article, images and sources, not just a teaser
+- **SEO / AEO / GEO**: JSON-LD graph (WebSite, Person, Blog, BlogPosting), sitemap with real `lastmod`, canonical URLs, `robots.txt` that welcomes AI crawlers
+- **`/llms.txt` and `/llms-full.txt`** so language models can read the whole blog cleanly
+- **Reading extras**: progress bar, read-time, listen button (Web Speech)
+- **Topic archives** at `/tags/<tag>/` plus a `/topics/` index, with editorial descriptions in `src/lib/topics.ts`
+- **Related posts and heading links**, rendered as static HTML (works without JavaScript)
+- **About page** at `/about/`
+
+## Write a post
+
+Create `src/content/posts/<slug>.md`. The slug becomes the URL: `/posts/<slug>/`.
 
 ```md
 ---
 title: my take on the thing
 date: 2026-12-01
-# updatedDate: 2026-12-06  # only for a substantive edit, never earlier than date
+# updatedDate: 2026-12-06  # only for a substantive edit
 summary: one line shown on the homepage.
-tags: [ai, elon]          # shown as #ai #elon, each gets a /tags/<tag>/ page
+tags: [ai, elon]
 sources:
   - title: where i read it
     url: https://example.com/article
@@ -22,42 +53,39 @@ draft: false   # true hides it from the site
 the take, in a few short paragraphs. ==wrap a line in double equals== to highlight it.
 ```
 
-The homepage lists every non-draft post, newest first, automatically.
+Put images in `public/images/` and reference them as `/images/name.webp`. Titles that contain a colon or quotes need double quotes in the front matter.
 
-## Commands
+## Run it
 
-- `npm run dev` runs a local preview at http://localhost:4321
-- Use Node 24 LTS (`engines.node` also selects Node 24 on Vercel).
-- `npm run build` validates and builds the static site into `dist/`
-- `npm run verify` runs Astro type checking, unit tests, the build and generated-site SEO checks.
+Use Node 24 LTS.
 
-## Source favicons
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # validate and build the static site into dist/
+npm run verify   # type check, unit tests, build and SEO checks
+```
 
-Each source in a post gets a small colored logo. `npm run build` (and `npm run favicons`) fetches any
-missing ones into `public/favicons/<domain>.webp`. Commit those files along with the post.
+`npm run build` first fetches each source's favicon into `public/favicons/` (the `prebuild` step), then builds the pages, feeds and OG images.
 
-## Link previews
+## Project map
 
-Every page has Open Graph + Twitter tags. Images are drawn at build time (`src/og/render.ts`, fonts in
-`src/og/fonts`): `/og.png` for the homepage and `/og/<slug>.png` for each post, using the post title.
+```
+src/
+  content/posts/   the posts (Markdown)
+  components/      SourceIcons and friends
+  layouts/         Base.astro (head, SEO, theme)
+  lib/             seo.ts, llms.ts
+  og/              OG image renderer (resvg + sharp)
+  pages/           index, posts, tags, rss.xml, llms.txt, og/
+public/            images, favicons, robots.txt
+scripts/           favicons.mjs
+```
 
-## Extras
+## Deploy
 
-- Links inside post text are classic blue; everything else stays black and white.
-- Article text is visible immediately, including without JavaScript; reading progress and browser text-to-speech are enhancements.
-- RSS feed at `/rss.xml`.
+Push to `main`. Vercel builds and publishes to [whatithink.blog](https://whatithink.blog). Clean URLs and trailing slashes are set in `vercel.json`.
 
-## Search and AI discovery
+## License
 
-- All published posts, topic archives, `/topics/`, `/about/` and the homepage are included in `/sitemap-0.xml`, referenced by the existing `/sitemap-index.xml` URL. Drafts stay out of pages, sitemaps, RSS, related posts and text exports.
-- Tag archives are indexable and have individual editorial descriptions in `src/lib/topics.ts`. Add useful context there when introducing a topic. A readable fallback covers new tags.
-- Pages use trailing-slash canonical URLs, matching the Vercel configuration. Do not submit alternate URL variants.
-- Article, author, collection and breadcrumb schema describe visible content. JSON-LD is escaped before embedding in HTML.
-- Set `updatedDate` only after a substantive post edit. It appears on the page and in article metadata, sitemap and full-text export. Evergreen navigation/about pages omit unknown modification dates.
-- Post summaries, heading links, sources and related articles are rendered as static HTML. Related posts require a shared topic; unrelated posts are not added just to create links.
-- `/llms.txt` and `/llms-full.txt` remain convenience exports, not ranking mechanisms. They are built from the same published content as the site.
-- `npm run check:seo` checks every generated HTML page for unique metadata, canonical URLs, indexing eligibility, JSON-LD, sitemap coverage and internal links/assets/anchors. The build command runs the complete verification, including on hosting deployments.
-
-After deployment, submit `https://whatithink.blog/sitemap-index.xml` in Search Console and Bing Webmaster Tools. Inspect representative new pages and request indexing where appropriate. Submission does not guarantee indexing, rankings or AI citations. Measure actual coverage and search performance in the search-engine dashboards.
-
-Astro and Sharp are pinned to patched releases. Run `npm ci`, `npm audit` and `npm run verify` when updating dependencies. The full dependency tree had zero known npm audit vulnerabilities on 2026-12-06. Production output is static HTML; development and build dependencies still require regular updates. Astro uses the unified Markdown processor to preserve the custom `==highlight==` syntax, and HTML-aware compression preserves inline spacing.
+Code is free to borrow. The posts are © Dhruv Pradeep, please don't republish them as your own.
