@@ -1,8 +1,9 @@
 ---
 title: Cursor Is Grok Build Now. Here's How Elon Got There in 8 Months.
 date: 2026-12-01
+updatedDate: 2026-12-06
 tags: [ai, elon, spacex, cursor]
-summary: from hiring two engineers to owning cursor and putting the grok name on it, in about eight months.
+summary: "Did Grok buy Cursor? SpaceX acquired it, then renamed it Grok Build. The acquisition timeline and what changes for developers."
 sources:
   - title: SpaceX gives Cursor a new name and faster interface (9to5Mac)
     url: https://9to5mac.com/2026/11/30/spacex-gives-cursor-a-new-name-and-faster-interface/
@@ -16,7 +17,13 @@ sources:
     url: https://dev.to/paullovelace/cursor-is-now-grok-build-what-the-spacex-rebrand-means-for-developers-15nd
 ---
 
-Yesterday, [SpaceX renamed Cursor to Grok Build](https://9to5mac.com/2026/11/30/spacex-gives-cursor-a-new-name-and-faster-interface/). If you're a developer, you've probably used Cursor. It's one of the most popular AI coding tools out there. Now it lives under the Grok name. I still feel Elon Musk is the craziest, the goatest person ever, because of how fast this whole thing moved. So let me break it down simply.
+## Did Grok buy Cursor?
+
+SpaceX was the buyer; Grok Build is the new product name. [SpaceX completed the Cursor acquisition in August and renamed it Grok Build on November 30, 2026](https://9to5mac.com/2026/11/30/spacex-gives-cursor-a-new-name-and-faster-interface/). Existing IDE features, agent sessions and third-party model support carry over.
+
+If you're a developer, you've probably used Cursor. It's one of the most popular AI coding tools out there. Now it lives under the Grok name. I still feel Elon Musk is the craziest, the goatest person ever, because of how fast this whole thing moved. So let me break it down simply.
+
+## The SpaceX–Cursor acquisition timeline
 
 **March.** xAI, Elon's AI company, hired two senior engineers from Cursor. That was the first sign something was coming.
 
@@ -28,9 +35,13 @@ Yesterday, [SpaceX renamed Cursor to Grok Build](https://9to5mac.com/2026/11/30/
 
 **November 30.** Cursor became Grok Build.
 
-So what actually changes? Not much if you're a user. The Cursor desktop app is now the Grok Build desktop app, and it keeps the same features, the same agent sessions and the same cube logo. SpaceX also rewrote the Agents Window, and says it is three times more responsive. Their terminal coding tool now runs on Cursor's agent system too.
+## What changes for Cursor users?
+
+Not much if you're a user. The Cursor desktop app is now the Grok Build desktop app, and it keeps the same features, the same agent sessions and the same cube logo. SpaceX also rewrote the Agents Window, and says it is three times more responsive. Their terminal coding tool now runs on Cursor's agent system too.
 
 The interesting part: Grok Build is not Grok only. [You can still use models from Anthropic, Google and open-source providers](https://dev.to/paullovelace/cursor-is-now-grok-build-what-the-spacex-rebrand-means-for-developers-15nd). One small thing to note: if your team tags @Cursor in Slack, GitHub, Linear or Jira, that becomes @Build from December 7.
+
+## My take
 
 Look at that timeline again. ==From hiring a few engineers to owning the company and putting his own brand on it, in about eight months.== Most companies take that long just to sign a partnership. He just gets things done.
 
