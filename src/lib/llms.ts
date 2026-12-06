@@ -10,7 +10,7 @@ export const intro = `# what i think (whatithink.blog)
 
 > Quick, sourced takes on AI, tech and whatever the world is talking about. Written by Dhruv Pradeep, co-founder and CEO of Cnvrted. Each post is short, opinionated and lists its sources.
 
-- Author: Dhruv Pradeep (https://dhruvpradeep.in/, https://x.com/dhruvprad, https://www.linkedin.com/in/dhruvprad/)
+- Author: Dhruv Pradeep (https://dhruvpradeep.in/, https://x.com/dhruvprad, https://www.linkedin.com/in/dhruvprad/, https://github.com/dhruvmorphic-eng)
 - About the author: ${SITE}/about/
 - Browse topics: ${SITE}/topics/
 - RSS: ${SITE}/rss.xml

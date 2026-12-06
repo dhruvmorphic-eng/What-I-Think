@@ -15,6 +15,7 @@ export const person = {
   sameAs: [
     'https://dhruvpradeep.in/',
     'https://www.linkedin.com/in/dhruvprad/',
+    'https://github.com/dhruvmorphic-eng',
     'https://x.com/dhruvprad',
     SITE,
   ],
