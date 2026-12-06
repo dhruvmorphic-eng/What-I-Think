@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { serializeJsonLd, breadcrumbs, escapeXml } from '../src/lib/seo.ts';
+import config from '../astro.config.mjs';
+
+test('configured Markdown preserves highlights, escaping, code and heading anchors after Astro upgrades', async () => {
+  const renderer = await config.markdown.processor.createRenderer({});
+  const { code, metadata } = await renderer.render('## A useful heading\n\nBefore ==&lt;unsafe&gt; & useful== after.\n\n`==literal==`\n\n[Source](https://example.com/)');
+  assert.match(code, /<mark>(?:&lt;|&#x3C;)unsafe(?:&gt;|>) (?:&amp;|&#x26;) useful<\/mark>/);
+  assert.equal(code.includes('<unsafe>'), false);
+  assert.match(code, /<code>==literal==<\/code>/);
+  assert.match(code, /id="a-useful-heading"/);
+  assert.match(code, /href="https:\/\/example.com\/"/);
+  assert.equal(metadata.headings[0].slug, 'a-useful-heading');
+});
 
 test('JSON-LD preserves text without letting frontmatter escape the script element', () => {
   const data = { headline: '</ScRiPt><script>alert(1)</script> & an actual headline', quote: '"hello"' };

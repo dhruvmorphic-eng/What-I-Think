@@ -27,7 +27,7 @@ The homepage lists every non-draft post, newest first, automatically.
 ## Commands
 
 - `npm run dev` runs a local preview at http://localhost:4321
-- Use Node 22.18+ (verified with Node 24).
+- Use Node 24 LTS (`engines.node` also selects Node 24 on Vercel).
 - `npm run build` validates and builds the static site into `dist/`
 - `npm run verify` runs Astro type checking, unit tests, the build and generated-site SEO checks.
 
@@ -60,4 +60,4 @@ Every page has Open Graph + Twitter tags. Images are drawn at build time (`src/o
 
 After deployment, submit `https://whatithink.blog/sitemap-index.xml` in Search Console and Bing Webmaster Tools. Inspect representative new pages and request indexing where appropriate. Submission does not guarantee indexing, rankings or AI citations. Measure actual coverage and search performance in the search-engine dashboards.
 
-The existing Astro 5 dependency tree has npm audit advisories. This SEO change does not perform a major framework migration; review and upgrade dependencies separately. Production output is static HTML, but build and development tooling still need maintenance.
+Astro and Sharp are pinned to patched releases. Run `npm ci`, `npm audit` and `npm run verify` when updating dependencies. The full dependency tree had zero known npm audit vulnerabilities on 2026-12-06. Production output is static HTML; development and build dependencies still require regular updates. Astro uses the unified Markdown processor to preserve the custom `==highlight==` syntax, and HTML-aware compression preserves inline spacing.
