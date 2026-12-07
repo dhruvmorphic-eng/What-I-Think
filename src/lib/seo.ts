@@ -15,6 +15,7 @@ export const person = {
   mainEntityOfPage: { '@id': AUTHOR_URL },
   description: 'Dhruv Pradeep is the author of what i think, a personal blog about AI, technology and the news, and co-founder and CEO of Cnvrted.',
   jobTitle: 'Co-founder & CEO, Cnvrted',
+  image: { '@type': 'ImageObject', url: `${SITE}images/dhruv-pradeep-960.webp`, width: 960, height: 1200 },
   sameAs: [
     'https://dhruvpradeep.in/',
     'https://www.linkedin.com/in/dhruvprad/',

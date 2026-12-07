@@ -19,7 +19,17 @@ const jsonLd = graph(breadcrumbs([{ name: 'what i think', url: SITE }, { name: '
 <Base title="Dhruv Pradeep — Author & Cnvrted Co-founder | What I Think" description={description} jsonLd={jsonLd}>
   <main id="main-content" class="prose">
     <a class="back" href="/">&larr; all thoughts</a>
-    <h1 class="post-title">Dhruv Pradeep</h1>
+    <header class="author">
+      <figure class="author-photo">
+        <img src="/images/dhruv-pradeep-960.webp" srcset="/images/dhruv-pradeep-480.webp 480w, /images/dhruv-pradeep-960.webp 960w" sizes="(max-width: 560px) 60vw, 220px" width="960" height="1200" alt="Portrait of Dhruv Pradeep" fetchpriority="high" decoding="async">
+      </figure>
+      <div class="author-meta">
+        <p class="author-kicker">// author</p>
+        <h1 class="post-title">Dhruv Pradeep</h1>
+        <p class="author-role">Co-founder &amp; CEO, Cnvrted</p>
+        <p class="author-line">Writing what i think about AI, tech and the news.</p>
+      </div>
+    </header>
     <p>I’m Dhruv Pradeep, co-founder and CEO of Cnvrted. This is my personal blog: quick takes on AI, tech and whatever the world is talking about.</p>
     <h2>what you’ll find here</h2>
     <p>Some posts explain an idea; others offer an opinion on the news or describe something I built. Read the <a href="/">latest thoughts</a> or <a href="/topics/">browse by topic</a>.</p>
