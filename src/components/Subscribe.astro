@@ -4,7 +4,7 @@ const { compact = false } = Astro.props as { compact?: boolean };
 <section class:list={['subscribe', { compact }]} id="subscribe" aria-labelledby="subscribe-title">
   <h2 id="subscribe-title">get new posts by email</h2>
   <p class="subscribe-note">one email when a new take goes up. nothing else.</p>
-  <form class="subscribe-form" action="/api/subscribe" method="post">
+  <form class="subscribe-form" action="/api/subscribe/" method="post">
     <label class="sr-only" for="sub-email">email</label>
     <input id="sub-email" type="email" name="email" required maxlength="320" placeholder="you@email.com" autocomplete="email">
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">

@@ -37,6 +37,12 @@ export async function POST(req) {
   const email = String(data.email || '').trim().toLowerCase();
   if (email.length > 320 || !EMAIL_RE.test(email)) return reply(req, 400, 'that email looks off.');
 
+  // already subscribed? skip the welcome + alert emails
+  const existing = await fetch(`https://api.resend.com/contacts/${encodeURIComponent(email)}`, {
+    headers: { Authorization: `Bearer ${RESEND_API_KEY}` },
+  }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (existing && !existing.unsubscribed) return reply(req, 200, "you're already on the list.");
+
   const add = await resend('/contacts', { email, unsubscribed: false, segments: [{ id: RESEND_SEGMENT_ID }] });
   if (!add.ok) {
     const err = await add.text();
