@@ -41,7 +41,7 @@ const schema = jsonLd ?? graph();
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}>
   <meta name="author" content="Dhruv Pradeep">
   <link rel="author" href={AUTHOR_URL}>
-  <link rel="canonical" href={url}>
+  {!noindex && <link rel="canonical" href={url}>}
   <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
   <link rel="alternate" type="application/rss+xml" title="what i think" href="/rss.xml">
   <meta name="theme-color" content="#ffffff">

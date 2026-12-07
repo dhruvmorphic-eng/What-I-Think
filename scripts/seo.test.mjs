@@ -3,6 +3,20 @@ import assert from 'node:assert/strict';
 import { serializeJsonLd, breadcrumbs, escapeXml } from '../src/lib/seo.ts';
 import config from '../astro.config.mjs';
 
+test('article images reserve space, keep the first image eager, and defer subsequent images', async () => {
+  const renderer = await config.markdown.processor.createRenderer({});
+  const { code } = await renderer.render('![First](/images/pqc-anthropic-joint-statement.webp)\n\n![Second](/images/pqc-musk-nsa-advisory.webp)');
+  const images = [...code.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
+  assert.equal(images.length, 2);
+  for (const image of images) {
+    assert.match(image, /width="[1-9]\d*"/);
+    assert.match(image, /height="[1-9]\d*"/);
+    assert.match(image, /decoding="async"/);
+  }
+  assert.match(images[0], /loading="eager"/);
+  assert.match(images[1], /loading="lazy"/);
+});
+
 test('configured Markdown preserves highlights, escaping, code and heading anchors after Astro upgrades', async () => {
   const renderer = await config.markdown.processor.createRenderer({});
   const { code, metadata } = await renderer.render('## A useful heading\n\nBefore ==&lt;unsafe&gt; & useful== after.\n\n`==literal==`\n\n[Source](https://example.com/)');
