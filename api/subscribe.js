@@ -3,6 +3,8 @@
 // and pings the owner (NOTIFY_EMAIL) that someone subscribed.
 // Env (set in Vercel): RESEND_API_KEY, RESEND_SEGMENT_ID, RESEND_FROM, NOTIFY_EMAIL
 
+import { latestPosts, welcomeEmail } from './_welcome.js';
+
 const SITE = 'https://whatithink.blog';
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/;
 
@@ -53,18 +55,9 @@ export async function POST(req) {
     return reply(req, 200, "you're already on the list.");
   }
 
+  const welcome = welcomeEmail(await latestPosts(3));
   await Promise.allSettled([
-    resend('/emails', {
-      from: RESEND_FROM,
-      to: email,
-      subject: "you're subscribed to what i think",
-      html: `<div style="font-family:ui-monospace,Menlo,monospace;font-size:14px;line-height:1.6;color:#000">
-<p>hey,</p>
-<p>you're on the list. when a new post goes up on <a href="${SITE}" style="color:#000">whatithink.blog</a>, it lands here.</p>
-<p>short, sourced, opinionated. no spam.</p>
-<p>dhruv</p></div>`,
-      text: `you're on the list. when a new post goes up on ${SITE}, it lands here.\n\ndhruv`,
-    }),
+    resend('/emails', { from: RESEND_FROM, to: email, subject: welcome.subject, html: welcome.html, text: welcome.text }),
     NOTIFY_EMAIL &&
       resend('/emails', {
         from: RESEND_FROM,
