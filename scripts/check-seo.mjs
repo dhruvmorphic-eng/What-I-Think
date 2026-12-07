@@ -19,6 +19,13 @@ for (const [file, html] of content) {
   const url = site + route;
   const links = [...html.matchAll(/<link\b[^>]*>/g)].map((match) => attrs(match[0]));
   const meta = [...html.matchAll(/<meta\b[^>]*>/g)].map((match) => attrs(match[0]));
+  const isErrorPage = route === '/404.html';
+  if (isErrorPage) {
+    assert.equal(meta.find((item) => item.name === 'robots')?.content, 'noindex, follow');
+    assert.equal(links.filter((link) => link.rel === 'canonical').length, 0);
+    assert.match(html, /Page not found/);
+    continue;
+  }
   assert.equal(links.filter((link) => link.rel === 'canonical').length, 1, `${route}: one canonical`);
   assert.equal(links.find((link) => link.rel === 'canonical').href, url, `${route}: canonical matches built route`);
   assert.equal(meta.find((item) => item.name === 'robots')?.content.includes('noindex'), false, `${route}: indexable`);
@@ -49,6 +56,11 @@ for (const [file, html] of content) {
     assert.ok(graph.some((node) => node['@type'] === 'BreadcrumbList'));
     assert.ok(!html.includes('js-loading'), `${route}: no delayed content visibility`);
     assert.match(html, /class="post-summary"/);
+    for (const match of html.matchAll(/<img\b[^>]*>/g)) {
+      const image = attrs(match[0]);
+      assert.ok(Number(image.width) > 0 && Number(image.height) > 0, `${route}: image reserves layout space`);
+      if (image.src.startsWith('/images/')) assert.ok(image.alt?.trim(), `${route}: article image has alternative text`);
+    }
     assert.ok((html.match(/class="post-body"[\s\S]*?<\/div>/)?.[0].length ?? 0) > 200, `${route}: article in static HTML`);
   }
   if (route.startsWith('/tags/') || route === '/topics/') {
