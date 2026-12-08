@@ -1,0 +1,70 @@
+---
+// Decorative, deterministic artwork: no client script or random hydration state.
+const columns = Array.from({ length: 7 }, (_, column) => column);
+const rows = Array.from({ length: 13 }, (_, row) => row);
+---
+<div class="quantum-art" aria-hidden="true" data-nosnippet>
+  {['left', 'right'].map((side, index) => (
+    <div class:list={['quantum-rail', side]}>
+      <svg viewBox="0 0 160 380" fill="none" focusable="false">
+        <g class="binary-field" fill="currentColor">
+          {rows.map((row) => columns.map((column) => (
+            <text x={10 + column * 23} y={20 + row * 18}
+              opacity={0.13 + ((row * 7 + column * 3 + index) % 5) * 0.12}>
+              {(row * 13 + column * 7 + index + Math.floor(row / 3)) % 2}
+            </text>
+          )))}
+        </g>
+        <g stroke="currentColor" stroke-width="1" opacity=".45">
+          <path d="M12 274H148M12 318H148M112 274V318" />
+          <rect x="43" y="261" width="26" height="26" fill="var(--bg)" />
+          <circle cx="112" cy="274" r="3" fill="currentColor" />
+          <circle cx="112" cy="318" r="8" fill="var(--bg)" />
+          <path d="M112 310V326M104 318H120" />
+        </g>
+        <g fill="currentColor" text-anchor="middle">
+          <text x="56" y="279" class="gate">H</text>
+          <text x="80" y="357" class="state">|0⟩ + |1⟩</text>
+          <text x="80" y="377" class="caption">SUPERPOSITION</text>
+        </g>
+      </svg>
+    </div>
+  ))}
+  <div class="quantum-footer">
+    <span>01001101<br />10110010<br />00101101</span>
+    <span class="footer-state">|0⟩ + |1⟩<small>SUPERPOSITION</small></span>
+    <span>10110010<br />01001101<br />11010010</span>
+  </div>
+</div>
+
+<style>
+  .quantum-art { pointer-events: none; user-select: none; color: var(--fg); }
+  .quantum-rail {
+    position: fixed;
+    bottom: 24px;
+    width: clamp(70px, calc((100vw - 760px) / 2 - 32px), 160px);
+    opacity: .65;
+  }
+  .left { left: max(16px, calc((100vw - 1160px) / 4)); }
+  .right { right: max(16px, calc((100vw - 1160px) / 4)); }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  text { font-family: "Fira Code", ui-monospace, monospace; font-size: 11px; }
+  .binary-field { mask-image: linear-gradient(transparent, #000 40%, #000 80%, transparent); }
+  .gate { font-size: 13px; opacity: .8; }
+  .state { font-size: 14px; letter-spacing: 2px; opacity: .8; }
+  .caption { font-size: 8px; letter-spacing: 2px; opacity: .5; }
+  .quantum-footer { display: none; }
+  @media (max-width: 959px) {
+    .quantum-rail { display: none; }
+    .quantum-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin: 32px 0 24px; padding: 20px 0;
+      border-block: 1px dashed #0002;
+      font-size: 11px; line-height: 1.8; letter-spacing: 3px;
+      color: #0006;
+    }
+    .footer-state { text-align: center; white-space: nowrap; font-size: 15px; color: #0009; }
+    small { display: block; font-size: 7px; letter-spacing: 1.5px; color: #0006; }
+  }
+  @media print { .quantum-art { display: none; } }
+</style>
