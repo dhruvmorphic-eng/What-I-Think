@@ -1,5 +1,6 @@
 ---
 import Subscribe from '../../components/Subscribe.astro';
+import QuantumMargins from '../../components/QuantumMargins.astro';
 import { getCollection, render } from 'astro:content';
 import { sourceIcon } from '../../lib/source-icon';
 import Base from '../../layouts/Base.astro';
@@ -106,6 +107,7 @@ const jsonLd = graph(
       </div>
     )}
   </article>
+  {post.id === 'quantum-computers-vs-encryption' && <QuantumMargins />}
   {related.length > 0 && <section class="related" aria-labelledby="related-title">
     <h2 id="related-title">related thoughts</h2>
     <ul>{related.map((p) => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a><p>{p.data.summary}</p></li>)}</ul>
