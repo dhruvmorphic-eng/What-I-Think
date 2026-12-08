@@ -7,14 +7,19 @@ const rows = Array.from({ length: 13 }, (_, row) => row);
   {['left', 'right'].map((side, index) => (
     <div class:list={['quantum-rail', side]}>
       <svg viewBox="0 0 160 380" fill="none" focusable="false">
-        <g class="binary-field" fill="currentColor">
-          {rows.map((row) => columns.map((column) => (
-            <text x={10 + column * 23} y={20 + row * 18}
-              opacity={0.13 + ((row * 7 + column * 3 + index) % 5) * 0.12}>
-              {(row * 13 + column * 7 + index + Math.floor(row / 3)) % 2}
-            </text>
-          )))}
-        </g>
+        <svg class="binary-field" x="0" y="0" width="160" height="244" viewBox="0 0 160 244" fill="currentColor" focusable="false">
+          {columns.map((column) => (
+            <g class="binary-column" style={`--fall-duration: ${28 + column * 3 + index * 5}s; --fall-delay: -${column * 7 + index * 11}s`}>
+              {/* Identical copies make the downward loop seamless. */}
+              {[-234, 0].map((offset) => rows.map((row) => (
+                <text x={10 + column * 23} y={20 + row * 18 + offset}
+                  opacity={0.13 + ((row * 7 + column * 3 + index) % 5) * 0.12}>
+                  {(row * 13 + column * 7 + index + Math.floor(row / 3)) % 2}
+                </text>
+              )))}
+            </g>
+          ))}
+        </svg>
         <g stroke="currentColor" stroke-width="1" opacity=".45">
           <path d="M12 274H148M12 318H148M112 274V318" />
           <rect x="43" y="261" width="26" height="26" fill="var(--bg)" />
@@ -49,7 +54,11 @@ const rows = Array.from({ length: 13 }, (_, row) => row);
   .right { right: max(16px, calc((100vw - 1160px) / 4)); }
   svg { display: block; width: 100%; height: auto; overflow: visible; }
   text { font-family: "Fira Code", ui-monospace, monospace; font-size: 11px; }
-  .binary-field { mask-image: linear-gradient(transparent, #000 40%, #000 80%, transparent); }
+  .binary-field { width: 160px; height: 244px; overflow: hidden; mask-image: linear-gradient(transparent, #000 40%, #000 80%, transparent); }
+  @keyframes binary-fall { from { transform: translateY(0); } to { transform: translateY(234px); } }
+  @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+    .binary-column { animation: binary-fall var(--fall-duration) linear var(--fall-delay) infinite; }
+  }
   .gate { font-size: 13px; opacity: .8; }
   .state { font-size: 14px; letter-spacing: 2px; opacity: .8; }
   .caption { font-size: 8px; letter-spacing: 2px; opacity: .5; }
