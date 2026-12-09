@@ -27,7 +27,8 @@
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^24.19.4",
     "@types/sanitize-html": "^2.16.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.172.1"
   },
   "engines": {
     "node": "24.x"
