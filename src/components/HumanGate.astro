@@ -28,11 +28,6 @@ const { part } = Astro.props as { part: 'head' | 'body' };
   #wit-gate .wit-line { margin: 0 0 10px; min-height: 1.4em; }
   #wit-gate .wit-cursor { display: inline-block; width: .6em; background: #000; animation: wit-blink 1s steps(1) infinite; }
   #wit-gate .wit-box { min-height: 65px; display: flex; justify-content: center; }
-  #wit-gate .wit-enter { display: none; width: 100%; margin-top: 10px; padding: 9px 12px; font: 600 13px 'Fira Code', ui-monospace, monospace; color: #fff; background: #000; border: 1px solid #000; cursor: pointer; text-align: left; transition: transform .08s ease, box-shadow .08s ease; box-shadow: 3px 3px 0 #9a9a9a; }
-  #wit-gate .wit-enter:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #9a9a9a; }
-  #wit-gate .wit-enter:active { transform: translate(2px,2px); box-shadow: 0 0 0 #9a9a9a; }
-  #wit-gate .wit-enter:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
-  #wit-gate.wit-ready .wit-enter { display: block; animation: wit-pop .2s ease-out; }
   #wit-gate .wit-foot { margin-top: 8px; font-size: 10px; opacity: .6; text-align: right; }
   @keyframes wit-blink { 50% { opacity: 0; } }
   @keyframes wit-pop { from { transform: translateY(6px) scale(.98); opacity: 0; } }
@@ -55,7 +50,6 @@ const { part } = Astro.props as { part: 'head' | 'body' };
         '<div class="wit-top"><span class="wit-name">what i think</span><span class="wit-dots">&#9632;&#9633;&#9633;</span></div>' +
         '<p class="wit-line" aria-live="polite"><span class="wit-text">&gt; checking you\'re human</span><span class="wit-cursor">&nbsp;</span></p>' +
         '<div class="wit-box" id="wit-ts"></div>' +
-        '<button type="button" class="wit-enter">[ enter &rarr; ]</button>' +
         '<div class="wit-foot">secured by cloudflare turnstile</div>' +
       '</div>';
     document.body.appendChild(gate);
@@ -64,30 +58,23 @@ const { part } = Astro.props as { part: 'head' | 'body' };
     var dots = gate.querySelector('.wit-dots');
     var done = false;
 
-    var enter = gate.querySelector('.wit-enter');
-
-    // check passed (or couldn't run): show the enter button and wait for the click
     function letIn(msg) {
       if (done) return;
       done = true;
       text.textContent = msg;
       dots.innerHTML = '&#9632;&#9632;&#9632;';
-      gate.classList.add('wit-ready');
-      try { enter.focus({ preventScroll: true }); } catch (e) {}
-    }
-
-    enter.addEventListener('click', function () {
       try { sessionStorage.setItem('wit-human', '1'); } catch (e) {}
-      text.textContent = '> welcome.';
-      gate.classList.add('wit-out');
-      setTimeout(function () { root.classList.remove('wit-gate'); gate.remove(); }, 360);
-    });
+      setTimeout(function () {
+        gate.classList.add('wit-out');
+        setTimeout(function () { root.classList.remove('wit-gate'); gate.remove(); }, 360);
+      }, 650);
+    }
 
     // never lock a reader out: if Turnstile can't load or errors, open up
     var failSafe = setTimeout(function () { letIn('> ok. come in.'); }, 15000);
 
-    // real key on the live site, a test key that always passes everywhere else
-    var key = /(^|\.)whatithink\.blog$/.test(location.hostname) ? siteKey : '1x00000000000000000000AA';
+    // real key on the live site, a test key that always asks for the click everywhere else
+    var key = /(^|\.)whatithink\.blog$/.test(location.hostname) ? siteKey : '3x00000000000000000000FF';
 
     window.witTurnstile = function () {
       dots.innerHTML = '&#9632;&#9632;&#9633;';
@@ -95,7 +82,7 @@ const { part } = Astro.props as { part: 'head' | 'body' };
         sitekey: key,
         theme: 'light',
         action: 'loader',
-        callback: function () { clearTimeout(failSafe); letIn("> human. confirmed."); },
+        callback: function () { clearTimeout(failSafe); letIn("> human. you're in."); },
         'error-callback': function () { clearTimeout(failSafe); letIn('> ok. come in.'); },
         'unsupported-callback': function () { clearTimeout(failSafe); letIn('> ok. come in.'); },
       });
