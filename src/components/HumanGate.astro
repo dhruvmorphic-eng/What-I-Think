@@ -1,0 +1,99 @@
+---
+// Small "are you human" card shown once per visit, using Cloudflare Turnstile.
+// It is cosmetic: bots, link previews and automated browsers skip it, and the
+// page underneath is always in the HTML, so search and AI tools read it as normal.
+const SITE_KEY = '0x4AAAAAAGnn5zd9-dj3Ji3Y';
+const { part } = Astro.props as { part: 'head' | 'body' };
+---
+{part === 'head' && <>
+<script is:inline>
+  (function () {
+    var force = /[?&]gate=1\b/.test(location.search);
+    var ua = navigator.userAgent || '';
+    var isBot = /bot|crawl|spider|slurp|scrap|headless|lighthouse|pagespeed|preview|claude\/|facebookexternalhit|whatsapp|telegram|discord|slack|linkedin|embedly|iframely|feed/i.test(ua) || navigator.webdriver;
+    if (!force && isBot) return;
+    try { if (!force && sessionStorage.getItem('wit-human')) return; } catch (e) {}
+    document.documentElement.classList.add('wit-gate');
+  })();
+</script>
+<style is:inline>
+  html.wit-gate, html.wit-gate body { overflow: hidden; }
+  html.wit-gate body > *:not(#wit-gate) { filter: blur(7px) grayscale(1); opacity: .55; pointer-events: none; user-select: none; }
+  #wit-gate { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: rgba(255,255,255,.35); transition: opacity .35s ease; }
+  #wit-gate.wit-out { opacity: 0; }
+  #wit-gate .wit-card { width: min(332px, calc(100vw - 32px)); background: #fff; color: #000; border: 1px solid #000; box-shadow: 6px 6px 0 #000; padding: 14px 14px 12px; font-family: 'Fira Code', ui-monospace, monospace; font-size: 13px; animation: wit-pop .25s ease-out; }
+  #wit-gate .wit-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  #wit-gate .wit-name { font-family: 'VT323', 'Fira Code', monospace; font-size: 24px; line-height: 1; }
+  #wit-gate .wit-dots { letter-spacing: 3px; font-size: 10px; }
+  #wit-gate .wit-line { margin: 0 0 10px; min-height: 1.4em; }
+  #wit-gate .wit-cursor { display: inline-block; width: .6em; background: #000; animation: wit-blink 1s steps(1) infinite; }
+  #wit-gate .wit-box { min-height: 65px; display: flex; justify-content: center; }
+  #wit-gate .wit-foot { margin-top: 8px; font-size: 10px; opacity: .6; text-align: right; }
+  @keyframes wit-blink { 50% { opacity: 0; } }
+  @keyframes wit-pop { from { transform: translateY(6px) scale(.98); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #wit-gate .wit-card, #wit-gate .wit-cursor { animation: none; } }
+</style>
+</>}
+{part === 'body' &&
+<script is:inline define:vars={{ siteKey: SITE_KEY }}>
+  (function () {
+    var root = document.documentElement;
+    if (!root.classList.contains('wit-gate')) return;
+
+    var gate = document.createElement('div');
+    gate.id = 'wit-gate';
+    gate.setAttribute('role', 'dialog');
+    gate.setAttribute('aria-modal', 'true');
+    gate.setAttribute('aria-label', 'Checking you are human');
+    gate.innerHTML =
+      '<div class="wit-card">' +
+        '<div class="wit-top"><span class="wit-name">what i think</span><span class="wit-dots">&#9632;&#9633;&#9633;</span></div>' +
+        '<p class="wit-line" aria-live="polite"><span class="wit-text">&gt; checking you\'re human</span><span class="wit-cursor">&nbsp;</span></p>' +
+        '<div class="wit-box" id="wit-ts"></div>' +
+        '<div class="wit-foot">secured by cloudflare turnstile</div>' +
+      '</div>';
+    document.body.appendChild(gate);
+
+    var text = gate.querySelector('.wit-text');
+    var dots = gate.querySelector('.wit-dots');
+    var done = false;
+
+    function letIn(msg) {
+      if (done) return;
+      done = true;
+      text.textContent = msg;
+      dots.innerHTML = '&#9632;&#9632;&#9632;';
+      try { sessionStorage.setItem('wit-human', '1'); } catch (e) {}
+      setTimeout(function () {
+        gate.classList.add('wit-out');
+        setTimeout(function () { root.classList.remove('wit-gate'); gate.remove(); }, 360);
+      }, 650);
+    }
+
+    // never lock a reader out: if Turnstile can't load or errors, open up
+    var failSafe = setTimeout(function () { letIn('> ok. come in.'); }, 15000);
+
+    // real key on the live site, a test key that always asks for the click everywhere else
+    var key = /(^|\.)whatithink\.blog$/.test(location.hostname) ? siteKey : '3x00000000000000000000FF';
+
+    window.witTurnstile = function () {
+      dots.innerHTML = '&#9632;&#9632;&#9633;';
+      window.turnstile.render('#wit-ts', {
+        sitekey: key,
+        theme: 'light',
+        action: 'loader',
+        callback: function () { clearTimeout(failSafe); letIn("> human. you're in."); },
+        'error-callback': function () { clearTimeout(failSafe); letIn('> ok. come in.'); },
+        'unsupported-callback': function () { clearTimeout(failSafe); letIn('> ok. come in.'); },
+      });
+    };
+
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=witTurnstile';
+    s.async = true;
+    s.defer = true;
+    s.onerror = function () { clearTimeout(failSafe); letIn('> ok. come in.'); };
+    document.head.appendChild(s);
+  })();
+</script>
+}

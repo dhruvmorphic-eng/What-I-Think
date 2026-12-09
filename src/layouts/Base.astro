@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { graph, serializeJsonLd, AUTHOR_URL } from '../lib/seo';
+import HumanGate from '../components/HumanGate.astro';
 
 interface Props {
   title?: string;
@@ -78,6 +79,7 @@ const schema = jsonLd ?? graph();
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+  <HumanGate part="head" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">skip to content</a>
@@ -91,6 +93,6 @@ const schema = jsonLd ?? graph();
       <a href="/rss.xml">rss</a>
     </span>
   </footer>
-
+  <HumanGate part="body" />
 </body>
 </html>
