@@ -1,5 +1,4 @@
 ---
-import Subscribe from '../../components/Subscribe.astro';
 import QuantumMargins from '../../components/QuantumMargins.astro';
 import { getCollection, render } from 'astro:content';
 import { sourceIcon } from '../../lib/source-icon';
@@ -112,7 +111,6 @@ const jsonLd = graph(
     <h2 id="related-title">related thoughts</h2>
     <ul>{related.map((p) => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a><p>{p.data.summary}</p></li>)}</ul>
   </section>}
-  <Subscribe compact />
   <aside class="author-note" aria-label="About the author">
     <p>Written by <a href="/about/">Dhruv Pradeep</a>. Personal views on AI, tech and the news, with sources linked above.</p>
   </aside>

@@ -1,18 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "whatithink",
-  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
-    "not_found_handling": "none",
-    "run_worker_first": ["/api/*"]
-  },
-  "vars": {
-    "RESEND_SEGMENT_ID": "22837013-2c7d-49b7-b284-c8e1e6c1956b",
-    "RESEND_FROM": "Dhruv Pradeep <writings@dhruvpradeep.in>"
+    "not_found_handling": "none"
   },
   "observability": { "enabled": true }
 }

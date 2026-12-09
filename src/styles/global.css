@@ -138,19 +138,3 @@ body { overflow-wrap: break-word; }
   .author { grid-template-columns: 1fr; gap: 18px; align-items: start; }
   .author-photo { width: 60%; }
 }
-
-/* subscribe box */
-.subscribe { border: 1px solid var(--fg); padding: 18px 20px; margin: 32px 0; }
-.subscribe h2 { margin: 0 0 4px; }
-.subscribe-note { margin: 0 0 12px; font-size: 13px; opacity: .75; }
-.subscribe-form { display: flex; gap: 8px; }
-.subscribe-form input[type="email"] { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--fg); background: var(--bg); color: var(--fg); border-radius: 0; }
-.subscribe-form input[type="email"]:focus { outline: 2px solid var(--fg); outline-offset: 1px; }
-.subscribe-form button { font: inherit; font-size: 14px; padding: 7px 14px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); cursor: pointer; border-radius: 0; }
-.subscribe-form button:hover { background: var(--bg); color: var(--fg); }
-.subscribe-form button:disabled { opacity: .5; cursor: wait; }
-.subscribe-msg { margin: 8px 0 0; font-size: 13px; min-height: 1em; }
-.subscribe-msg:empty { display: none; }
-.subscribe .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (max-width: 480px) { .subscribe-form { flex-direction: column; } }
