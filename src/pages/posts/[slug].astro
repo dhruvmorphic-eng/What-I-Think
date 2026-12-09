@@ -63,6 +63,7 @@ const jsonLd = graph(
   modified={post.data.updatedDate ?? post.data.date}
   tags={post.data.tags}
   jsonLd={jsonLd}
+  markdown={`/posts/${post.id}.md`}
 >
   <div class="progress" aria-hidden="true"></div>
   <main id="main-content">

@@ -1,5 +1,6 @@
 # Search engines and AI answer engines are welcome to crawl and cite this blog.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Googlebot

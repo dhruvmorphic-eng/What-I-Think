@@ -12,6 +12,7 @@ interface Props {
   tags?: string[];
   noindex?: boolean; // utility/error pages only
   jsonLd?: Record<string, unknown>; // structured data for search engines
+  markdown?: string; // site-relative path to a Markdown copy of the page
 }
 const {
   title = 'Dhruv Pradeep’s Blog — AI, Tech & Ideas | What I Think',
@@ -23,6 +24,7 @@ const {
   tags = [],
   noindex = false,
   jsonLd,
+  markdown,
 } = Astro.props;
 const year = new Date().getFullYear();
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -43,6 +45,7 @@ const schema = jsonLd ?? graph();
   <link rel="author" href={AUTHOR_URL}>
   <link rel="canonical" href={url}>
   <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+  {markdown && <link rel="alternate" type="text/markdown" title="Markdown" href={markdown}>}
   <link rel="alternate" type="application/rss+xml" title="what i think" href="/rss.xml">
   <meta name="theme-color" content="#ffffff">
 
