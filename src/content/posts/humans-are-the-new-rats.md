@@ -1,8 +1,9 @@
 ---
 title: Humans Are the New Rats
+seoTitle: "AI, Education and an Uncertain Future: Humans Are the New Rats"
 date: 2026-12-06
 tags: [ai, openai, education, singularity]
-summary: dec 1, 2022, @sama tweets and the day changed. i dropped out because education moves 10000x slower than ai, and i have no idea where this is heading.
+summary: "Dhruv Pradeep reflects on ChatGPT, leaving college and the gap between AI progress and education. A personal view of an uncertain future."
 sources:
   - title: "Sam Altman on X: today we launched ChatGPT"
     url: https://x.com/sama/status/1598038815599661056

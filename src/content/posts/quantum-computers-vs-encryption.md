@@ -2,7 +2,7 @@
 title: "Quantum Computers vs Encryption: What You Need to Know"
 date: 2026-12-07
 tags: [quantum, encryption, cybersecurity, ai, anthropic]
-summary: the nsa, google, microsoft, apple, openai, anthropic and cloudflare all said the same thing this week. upgrade your encryption. here's the simple version of why.
+summary: "How quantum computers threaten RSA and elliptic-curve encryption, why harvest-now-decrypt-later matters, and what post-quantum cryptography changes."
 sources:
   - title: "Why the race is on to protect encryption from AI and quantum computers (Reuters via The Star)"
     url: https://www.thestar.com.my/tech/tech-news/2026/12/04/explainer-why-the-race-is-on-to-protect-encryption-from-ai-and-quantum-computers

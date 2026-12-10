@@ -4,6 +4,8 @@ import { getCollection, render } from 'astro:content';
 import { sourceIcon } from '../../lib/source-icon';
 import Base from '../../layouts/Base.astro';
 import { fmt } from '../../lib/date';
+import { relatedPosts } from '../../lib/related';
+import { topicFor } from '../../lib/topics';
 import { tagSlug } from '../../lib/tags';
 import Tags from '../../components/Tags.astro';
 import { graph, PERSON_ID, WEBSITE_ID, BLOG_ID, wordCount, breadcrumbs } from '../../lib/seo';
@@ -16,12 +18,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((heading) => heading.depth === 2);
-const related = (await getCollection('posts', ({ data }) => !data.draft))
-  .filter((candidate) => candidate.id !== post.id)
-  .map((candidate) => ({ post: candidate, score: candidate.data.tags.filter((tag) => post.data.tags.map(tagSlug).includes(tagSlug(tag))).length }))
-  .filter((candidate) => candidate.score > 0)
-  .sort((a, b) => b.score - a.score || b.post.data.date.valueOf() - a.post.data.date.valueOf() || a.post.id.localeCompare(b.post.id))
-  .slice(0, 3).map((candidate) => candidate.post);
+const related = relatedPosts(post, await getCollection('posts', ({ data }) => !data.draft));
 // matches the file names written by scripts/favicons.mjs
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 // rough listening time at a calm speaking pace
@@ -42,6 +39,11 @@ const jsonLd = graph(
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     image: { '@type': 'ImageObject', url: new URL(`/og/${post.id}.png`, site).href, width: 1200, height: 630 },
     keywords: post.data.tags,
+    about: post.data.tags.map((tag) => ({
+      '@type': 'Thing', name: topicFor(tag).title,
+      url: new URL(`/tags/${tagSlug(tag)}/`, site).href,
+    })),
+    isAccessibleForFree: true,
     articleSection: post.data.tags[0],
     inLanguage: 'en',
     wordCount: wordCount(post.body),
@@ -55,7 +57,7 @@ const jsonLd = graph(
 );
 ---
 <Base
-  title={`${post.data.title} · what i think`}
+  title={`${post.data.seoTitle ?? post.data.title} · what i think`}
   description={post.data.summary}
   image={`/og/${post.id}.png`}
   type="article"

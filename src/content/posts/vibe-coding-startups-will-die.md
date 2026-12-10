@@ -2,7 +2,7 @@
 title: "I Predict 70% of Vibe-Coding Startups Will Die Within 15 Months"
 date: 2026-12-09
 tags: [ai, vibe-coding, startups, prediction]
-summary: anything, rocket and mocha are already gone. my bet is 70% of dedicated vibe-coding startups shut down, go inactive or hit serious financial distress by march 2028.
+summary: "Why I predict 70% of dedicated vibe-coding startups could fail by March 2028: model costs, weak retention and distribution. A personal forecast, not a statistic."
 sources:
   - title: "Vibe-coding startup Anything shuts down its AI app builder a year after reaching $100M valuation (TechCrunch, Dec 6, 2026)"
     url: https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/
