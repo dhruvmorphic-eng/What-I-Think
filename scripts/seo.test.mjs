@@ -30,3 +30,27 @@ test('breadcrumbs have consecutive positions and absolute destinations', () => {
 test('XML escapes URLs and titles without corrupting query parameters', () => {
   assert.equal(escapeXml(`https://example.com/?a=1&b=<"'>`), 'https://example.com/?a=1&amp;b=&lt;&quot;&apos;&gt;');
 });
+
+
+test('specific shared topics outrank broad tags; drafts, duplicates and self links are excluded', async () => {
+  const { relatedPosts } = await import('../src/lib/related.ts');
+  const post = (id, tags, date = '2026-12-01', draft = false) => ({ id, data: { tags, date: new Date(date), draft } });
+  const current = post('forecast', ['ai', 'vibe-coding']);
+  const project = post('project', ['Vibe Coding', 'vibe-coding']);
+  const general = post('general', ['ai'], '2026-12-09');
+  const other = post('other', ['ai']);
+  const draft = post('draft', ['vibe-coding'], '2026-12-10', true);
+  assert.deepEqual(relatedPosts(current, [current, general, project, other, draft]).map(p => p.id), ['project', 'general', 'other']);
+  assert.deepEqual(relatedPosts(current, [current, post('unrelated', ['politics'])]), []);
+  assert.deepEqual(relatedPosts(current, [current, project], 0), []);
+});
+
+test('article images reserve intrinsic dimensions and only later images load lazily', async () => {
+  const renderer = await config.markdown.processor.createRenderer({});
+  const { code } = await renderer.render('![Portrait](/images/dhruv-pradeep-480.webp)\n\n![Second image](/images/dhruv-pradeep-960.webp)');
+  assert.match(code, /width="480"/);
+  assert.match(code, /width="960"/);
+  assert.match(code, /height="600"/);
+  assert.match(code, /loading="eager"/);
+  assert.match(code, /loading="lazy"/);
+});

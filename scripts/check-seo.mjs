@@ -45,6 +45,18 @@ for (const [file, html] of content) {
   if (route.startsWith('/posts/')) {
     const article = graph.find((node) => node['@type'] === 'BlogPosting');
     assert.equal(article.url, url);
+    assert.equal(article.isAccessibleForFree, true);
+    assert.ok(article.about.length > 0 && article.about.every((topic) => topic.name && topic.url.startsWith(`${site}/tags/`)), `${route}: named topic entities`);
+    const markdown = links.find((link) => link.type === 'text/markdown');
+    assert.ok(markdown, `${route}: discoverable Markdown alternative`);
+    const markdownBody = await readFile(path.join(root, markdown.href), 'utf8');
+    assert.ok(markdownBody.includes(url) && markdownBody.includes('Dhruv Pradeep'), `${route}: Markdown canonical attribution`);
+    for (const imageTag of html.matchAll(/<img\b[^>]*>/g)) {
+      const image = attrs(imageTag[0]);
+      if (!image.src?.startsWith('/images/')) continue;
+      assert.ok(Number(image.width) > 0 && Number(image.height) > 0, `${route}: image dimensions prevent layout shift`);
+      assert.ok(image.alt?.trim(), `${route}: article image has descriptive alternative text`);
+    }
     assert.ok(new Date(article.dateModified) >= new Date(article.datePublished));
     assert.ok(graph.some((node) => node['@type'] === 'BreadcrumbList'));
     assert.ok(!html.includes('js-loading'), `${route}: no delayed content visibility`);

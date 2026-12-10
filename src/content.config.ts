@@ -6,7 +6,8 @@ import { glob } from 'astro/loaders';
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: z.object({
-    title: z.string(),
+    title: z.string().min(1),
+    seoTitle: z.string().min(1).optional(),
     date: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     summary: z.string(),

@@ -42,6 +42,7 @@ const { part } = Astro.props as { part: 'head' | 'body' };
 
     var gate = document.createElement('div');
     gate.id = 'wit-gate';
+    gate.setAttribute('data-nosnippet', '');
     gate.setAttribute('role', 'dialog');
     gate.setAttribute('aria-modal', 'true');
     gate.setAttribute('aria-label', 'Checking you are human');
