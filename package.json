@@ -5,7 +5,7 @@
   "scripts": {
     "favicons": "node scripts/favicons.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/favicons.mjs",
+    "prebuild": "node scripts/favicons.mjs && node scripts/images.mjs",
     "build": "astro check && node --test scripts/seo.test.mjs && astro build && node scripts/check-seo.mjs",
     "preview": "astro preview",
     "test": "node --test scripts/seo.test.mjs",

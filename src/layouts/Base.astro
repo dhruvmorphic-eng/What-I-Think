@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
 import { graph, serializeJsonLd, AUTHOR_URL } from '../lib/seo';
 import HumanGate from '../components/HumanGate.astro';
@@ -76,9 +77,9 @@ const schema = jsonLd ?? graph();
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+  <link rel="preload" href="/fonts/fira-code-latin-46c6557d.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://challenges.cloudflare.com">
+  <link rel="preload" href="/fonts/vt323-latin-baeb41f0.woff2" as="font" type="font/woff2" crossorigin>
   <HumanGate part="head" />
 </head>
 <body>
