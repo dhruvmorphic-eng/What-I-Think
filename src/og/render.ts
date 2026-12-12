@@ -79,11 +79,40 @@ async function sourceStack(sources: { url: string }[], cy: number): Promise<stri
   return out;
 }
 
-export async function postImage(title: string, date: string, sources: { url: string }[] = []): Promise<Buffer> {
+// official logo of the post's subject, drawn in a framed box on the right of the title
+type Subject = { name: string; wordmark: string; icon?: string };
+const LOGO_W = 250;
+async function dataUri(publicPath: string, height: number): Promise<{ uri: string; w: number; h: number }> {
+  const file = path.join(process.cwd(), 'public', publicPath);
+  const buf = await sharp(file, { density: 300 }).resize({ height }).png().toBuffer();
+  const meta = await sharp(buf).metadata();
+  return { uri: `data:image/png;base64,${buf.toString('base64')}`, w: meta.width!, h: meta.height! };
+}
+async function subjectLogo(subject: Subject, top: number, bottom: number): Promise<string> {
+  const x = W - PAD - LOGO_W;
+  const box = `<rect x="${x}" y="${top}" width="${LOGO_W}" height="${bottom - top}" fill="#fff" stroke="#000" stroke-width="2"/>`;
+  const word = await dataUri(subject.wordmark, 52);
+  const ww = Math.min(word.w, LOGO_W - 40);
+  const wh = Math.round(word.h * (ww / word.w));
+  let out = `<rect x="${x + 8}" y="${top + 8}" width="${LOGO_W}" height="${bottom - top}" fill="#000"/>${box}`;
+  let wy = top + (bottom - top - wh) / 2;
+  if (subject.icon) {
+    const icon = await dataUri(subject.icon, 120);
+    const gap = 16;
+    const total = icon.h + gap + wh;
+    const iy = top + (bottom - top - total) / 2;
+    out += `<image href="${icon.uri}" x="${x + (LOGO_W - icon.w) / 2}" y="${iy}" width="${icon.w}" height="${icon.h}"/>`;
+    wy = iy + icon.h + gap;
+  }
+  out += `<image href="${word.uri}" x="${x + (LOGO_W - ww) / 2}" y="${wy}" width="${ww}" height="${wh}"/>`;
+  return out;
+}
+
+export async function postImage(title: string, date: string, sources: { url: string }[] = [], subject?: Subject): Promise<Buffer> {
   const stack = await sourceStack(sources, H - 152);
   const maxLines = stack ? 3 : 4;
   // pick the largest size that fits
-  const usable = W - PAD * 2;
+  const usable = W - PAD * 2 - (subject ? LOGO_W + 40 : 0);
   let size = 64;
   let lines = wrap(title, Math.floor(usable / (size * 0.6)));
   while (lines.length > maxLines && size > 36) {
@@ -102,6 +131,7 @@ export async function postImage(title: string, date: string, sources: { url: str
   ${badge}
   ${dashed(160)}
   ${titleSvg}
+  ${subject ? await subjectLogo(subject, 196, stack ? 440 : 470) : ''}
   ${stack}
   ${dashed(H - 110)}
   <text x="${PAD}" y="${H - 55}" font-family="Fira Code" font-size="28" fill="#000">[${esc(date)}] · by Dhruv Pradeep</text>

@@ -53,6 +53,12 @@ h1, h2 { font-size: 15px; font-weight: 600; margin: 0; }
 .back { display: inline-block; margin-bottom: 8px; }
 .post-title { font-size: 20px; line-height: 1.35; margin: 8px 0 4px; }
 .post-date { margin: 0; }
+/* official logo of the company a post is about */
+.subject { display: flex; align-items: center; gap: 10px; margin: 10px 0 0; font-size: 13px; }
+.subject a { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border: 1px solid #000; box-shadow: 3px 3px 0 #000; text-decoration: none; background: #fff; }
+.subject a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #000; }
+.subject img { display: block; height: 18px; width: auto; }
+.subject img:first-child:not(:last-child) { height: 24px; }
 article p { margin: 0 0 16px; }
 .post-body a { color: var(--link); }
 .post-body a:hover { background: var(--link); color: var(--bg); }

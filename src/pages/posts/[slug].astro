@@ -25,6 +25,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 160));
 const site = Astro.site!;
+const subject = post.data.subject;
 const url = new URL(`/posts/${post.id}/`, site).href;
 const jsonLd = graph(
   breadcrumbs([{ name: 'what i think', url: site.href }, { name: post.data.title, url }]),
@@ -43,6 +44,11 @@ const jsonLd = graph(
       '@type': 'Thing', name: topicFor(tag).title,
       url: new URL(`/tags/${tagSlug(tag)}/`, site).href,
     })),
+    ...(subject && { mentions: [{
+      '@type': 'Organization', name: subject.name, url: subject.url, sameAs: subject.url,
+      logo: { '@type': 'ImageObject', url: new URL(subject.wordmark, site).href },
+      image: new URL(subject.icon ?? subject.wordmark, site).href,
+    }] }),
     isAccessibleForFree: true,
     articleSection: post.data.tags[0],
     inLanguage: 'en',
@@ -76,6 +82,13 @@ const jsonLd = graph(
     <p class="post-date">[<time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>] &middot; by <a rel="author" href="/about/">Dhruv Pradeep</a></p>
     {post.data.updatedDate && <p class="post-date">updated <time datetime={post.data.updatedDate.toISOString()}>{fmt(post.data.updatedDate)}</time></p>}
     <Tags tags={post.data.tags} />
+    {subject && <p class="subject">
+      <span>about</span>
+      <a href={subject.url} target="_blank" rel="noopener" aria-label={`${subject.name} official website`}>
+        {subject.icon && <img src={subject.icon} alt={`${subject.name} icon`} width="97" height="256" />}
+        <img src={subject.wordmark} alt={`${subject.name} logo`} width="243" height="59" />
+      </a>
+    </p>}
     <p class="listen" hidden>
       <button type="button" class="listen-play" aria-label="Listen to this post">&#9654; listen &middot; {minutes} min</button>
       <button type="button" class="listen-stop" aria-label="Stop listening" hidden>&#9632; stop</button>
