@@ -91,9 +91,12 @@ article p { margin: 0 0 16px; }
 footer { font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
 footer p { margin: 0; }
 /* page views (last 30 days) badge, home header */
-.views { display: inline-flex; height: 26px; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid var(--fg); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.views svg { width: 14px; height: 14px; fill: currentColor; }
-.views #views-n { display: inline-block; min-width: 3.2ch; text-align: right; }
+.views { position: relative; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.views svg { width: 13px; height: 13px; fill: currentColor; }
+.views-info { display: inline-flex; align-items: center; justify-content: center; width: 13px; height: 13px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; font: italic 600 9px/1 Georgia, serif; cursor: help; }
+.views-tip { position: absolute; left: 0; top: calc(100% + 6px); z-index: 5; width: max-content; max-width: 240px; padding: 6px 8px; background: var(--fg); color: var(--bg); font-size: 11px; line-height: 1.4; white-space: normal; opacity: 0; visibility: hidden; transition: opacity .12s; pointer-events: none; }
+.views-info:hover + .views-tip, .views-info:focus + .views-tip { opacity: 1; visibility: visible; }
+.views #views-n { display: inline-block; min-width: 3ch; }
 .footer-links { display: flex; gap: 12px; }
 
 /* ---------- source favicon stack (post list) ---------- */

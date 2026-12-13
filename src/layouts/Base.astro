@@ -104,7 +104,7 @@ const schema = jsonLd ?? graph();
       var count = !/[?&]noview\b/.test(location.search) && /(^|\.)whatithink\.blog$/.test(location.hostname);
       fetch('/api/views', { method: count ? 'POST' : 'GET', keepalive: true })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) { if (el && d && typeof d.views30 === 'number') { el.textContent = fmt(d.views30); el.parentNode.title = d.views30.toLocaleString('en-US') + ' page views in the last 30 days'; } })
+        .then(function (d) { if (el && d && typeof d.views30 === 'number') { el.textContent = fmt(d.views30); } })
         .catch(function () {});
     })();
   </script>
