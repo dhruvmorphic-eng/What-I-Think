@@ -54,3 +54,13 @@ test('article images reserve intrinsic dimensions and only later images load laz
   assert.match(code, /loading="eager"/);
   assert.match(code, /loading="lazy"/);
 });
+
+test('pending Turnstile verification leaves public pages readable and interactive', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const gate = await readFile(new URL('../src/components/HumanGate.astro', import.meta.url), 'utf8');
+  const layout = await readFile(new URL('../src/layouts/Base.astro', import.meta.url), 'utf8');
+  assert.match(layout, /<\/footer>\s*<HumanGate \/>/);
+  assert.doesNotMatch(gate, /document\.documentElement|navigator\.userAgent|blur\(|position:\s*fixed|aria-modal|pointer-events:\s*none/);
+  assert.match(gate, /data-nosnippet/);
+  assert.match(gate, /turnstile\.render/);
+});
