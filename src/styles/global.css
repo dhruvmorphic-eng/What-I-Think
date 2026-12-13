@@ -29,8 +29,6 @@ h1, h2 { font-size: 15px; font-weight: 600; margin: 0; }
 ::selection { background: var(--mark-bg); color: var(--mark-fg); }
 
 /* ---------- header ---------- */
-.primary-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: 14px; }
-.primary-links a { padding-block: 3px; }
 .post h3.meta { margin: 0; font: inherit; }
 .site-title { text-transform: lowercase; font-family: var(--head-font); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: .01em; }
 .tagline { margin: 4px 0 0; }
