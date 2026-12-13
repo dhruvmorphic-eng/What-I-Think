@@ -16,6 +16,7 @@ const descriptions = new Set();
 const navigation = new Map();
 let internalLinks = 0;
 let newest = [];
+let lastPublished = 0;
 for (const [file, html] of content) {
   const route = '/' + path.relative(root, file).replace(/index\.html$/, '').replaceAll(path.sep, '/');
   const url = site + route;
@@ -37,7 +38,12 @@ for (const [file, html] of content) {
   assert.ok(html.includes('<a href="/">What I Think Blog</a>'), route + ': branded link home');
   if (route === '/') {
     assert.match(html, /<h1[^>]*>What I Think Blog/);
-    newest = graph.find(node => node['@type'] === 'Blog').blogPost.slice(0, 2).map(post => post.url);
+    const posts = graph.find(node => node['@type'] === 'Blog').blogPost;
+    newest = posts.slice(0, 2).map(post => post.url);
+    lastPublished = Math.max(...posts.map(post => Date.parse(post.datePublished)));
+    assert.equal(Date.parse(posts[0].datePublished), lastPublished);
+    const firstLink = html.split(/<main\b[^>]*>/)[1].match(/<a\b[^>]*href="([^"]+)"/);
+    assert.equal(site + firstLink[1], newest[0], 'latest article leads homepage navigation');
   }
   const author = graph.find((node) => node['@type'] === 'Person');
   assert.ok(author, `${route}: author entity`);
@@ -102,6 +108,13 @@ const sitemap = await readFile(path.join(root, 'sitemap-0.xml'), 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => decode(match[1]));
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'sitemap has no duplicate URLs');
 assert.deepEqual(new Set(sitemapUrls), canonicalPages, 'sitemap covers exactly the canonical HTML pages');
+const changes = new Map([...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(.*?)<\/lastmod>/g)]
+  .map(([, url, date]) => [decode(url), Date.parse(date)]));
+for (const url of canonicalPages) {
+  if (url === site + '/' || url === site + '/topics/' || url.startsWith(site + '/tags/')) {
+    assert.ok(changes.get(url) >= lastPublished, url + ': sitemap reflects latest publication');
+  }
+}
 // A sitemap entry alone cannot substitute for crawlable navigation.
 const reachable = new Set([site + '/']);
 for (const page of reachable) {
