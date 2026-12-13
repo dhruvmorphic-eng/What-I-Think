@@ -49,6 +49,13 @@ const jsonLd = graph(
       logo: { '@type': 'ImageObject', url: new URL(subject.wordmark, site).href },
       image: new URL(subject.icon ?? subject.wordmark, site).href,
     }] }),
+    ...(post.data.videos.length && { video: post.data.videos.map((v) => ({
+      '@type': 'VideoObject', name: v.title, description: v.title,
+      thumbnailUrl: new URL(v.thumbnail, site).href, uploadDate: v.uploadDate,
+      ...(v.duration && { duration: v.duration }),
+      embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
+      url: `https://www.youtube.com/watch?v=${v.youtubeId}`,
+    })) }),
     isAccessibleForFree: true,
     articleSection: post.data.tags[0],
     inLanguage: 'en',

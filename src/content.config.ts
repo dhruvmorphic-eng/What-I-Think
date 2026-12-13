@@ -23,6 +23,14 @@ const posts = defineCollection({
       wordmark: z.string().startsWith('/images/'),
       icon: z.string().startsWith('/images/').optional(),
     }).optional(),
+    // YouTube videos embedded in the post, for VideoObject structured data
+    videos: z.array(z.object({
+      youtubeId: z.string().regex(/^[\w-]{11}$/),
+      title: z.string().min(1),
+      uploadDate: z.string(),
+      duration: z.string().regex(/^PT/).optional(),
+      thumbnail: z.string().startsWith('/images/'),
+    })).default([]),
     draft: z.boolean().default(false),
   }).refine((post) => !post.updatedDate || post.updatedDate >= post.date, {
     message: 'updatedDate must not precede date',
