@@ -97,6 +97,21 @@ const schema = jsonLd ?? graph();
   </footer>
   <HumanGate part="body" />
   <script is:inline>
+    // click-to-play YouTube: the page ships only a thumbnail; the player loads on click
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.yt-play');
+      if (!b) return;
+      var box = b.parentNode, id = box.getAttribute('data-yt');
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('data-title') || 'YouTube video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      box.replaceChild(f, b);
+    });
+  </script>
+  <script is:inline>
     // site-wide page view counter (worker/index.js): counts this page load; the home header shows the 30-day total
     (function () {
       var el = document.getElementById('views-n');
