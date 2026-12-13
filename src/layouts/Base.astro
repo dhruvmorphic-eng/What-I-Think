@@ -80,7 +80,6 @@ const schema = jsonLd ?? graph();
   <link rel="preload" href="/fonts/fira-code-latin-46c6557d.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preconnect" href="https://challenges.cloudflare.com">
   <link rel="preload" href="/fonts/vt323-latin-baeb41f0.woff2" as="font" type="font/woff2" crossorigin>
-  <HumanGate part="head" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">skip to content</a>
@@ -95,7 +94,7 @@ const schema = jsonLd ?? graph();
       <a href="/rss.xml">rss</a>
     </nav>
   </footer>
-  <HumanGate part="body" />
+  <HumanGate />
   <script is:inline>
     // click-to-play YouTube: the page ships only a thumbnail; the player loads on click
     document.addEventListener('click', function (e) {
