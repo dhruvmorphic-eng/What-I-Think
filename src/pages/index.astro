@@ -33,8 +33,8 @@ const jsonLd = graph({
 <Base jsonLd={jsonLd}>
   <!-- [block: header] -->
   <header>
-    <h1 class="site-title">What I Think<span aria-hidden="true">_</span></h1>
-    <p class="tagline">a personal blog about AI, technology and startups.</p>
+    <h1 class="site-title">What I Think Blog<span aria-hidden="true">_</span></h1>
+    <p class="tagline">firsthand experiments and opinions on AI, technology and startups.</p>
     <p class="byline">
       <span>written by <a rel="author" href="/about/">Dhruv Pradeep</a></span>
       <a class="icon" href="https://dhruvpradeep.in/" target="_blank" rel="noopener me" aria-label="dhruvpradeep.in" title="dhruvpradeep.in">
@@ -70,7 +70,7 @@ const jsonLd = graph({
       <p>For a deeper dive, read about <a href="/posts/quantum-computers-vs-encryption/">quantum computing and encryption</a>
         or <a href="/posts/singularity-what-it-is-and-what-we-do/">what the AI singularity means</a>.</p>
     </section>
-    <h2>latest thoughts</h2>
+    <h2 id="latest">latest posts</h2>
     <ul class="posts">
       {posts.map((p) => (
         <li class="post">

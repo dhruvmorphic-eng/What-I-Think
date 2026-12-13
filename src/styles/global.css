@@ -30,7 +30,7 @@ h1, h2 { font-size: 15px; font-weight: 600; margin: 0; }
 
 /* ---------- header ---------- */
 .post h3.meta { margin: 0; font: inherit; }
-.site-title { text-transform: lowercase; font-family: var(--head-font); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: .01em; }
+.site-title { text-transform: lowercase; font-family: var(--head-font); font-weight: 400; font-size: clamp(28px, 9vw, 56px); line-height: 1; letter-spacing: .01em; }
 .tagline { margin: 4px 0 0; }
 
 /* byline + icons */

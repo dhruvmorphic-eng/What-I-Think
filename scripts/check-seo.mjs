@@ -15,6 +15,7 @@ const titles = new Set();
 const descriptions = new Set();
 const navigation = new Map();
 let internalLinks = 0;
+let newest = [];
 for (const [file, html] of content) {
   const route = '/' + path.relative(root, file).replace(/index\.html$/, '').replaceAll(path.sep, '/');
   const url = site + route;
@@ -33,6 +34,11 @@ for (const [file, html] of content) {
   const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.length, 1, `${route}: one schema graph`);
   const graph = JSON.parse(scripts[0][1])['@graph'];
+  assert.ok(html.includes('<a href="/">What I Think Blog</a>'), route + ': branded link home');
+  if (route === '/') {
+    assert.match(html, /<h1[^>]*>What I Think Blog/);
+    newest = graph.find(node => node['@type'] === 'Blog').blogPost.slice(0, 2).map(post => post.url);
+  }
   const author = graph.find((node) => node['@type'] === 'Person');
   assert.ok(author, `${route}: author entity`);
   assert.equal(author.name, 'Dhruv Pradeep');
@@ -101,6 +107,12 @@ const reachable = new Set([site + '/']);
 for (const page of reachable) {
   for (const target of navigation.get(page) ?? []) {
     if (canonicalPages.has(target)) reachable.add(target);
+  }
+}
+assert.ok(newest.length > 0);
+for (const [url, links] of navigation) {
+  if (url === site + '/' || url.startsWith(site + '/tags/')) {
+    for (const post of newest) assert.ok(links.includes(post), url + ': missing recent post ' + post);
   }
 }
 assert.deepEqual(reachable, canonicalPages, 'every canonical page is linked from the homepage or a reachable page');

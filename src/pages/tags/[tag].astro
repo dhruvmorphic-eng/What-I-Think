@@ -12,9 +12,16 @@ export async function getStaticPaths() {
   const posts = (await getCollection('posts', ({ data }) => !data.draft))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
   const tags = [...new Set(posts.flatMap((p) => p.data.tags.map(tagSlug)))];
-  return tags.map((tag) => ({ params: { tag }, props: { tag, posts: posts.filter((p) => p.data.tags.map(tagSlug).includes(tag)) } }));
+  const latest = posts.slice(0, 2);
+  return tags.map((tag) => {
+    const tagged = posts.filter((p) => p.data.tags.map(tagSlug).includes(tag));
+    return {
+      params: { tag },
+      props: { tag, posts: tagged, recent: latest.filter((p) => !tagged.includes(p)) },
+    };
+  });
 }
-const { tag, posts } = Astro.props;
+const { tag, posts, recent } = Astro.props;
 const topic = topicFor(tag);
 const url = `${SITE}tags/${tag}/`;
 const jsonLd = graph(
@@ -42,5 +49,14 @@ const jsonLd = graph(
         <Tags tags={p.data.tags} />
       </li>)}
     </ul>
+    {recent.length > 0 && (
+      <nav class="toc" aria-labelledby="recent-heading">
+        <h2 id="recent-heading">latest posts in other topics</h2>
+        <ul>{recent.map((p) => (
+          <li><a href={`/posts/${p.id}/`}>{p.data.title}</a></li>
+        ))}</ul>
+        <a href="/#latest">all posts on What I Think Blog</a>
+      </nav>
+    )}
   </main>
 </Base>
