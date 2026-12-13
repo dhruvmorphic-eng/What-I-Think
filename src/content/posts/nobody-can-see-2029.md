@@ -1,9 +1,9 @@
 ---
 title: "Nobody Can See 2029. Not Even the Guy Building It."
-seoTitle: "AI Singularity: Why Nobody Can Predict 2029, Not Even Sam Altman"
-date: 2026-12-13
+seoTitle: "Why Sam Altman Can’t Predict 2029 in the Age of AI"
+date: 2026-12-13T15:53:16+05:30
 tags: [ai, singularity, jobs, education, openai, anthropic]
-summary: "Sam Altman can't predict 2029, AI is speeding up AI research, and entry-level jobs are quietly vanishing. Why the AI singularity looks like fog, not robots."
+summary: "Sam Altman says he can’t confidently predict 2029. Could the first sign of the AI singularity be an entry-level job that never gets posted?"
 sources:
   - title: "AI made me quit my PhD (The Nerd Stash on Timmy McAllister's video)"
     url: https://thenerdstash.com/florida-phd-student-drops-out-after-professors-allegedly-use-ai-to-create-assignments-that-students-complete-with-ai-we-are-all-cooked/
@@ -12,7 +12,7 @@ sources:
   - title: "OpenAI CEO on Where AI Takes Us Next (a16z)"
     url: https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/
   - title: "METR: Anthropic AI R&D acceleration assessment"
-    url: https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment
+    url: https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/
   - title: "METR Finds Anthropic's AI-Assisted R&D Moving Twice as Fast (AlphaSignal)"
     url: https://alphasignal.ai/news/metr-finds-anthropic-s-ai-assisted-r-d-moving-twice-as-fast
   - title: "AI Is Now the Leading Reason Employers Cite for Layoffs (eWeek)"
@@ -35,11 +35,13 @@ AI made the lecture slides. AI wrote the assignments. Students used AI to finish
 
 His lab head told the group at the start of this year that writing code by hand was probably wasted effort. Read that again. A computer science lab told computer scientists to stop writing code.
 
-Then on December 6, Sam Altman went on the a16z Show and said we're on the eve of the singularity. He said that in 2000 you could predict 2020 pretty well, and in 2020 you could still predict 2025. Now, in his words, "I don't feel like I can make a super confident prediction about 2029."
+Then on December 6, Sam Altman went on [the a16z Show](https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/) and said we're on the eve of [the singularity](/posts/singularity-what-it-is-and-what-we-do/). He said that in 2000 you could predict 2020 pretty well, and in 2020 you could still predict 2025. Now, in his words, "I don't feel like I can make a super confident prediction about 2029."
 
 The man running the company building this thing can't see four years ahead. That's not a soundbite. That's the whole problem.
 
-## The fog
+<span id="the-fog" aria-hidden="true"></span>
+
+## Why does AI make 2029 so hard to predict?
 
 For basically all of human history, the future was a slightly upgraded version of the present. Your parents could give you a map. Study, get a degree, get a job, climb. The map was boring, but it was a map. You could argue with it, and you could at least see it.
 
@@ -47,7 +49,7 @@ That map is gone. Not torn up, just blank.
 
 Every career decision is a bet on what the world looks like in four to ten years. Which degree, which skill, which city, which company. If the most informed person in AI says he can't call 2029, then every plan you make right now is a guess dressed up as a strategy. Your college counsellor is guessing. Your manager is guessing. The government is definitely guessing.
 
-And the fog is getting thicker, not thinner. In November, an independent research group called METR spent almost three months inside Anthropic to answer one question: is AI speeding up the building of AI? Their answer was yes. Anthropic's models have been improving about 1.9 times faster since October 2025, and METR estimates roughly 80% of that speed-up comes from the AI itself. Staff said the most capable internal model made them about 12 times more productive. In early 2025 that number was about 1.2.
+And the fog is getting thicker, not thinner. In November, [an independent research group called METR](https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/) spent almost three months inside Anthropic to answer one question: is AI speeding up the building of AI? Their answer was yes. Anthropic's models have been improving about 1.9 times faster since October 2025, and METR estimates roughly 80% of that speed-up comes from the AI itself. Staff said the most capable internal model made them about 12 times more productive. In early 2025 that number was about 1.2.
 
 That's the loop people have been warning about for decades. The thing is improving the thing. One safety researcher said the pace might beat the AI 2027 scenario, which was supposed to be the scary forecast.
 
@@ -55,13 +57,15 @@ This is why the singularity is fucked up. Not killer robots, not some sci-fi apo
 
 ![A black hole with a glowing orange accretion disk: past the event horizon, nothing can be seen, which is why the AI singularity is named after one](/images/singularity-black-hole-event-horizon.webp)
 
-## The job market is already feeling it
+<span id="the-job-market-is-already-feeling-it" aria-hidden="true"></span>
+
+## What happens when entry-level jobs disappear?
 
 In 2025, US companies blamed AI for about 55,000 job cuts. By mid-June 2026, they had already blamed it for 87,714, and AI had been the most-cited reason for layoffs three months in a row. Amazon cut 16,000 corporate jobs in January, on top of 14,000 in October. These aren't struggling companies. Many of them are posting record profits and cutting anyway.
 
-Meanwhile, entry-level corporate listings on Handshake are down 15% and applications per job are up 30%. One Georgia Tech grad told NPR she had applied to more than 500 entry-level jobs. Five hundred. She did everything right, and it wasn't enough.
+Meanwhile, entry-level corporate listings on Handshake are down 15% and applications per job are up 30%. One Georgia Tech grad [told NPR](https://npr.org/2026/08/18/nx-s1-5910677/recent-college-graduates-employment-job-artificial-intelligence) she had applied to more than 500 entry-level jobs. Five hundred. She did everything right, and it wasn't enough.
 
-To be fair, the economists aren't screaming yet. A new NBER paper found that unemployment among recent US grads in summer 2026 wasn't unusually high compared with earlier summers. Some analysts say companies are "AI-washing," using AI as a clean excuse for cuts they wanted to make anyway.
+To be fair, the economists aren't screaming yet. [A new NBER paper](https://www.nber.org/papers/w35796) found that unemployment among recent US grads in summer 2026 wasn't unusually high compared with earlier summers. Some analysts say companies are "AI-washing," using AI as a clean excuse for cuts they wanted to make anyway.
 
 Fine. But that's exactly what scares me.
 
@@ -69,7 +73,9 @@ Unemployment data tells you what already happened. It's a rear-view mirror. And 
 
 By the time the stats catch up, a whole generation will have spent years applying into a void and blaming themselves.
 
-## People don't even know what they're getting done
+<span id="people-dont-even-know-what-theyre-getting-done" aria-hidden="true"></span>
+
+## Who’s making the bets on AI in work and education?
 
 This is the part nobody talks about. The people doing it don't fully understand what they're doing, and the people it's being done to don't know it's happening.
 
@@ -79,7 +85,9 @@ And the people building the models? The METR report itself admits large uncertai
 
 Nobody is fully in control of this. That's not a conspiracy. It's worse than a conspiracy. A conspiracy at least has someone with a plan.
 
-## So what is this, really
+<span id="so-what-is-this-really" aria-hidden="true"></span>
+
+## What would the AI singularity feel like?
 
 ![A white voxel human figure, fists clenched, with a halo of scattered letters around its head on a black background](/images/singularity-voxel-human-letters-halo.webp)
 
