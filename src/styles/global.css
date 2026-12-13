@@ -90,9 +90,9 @@ article p { margin: 0 0 16px; }
 /* ---------- footer ---------- */
 footer { font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
 footer p { margin: 0; }
-/* total page views badge */
-.views { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border: 1px solid var(--fg); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.views svg { fill: currentColor; }
+/* page views (last 30 days) badge, home header */
+.views { display: inline-flex; height: 26px; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid var(--fg); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.views svg { width: 14px; height: 14px; fill: currentColor; }
 .views #views-n { display: inline-block; min-width: 3.2ch; text-align: right; }
 .footer-links { display: flex; gap: 12px; }
 

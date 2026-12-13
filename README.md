@@ -12,11 +12,13 @@
 ### quick takes on whatever the world is talking about_
 short. sourced. opinionated. one idea per post.
 
+[![views (last 30 days)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwhatithink.blog%2Fapi%2Fviews&query=%24.views30&label=views%20(30d)&color=000&labelColor=333&style=for-the-badge&logo=eye&logoColor=fff&cacheSeconds=1800)](https://whatithink.blog)
+
 [**🌐 whatithink.blog**](https://whatithink.blog) &nbsp;·&nbsp; [📡 RSS](https://whatithink.blog/rss.xml) &nbsp;·&nbsp; [🤖 llms.txt](https://whatithink.blog/llms.txt) &nbsp;·&nbsp; [🧑‍💻 about](https://whatithink.blog/about/)
 
 ![Astro](https://img.shields.io/badge/Astro_5-000?style=for-the-badge&logo=astro&logoColor=fff)
 ![Markdown](https://img.shields.io/badge/posts-Markdown-000?style=for-the-badge&logo=markdown&logoColor=fff)
-![Vercel](https://img.shields.io/badge/deploy-Vercel-000?style=for-the-badge&logo=vercel&logoColor=fff)
+![Cloudflare](https://img.shields.io/badge/deploy-Cloudflare_Workers-000?style=for-the-badge&logo=cloudflare&logoColor=fff)
 ![JS](https://img.shields.io/badge/client_JS-~0kb-000?style=for-the-badge)
 ![Tracking](https://img.shields.io/badge/tracking-none-000?style=for-the-badge)
 
