@@ -27,8 +27,13 @@ const minutes = Math.max(1, Math.round(words / 160));
 const site = Astro.site!;
 const subject = post.data.subject;
 const url = new URL(`/posts/${post.id}/`, site).href;
+const sectionTag = post.data.tags.find(tag => tagSlug(tag) !== 'ai') ?? post.data.tags[0];
+const section = sectionTag && {
+  name: topicFor(sectionTag).title,
+  url: new URL('/tags/' + tagSlug(sectionTag) + '/', site).href,
+};
 const jsonLd = graph(
-  breadcrumbs([{ name: 'what i think', url: site.href }, { name: post.data.title, url }]),
+  breadcrumbs([{ name: 'what i think', url: site.href }, ...(section ? [section] : []), { name: post.data.title, url }]),
   {
     '@type': 'BlogPosting',
     '@id': `${url}#post`,
@@ -50,7 +55,7 @@ const jsonLd = graph(
       image: new URL(subject.icon ?? subject.wordmark, site).href,
     }] }),
     isAccessibleForFree: true,
-    articleSection: post.data.tags[0],
+    articleSection: section ? section.name : undefined,
     inLanguage: 'en',
     wordCount: wordCount(post.body),
     timeRequired: `PT${minutes}M`,
@@ -63,7 +68,7 @@ const jsonLd = graph(
 );
 ---
 <Base
-  title={`${post.data.seoTitle ?? post.data.title} · what i think`}
+  title={`${post.data.seoTitle ?? post.data.title} | What I Think`}
   description={post.data.summary}
   image={`/og/${post.id}.png`}
   type="article"
@@ -75,7 +80,7 @@ const jsonLd = graph(
 >
   <div class="progress" aria-hidden="true"></div>
   <main id="main-content">
-  <nav aria-label="Breadcrumb"><a class="back" href="/">&larr; all thoughts</a> / <span>thought</span></nav>
+  <nav aria-label="Breadcrumb"><a class="back" href="/">&larr; What I Think</a>{section && <> / <a href={section.url}>{section.name}</a></>}</nav>
 
   <header>
     <h1 class="post-title">{post.data.title}</h1>
@@ -97,7 +102,7 @@ const jsonLd = graph(
 
   <hr>
 
-  <article>
+  <article id="post">
     <p class="post-summary">{post.data.summary}</p>
     {toc.length >= 3 && <nav class="toc" aria-label="On this page">
       <h2>on this page</h2>

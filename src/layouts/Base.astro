@@ -17,8 +17,8 @@ interface Props {
   markdown?: string; // site-relative path to a Markdown copy of the page
 }
 const {
-  title = 'Dhruv Pradeep’s Blog — AI, Tech & Ideas | What I Think',
-  description = 'What I Think is Dhruv Pradeep’s personal blog: sourced perspectives on artificial intelligence, technology, building with AI and the news.',
+  title = 'What I Think Blog — AI & Technology by Dhruv Pradeep',
+  description = 'What I Think is Dhruv Pradeep’s blog on AI, technology and startups. Read first-hand coding experiments, explainers and opinions with links to original sources.',
   image = '/og.png',
   type = 'website',
   published,
@@ -52,7 +52,7 @@ const schema = jsonLd ?? graph();
   <meta name="theme-color" content="#ffffff">
 
   <!-- link previews -->
-  <meta property="og:site_name" content="what i think">
+  <meta property="og:site_name" content="What I Think">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content={type}>
   <meta property="og:title" content={title}>
@@ -88,11 +88,12 @@ const schema = jsonLd ?? graph();
   <hr>
   <footer>
     <p>&copy; {year} whatithink.blog &middot; written by a human.</p>
-    <span class="footer-links">
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/">What I Think</a>
       <a href="/topics/">topics</a>
-      <a href="/about/">about Dhruv</a>
+      <a href="/about/">about Dhruv Pradeep</a>
       <a href="/rss.xml">rss</a>
-    </span>
+    </nav>
   </footer>
   <HumanGate part="body" />
   <script is:inline>

@@ -1,5 +1,6 @@
 ---
 title: Delimitation Passed. Federalism Took the Hit.
+seoTitle: "India’s Delimitation Bill and Federalism in the Lok Sabha"
 date: 2026-12-02
 tags: [india, politics, delimitation, federalism]
 summary: the lok sabha passed the delimitation bill 363 to 166. the south keeps its seats, but the states lose their say in their own parliament.

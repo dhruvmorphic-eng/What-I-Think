@@ -13,6 +13,7 @@ const content = new Map(await Promise.all(pages.map(async (file) => [file, await
 const canonicalPages = new Set();
 const titles = new Set();
 const descriptions = new Set();
+const navigation = new Map();
 let internalLinks = 0;
 for (const [file, html] of content) {
   const route = '/' + path.relative(root, file).replace(/index\.html$/, '').replaceAll(path.sep, '/');
@@ -66,6 +67,14 @@ for (const [file, html] of content) {
   if (route.startsWith('/tags/') || route === '/topics/') {
     assert.ok(graph.some((node) => node['@type'] === 'CollectionPage' && node.mainEntity['@type'] === 'ItemList'));
   }
+  const destinations = [...html.matchAll(/<a\b[^>]*>/g)].map(match => attrs(match[0]).href)
+    .filter(Boolean).map(href => new URL(href, url)).filter(target => target.origin === site)
+    .map(target => site + target.pathname);
+  navigation.set(url, destinations);
+  const trail = graph.find(node => node['@type'] === 'BreadcrumbList')?.itemListElement ?? [];
+  for (const crumb of trail.slice(0, -1)) {
+    assert.ok(destinations.includes(crumb.item), `${route}: breadcrumb parent must be linked`);
+  }
   const references = [...html.matchAll(/<(?:a|img|script|link)\b[^>]*>/g)].flatMap((match) => {
     const attributes = attrs(match[0]);
     return [attributes.href, attributes.src].filter(Boolean);
@@ -87,10 +96,19 @@ const sitemap = await readFile(path.join(root, 'sitemap-0.xml'), 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => decode(match[1]));
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'sitemap has no duplicate URLs');
 assert.deepEqual(new Set(sitemapUrls), canonicalPages, 'sitemap covers exactly the canonical HTML pages');
+// A sitemap entry alone cannot substitute for crawlable navigation.
+const reachable = new Set([site + '/']);
+for (const page of reachable) {
+  for (const target of navigation.get(page) ?? []) {
+    if (canonicalPages.has(target)) reachable.add(target);
+  }
+}
+assert.deepEqual(reachable, canonicalPages, 'every canonical page is linked from the homepage or a reachable page');
 const rss = await readFile(path.join(root, 'rss.xml'), 'utf8');
 const llms = await readFile(path.join(root, 'llms.txt'), 'utf8');
 const full = await readFile(path.join(root, 'llms-full.txt'), 'utf8');
 for (const url of canonicalPages) {
+  if (url.includes('/tags/')) assert.ok(llms.includes(url), `${url}: topic map coverage`);
   if (url.includes('/posts/')) {
     assert.ok(rss.includes(url), `${url}: RSS coverage`);
     assert.ok(llms.includes(url), `${url}: llms.txt coverage`);

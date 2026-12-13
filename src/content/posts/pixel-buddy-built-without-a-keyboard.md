@@ -1,5 +1,6 @@
 ---
 title: I Built a Claude Code Plugin Without Touching My Keyboard
+seoTitle: "Pixel Buddy — Building a Claude Code Plugin by Voice"
 date: 2026-12-04
 tags: [claude, vibe-coding, open-source]
 summary: a tiny orange pixel buddy for claude code, built by just talking to claude with wispr flow. free, open source, and anyone can use it.

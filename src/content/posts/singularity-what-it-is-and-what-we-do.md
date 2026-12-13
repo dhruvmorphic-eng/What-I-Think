@@ -1,5 +1,6 @@
 ---
 title: "The Singularity: What It Is, What Could Go Wrong, and What We Do About It"
+seoTitle: "What Is the Technological Singularity? AI Risks Explained"
 date: 2026-12-06
 tags: [ai, singularity, ai-safety, elon]
 summary: elon tweeted "welcome to the singularity". here's what the word actually means, how real the path looks, what could go wrong, and what to do about it.
