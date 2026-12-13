@@ -29,7 +29,10 @@ h1, h2 { font-size: 15px; font-weight: 600; margin: 0; }
 ::selection { background: var(--mark-bg); color: var(--mark-fg); }
 
 /* ---------- header ---------- */
-.site-title { font-family: var(--head-font); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: .01em; }
+.primary-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: 14px; }
+.primary-links a { padding-block: 3px; }
+.post h3.meta { margin: 0; font: inherit; }
+.site-title { text-transform: lowercase; font-family: var(--head-font); font-weight: 400; font-size: 56px; line-height: 1; letter-spacing: .01em; }
 .tagline { margin: 4px 0 0; }
 
 /* byline + icons */
@@ -152,6 +155,8 @@ body { overflow-wrap: break-word; }
   .author-photo { width: 60%; }
 }
 
+.reading-guide { margin-bottom: 24px; }
+.reading-guide p { margin: 8px 0; font-size: 14px; }
 /* click-to-play YouTube embed (no player code until clicked) */
 .yt { margin: 8px 0 16px; }
 .yt-play, .yt iframe { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid var(--fg); background: #000; cursor: pointer; }

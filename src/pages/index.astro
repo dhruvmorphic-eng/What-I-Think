@@ -12,7 +12,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 const jsonLd = graph({
   '@type': 'Blog',
   '@id': BLOG_ID,
-  name: 'what i think',
+  name: 'What I Think',
   url: SITE,
   description: 'Quick, sourced takes on AI, tech and whatever the world is talking about.',
   inLanguage: 'en',
@@ -33,8 +33,8 @@ const jsonLd = graph({
 <Base jsonLd={jsonLd}>
   <!-- [block: header] -->
   <header>
-    <h1 class="site-title">what i think_</h1>
-    <p class="tagline">personal takes on AI, technology and the news.</p>
+    <h1 class="site-title">What I Think<span aria-hidden="true">_</span></h1>
+    <p class="tagline">a personal blog about AI, technology and startups.</p>
     <p class="byline">
       <span>written by <a rel="author" href="/about/">Dhruv Pradeep</a></span>
       <a class="icon" href="https://dhruvpradeep.in/" target="_blank" rel="noopener me" aria-label="dhruvpradeep.in" title="dhruvpradeep.in">
@@ -56,17 +56,32 @@ const jsonLd = graph({
         <span role="tooltip" id="views-tip" class="views-tip">Page views in the last 30 days, based on Cloudflare analytics. Bots aren't counted.</span>
       </span>
     </p>
+    <nav class="primary-links" aria-label="Main">
+      <a href="/topics/">all topics</a>
+      <a href="/tags/ai/">AI</a>
+      <a href="/tags/vibe-coding/">vibe coding</a>
+      <a href="/tags/startups/">startups</a>
+      <a href="/about/">about Dhruv Pradeep</a>
+    </nav>
   </header>
 
   <hr>
 
   <!-- [block: thoughts] every post, newest first -->
   <main id="main-content">
+    <section class="reading-guide" aria-labelledby="start-here">
+      <h2 id="start-here">start here</h2>
+      <p>I built <a href="/posts/pixel-buddy-built-without-a-keyboard/">Pixel Buddy by talking to Claude Code</a>.
+        The business side raises a different question.
+        <a href="/posts/vibe-coding-startups-will-die/">Can AI app builders make money</a> when writing code gets cheaper for everyone?</p>
+      <p>For a deeper dive, read about <a href="/posts/quantum-computers-vs-encryption/">quantum computing and encryption</a>
+        or <a href="/posts/singularity-what-it-is-and-what-we-do/">what the AI singularity means</a>.</p>
+    </section>
     <h2>latest thoughts</h2>
     <ul class="posts">
       {posts.map((p) => (
         <li class="post">
-          <span class="meta">[<time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>] <a href={`/posts/${p.id}/`}>{p.data.title}</a></span>
+          <h3 class="meta">[<time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>] <a href={`/posts/${p.id}/`}>{p.data.title}</a></h3>
           <p>{p.data.summary}</p>
           <SourceIcons sources={p.data.sources} href={`/posts/${p.id}/`} />
           <Tags tags={p.data.tags} />

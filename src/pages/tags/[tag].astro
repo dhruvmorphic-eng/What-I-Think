@@ -27,9 +27,9 @@ const jsonLd = graph(
   },
 );
 ---
-<Base title={`${topic.title} · what i think`} description={topic.description} jsonLd={jsonLd}>
+<Base title={`${topic.title} | What I Think`} description={topic.description} jsonLd={jsonLd}>
   <main id="main-content">
-    <nav aria-label="Breadcrumb"><a href="/">all thoughts</a> / <a href="/topics/">topics</a> / <span>{topic.title}</span></nav>
+    <nav aria-label="Breadcrumb"><a href="/">What I Think</a> / <a href="/topics/">topics</a> / <span>{topic.title}</span></nav>
     <h1 class="tag-page-title">{topic.title}</h1>
     <p class="topic-intro">{topic.intro}</p>
     <p class="post-date">{posts.length} {posts.length === 1 ? 'thought' : 'thoughts'} by <a href="/about/">Dhruv Pradeep</a></p>

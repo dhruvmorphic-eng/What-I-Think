@@ -1,5 +1,6 @@
 ---
 title: Cursor Is Grok Build Now. Here's How Elon Got There in 8 Months.
+seoTitle: "Did Grok Buy Cursor? The SpaceX Acquisition Timeline"
 date: 2026-12-01
 updatedDate: 2026-12-06
 tags: [ai, elon, spacex, cursor]

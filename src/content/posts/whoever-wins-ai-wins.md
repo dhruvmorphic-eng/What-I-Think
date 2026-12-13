@@ -1,5 +1,6 @@
 ---
 title: "“Whoever Wins AI, Wins” — So Why Does Everyone Feel Like They’re Losing?"
+seoTitle: "Whoever Wins AI, Wins? The Economics and Risks of the AI Race"
 date: 2026-12-02
 tags: [ai, anthropic, recession, china]
 summary: ai is the economy, a superpower race and, according to some of the people building it, a safety gamble. what one researcher who quit anthropic warned, and why the money behind it looks shaky.
