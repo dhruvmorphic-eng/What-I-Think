@@ -88,6 +88,10 @@ const schema = jsonLd ?? graph();
   <hr>
   <footer>
     <p>&copy; {year} whatithink.blog &middot; written by a human.</p>
+    <span class="views" id="views" title="Total page views" data-nosnippet>
+      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 5C6.5 5 2.4 9.1 1 12c1.4 2.9 5.5 7 11 7s9.6-4.1 11-7c-1.4-2.9-5.5-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-2.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
+      <span id="views-n">…</span> views
+    </span>
     <span class="footer-links">
       <a href="/topics/">topics</a>
       <a href="/about/">about Dhruv</a>
@@ -95,5 +99,18 @@ const schema = jsonLd ?? graph();
     </span>
   </footer>
   <HumanGate part="body" />
+  <script is:inline>
+    // site-wide page view counter (worker/index.js): counts this page load, then shows the total
+    (function () {
+      var el = document.getElementById('views-n');
+      if (!el || !window.fetch) return;
+      var fmt = function (n) { return n < 1000 ? String(n) : (n / 1000).toFixed(n < 10000 ? 2 : 1).replace(/\.?0+$/, '') + 'k'; };
+      var count = !/[?&]noview\b/.test(location.search) && /(^|\.)whatithink\.blog$/.test(location.hostname);
+      fetch('/api/views', { method: count ? 'POST' : 'GET', keepalive: true })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && typeof d.views === 'number') { el.textContent = fmt(d.views); el.parentNode.title = d.views.toLocaleString('en-US') + ' total page views'; } })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>

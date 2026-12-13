@@ -1,11 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "whatithink",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
     "html_handling": "force-trailing-slash",
     "not_found_handling": "none"
   },
+  "d1_databases": [
+    { "binding": "VIEWS", "database_name": "whatithink-views", "database_id": "839f8954-f2b0-4fa6-8835-18940422d5e8" }
+  ],
   "observability": { "enabled": true }
 }
