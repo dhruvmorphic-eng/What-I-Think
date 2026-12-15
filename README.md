@@ -12,7 +12,7 @@
 ### quick takes on whatever the world is talking about_
 short. sourced. opinionated. one idea per post.
 
-[![views (last 30 days)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwhatithink.blog%2Fapi%2Fviews&query=%24.views30&label=views%20(30d)&color=000&labelColor=333&style=for-the-badge&logo=eye&logoColor=fff&cacheSeconds=1800)](https://whatithink.blog)
+[![views (all-time)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwhatithink.blog%2Fapi%2Fviews&query=%24.views&label=views&color=000&labelColor=333&style=for-the-badge&logo=eye&logoColor=fff&cacheSeconds=1800)](https://whatithink.blog)
 
 [**🌐 whatithink.blog**](https://whatithink.blog) &nbsp;·&nbsp; [📡 RSS](https://whatithink.blog/rss.xml) &nbsp;·&nbsp; [🤖 llms.txt](https://whatithink.blog/llms.txt) &nbsp;·&nbsp; [🧑‍💻 about](https://whatithink.blog/about/)
 

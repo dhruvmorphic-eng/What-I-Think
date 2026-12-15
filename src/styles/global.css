@@ -92,7 +92,7 @@ article p { margin: 0 0 16px; }
 /* ---------- footer ---------- */
 footer { font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
 footer p { margin: 0; }
-/* page views (last 30 days) badge, home header */
+/* page views (all-time) badge, home header */
 .views { position: relative; display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .views svg { width: 13px; height: 13px; fill: currentColor; }
 .views-info { display: inline-flex; align-items: center; justify-content: center; width: 13px; height: 13px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; font: italic 600 9px/1 Georgia, serif; cursor: help; }

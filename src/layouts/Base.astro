@@ -122,7 +122,7 @@ const schema = jsonLd ?? graph();
       var count = !/[?&]noview\b/.test(location.search) && /(^|\.)whatithink\.blog$/.test(location.hostname);
       fetch('/api/views', { method: count ? 'POST' : 'GET', keepalive: true })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) { if (el && d && typeof d.views30 === 'number') { el.textContent = fmt(d.views30); } })
+        .then(function (d) { if (el && d && typeof d.views === 'number') { el.textContent = fmt(d.views); } })
         .catch(function () {});
     })();
   </script>
