@@ -1,5 +1,6 @@
 ---
 title: "Quantum Computers vs Encryption: What You Need to Know"
+seoTitle: "Can Quantum Computers Break Encryption?"
 date: 2026-12-07
 tags: [quantum, encryption, cybersecurity, ai, anthropic]
 summary: "How quantum computers threaten RSA and elliptic-curve encryption, why harvest-now-decrypt-later matters, and what post-quantum cryptography changes."

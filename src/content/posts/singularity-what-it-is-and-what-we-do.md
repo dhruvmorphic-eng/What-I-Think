@@ -1,9 +1,9 @@
 ---
 title: "The Singularity: What It Is, What Could Go Wrong, and What We Do About It"
-seoTitle: "What Is the Technological Singularity? AI Risks Explained"
+seoTitle: "What Is the Technological Singularity?"
 date: 2026-12-06
 tags: [ai, singularity, ai-safety, elon]
-summary: elon tweeted "welcome to the singularity". here's what the word actually means, how real the path looks, what could go wrong, and what to do about it.
+summary: "What would happen if AI improved faster than we could predict? A guide to the technological singularity, the risks and what we can do about them."
 sources:
   - title: "Vinge, The Coming Technological Singularity (1993)"
     url: https://edoras.sdsu.edu/~vinge/misc/singularity.html

@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { SITE_NAME } from './seo';
 import { fmt } from './date';
 
 export const SITE = 'https://whatithink.blog';
@@ -6,7 +7,7 @@ export const SITE = 'https://whatithink.blog';
 export const allPosts = async () =>
   (await getCollection('posts', ({ data }) => !data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-export const intro = `# what i think (whatithink.blog)
+export const intro = `# ${SITE_NAME} (whatithink.blog)
 
 > Quick, sourced takes on AI, tech and whatever the world is talking about. Written by Dhruv Pradeep, co-founder and CEO of Cnvrted. Each post is short, opinionated and lists its sources.
 

@@ -1,9 +1,9 @@
 ---
 title: "“Whoever Wins AI, Wins” — So Why Does Everyone Feel Like They’re Losing?"
-seoTitle: "Whoever Wins AI, Wins? The Economics and Risks of the AI Race"
+seoTitle: "“Whoever Wins AI, Wins” — At What Cost?"
 date: 2026-12-02
 tags: [ai, anthropic, recession, china]
-summary: ai is the economy, a superpower race and, according to some of the people building it, a safety gamble. what one researcher who quit anthropic warned, and why the money behind it looks shaky.
+summary: "What did Trump mean by “whoever wins AI, wins”? The US–China race, the money behind it and why an Anthropic researcher walked away."
 sources:
   - title: "Jacob Coxon, resignation post on X (September 8, 2026)"
     url: https://x.com/hilbertspaess/status/2097476196791709843

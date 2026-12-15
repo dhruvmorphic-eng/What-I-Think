@@ -1,7 +1,7 @@
 // Shared structured-data pieces (schema.org), so search engines and AI answer
 // engines see one consistent author, site and blog across every page.
 export const SITE = 'https://whatithink.blog/';
-export const SITE_NAME = 'What I Think';
+export const SITE_NAME = 'What I Think Blog';
 export const PERSON_ID = 'https://dhruvpradeep.in/#person';
 export const AUTHOR_URL = `${SITE}about/`;
 export const WEBSITE_ID = `${SITE}#website`;
@@ -13,7 +13,7 @@ export const person = {
   name: 'Dhruv Pradeep',
   url: AUTHOR_URL,
   mainEntityOfPage: { '@id': AUTHOR_URL },
-  description: 'Dhruv Pradeep is the author of what i think, a personal blog about AI, technology and the news, and co-founder and CEO of Cnvrted.',
+  description: 'Dhruv Pradeep is the author of What I Think Blog, a personal blog about AI, technology and the news, and co-founder and CEO of Cnvrted.',
   jobTitle: 'Co-founder & CEO, Cnvrted',
   image: { '@type': 'ImageObject', url: `${SITE}images/dhruv-pradeep-960.webp`, width: 960, height: 1200 },
   sameAs: [
@@ -28,7 +28,7 @@ export const website = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   name: SITE_NAME,
-  alternateName: ['What I Think Blog', 'whatithink.blog'],
+  alternateName: ['What I Think', 'whatithink.blog'],
   url: SITE,
   inLanguage: 'en',
   description: 'Quick, sourced takes on AI, tech and the news everyone is talking about, by Dhruv Pradeep.',

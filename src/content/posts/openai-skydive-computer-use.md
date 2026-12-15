@@ -1,9 +1,9 @@
 ---
 title: "Skydive Is Cool. That's What Scares Me."
-seoTitle: "OpenAI Skydive Review: Fast AI Computer Use Is Cool and Scary"
+seoTitle: "OpenAI Skydive Review — AI Takes Over My Mac"
 date: 2026-12-15T14:21:11+05:30
 tags: [ai, openai, ai-agents, singularity, prediction]
-summary: "OpenAI's Skydive runs your Mac in real time, 17x faster than old computer use. I'm using it and it's great. Why 2027 is the cool year and 2028 is when we get rotted."
+summary: "I tried OpenAI Skydive on my Mac. It opens apps, writes emails and edits files in real time. The part that worried me was how quickly I got used to it."
 videos:
   - youtubeId: PTuBIC_1tmc
     title: "Meet Skydive in ChatGPT | OpenAI"

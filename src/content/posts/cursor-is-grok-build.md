@@ -1,10 +1,10 @@
 ---
 title: Cursor Is Grok Build Now. Here's How Elon Got There in 8 Months.
-seoTitle: "Did Grok Buy Cursor? The SpaceX Acquisition Timeline"
+seoTitle: "Did Grok Buy Cursor? How SpaceX Took Over"
 date: 2026-12-01
 updatedDate: 2026-12-06
 tags: [ai, elon, spacex, cursor]
-summary: "Did Grok buy Cursor? SpaceX acquired it, then renamed it Grok Build. The acquisition timeline and what changes for developers."
+summary: "SpaceX bought Cursor and renamed it Grok Build. Follow the eight-month timeline and see what changed for developers."
 sources:
   - title: SpaceX gives Cursor a new name and faster interface (9to5Mac)
     url: https://9to5mac.com/2026/11/30/spacex-gives-cursor-a-new-name-and-faster-interface/

@@ -8,7 +8,7 @@ import { relatedPosts } from '../../lib/related';
 import { topicFor } from '../../lib/topics';
 import { tagSlug } from '../../lib/tags';
 import Tags from '../../components/Tags.astro';
-import { graph, PERSON_ID, WEBSITE_ID, BLOG_ID, wordCount, breadcrumbs } from '../../lib/seo';
+import { SITE_NAME, graph, PERSON_ID, WEBSITE_ID, BLOG_ID, wordCount, breadcrumbs } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -33,7 +33,7 @@ const section = sectionTag && {
   url: new URL('/tags/' + tagSlug(sectionTag) + '/', site).href,
 };
 const jsonLd = graph(
-  breadcrumbs([{ name: 'what i think', url: site.href }, ...(section ? [section] : []), { name: post.data.title, url }]),
+  breadcrumbs([{ name: SITE_NAME, url: site.href }, ...(section ? [section] : []), { name: post.data.title, url }]),
   {
     '@type': 'BlogPosting',
     '@id': `${url}#post`,
@@ -71,11 +71,11 @@ const jsonLd = graph(
     isPartOf: { '@id': BLOG_ID },
     citation: post.data.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
   },
-  { '@type': 'Blog', '@id': BLOG_ID, name: 'what i think', url: site.href, isPartOf: { '@id': WEBSITE_ID } },
+  { '@type': 'Blog', '@id': BLOG_ID, name: SITE_NAME, url: site.href, isPartOf: { '@id': WEBSITE_ID } },
 );
 ---
 <Base
-  title={`${post.data.seoTitle ?? post.data.title} | What I Think`}
+  title={post.data.seoTitle ?? post.data.title}
   description={post.data.summary}
   image={`/og/${post.id}.png`}
   type="article"
@@ -87,7 +87,7 @@ const jsonLd = graph(
 >
   <div class="progress" aria-hidden="true"></div>
   <main id="main-content">
-  <nav aria-label="Breadcrumb"><a class="back" href="/">&larr; What I Think</a>{section && <> / <a href={section.url}>{section.name}</a></>}</nav>
+  <nav aria-label="Breadcrumb"><a class="back" href="/">&larr; {SITE_NAME}</a>{section && <> / <a href={section.url}>{section.name}</a></>}</nav>
 
   <header>
     <h1 class="post-title">{post.data.title}</h1>
@@ -137,7 +137,7 @@ const jsonLd = graph(
   {post.id === 'quantum-computers-vs-encryption' && <QuantumMargins />}
   {related.length > 0 && <section class="related" aria-labelledby="related-title">
     <h2 id="related-title">related thoughts</h2>
-    <ul>{related.map((p) => <li><a href={`/posts/${p.id}/`}>{p.data.title}</a><p>{p.data.summary}</p></li>)}</ul>
+    <ul>{related.map((p) => <li><a href={`/posts/${p.id}/`}>{p.data.seoTitle ?? p.data.title}</a><p>{p.data.summary}</p></li>)}</ul>
   </section>}
   <aside class="author-note" aria-label="About the author">
     <p>Written by <a href="/about/">Dhruv Pradeep</a>. Personal views on AI, tech and the news, with sources linked above.</p>

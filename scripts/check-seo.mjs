@@ -45,6 +45,16 @@ for (const [file, html] of content) {
     const firstLink = html.split(/<main\b[^>]*>/)[1].match(/<a\b[^>]*href="([^"]+)"/);
     assert.equal(site + firstLink[1], newest[0], 'latest article leads homepage navigation');
   }
+  const brand = 'What I Think Blog';
+  assert.equal(title.split(brand).length, 2, route + ': brand appears exactly once in title');
+  assert.ok(route === '/' ? title.startsWith(brand) : title.endsWith(' | ' + brand), route + ': title order');
+  assert.equal(graph.find(node => node['@type'] === 'WebSite')?.name, brand);
+  assert.equal(meta.find(item => item.property === 'og:site_name')?.content, brand);
+  assert.equal(meta.find(item => item.property === 'og:title')?.content, title);
+  assert.equal(meta.find(item => item.name === 'twitter:title')?.content, title);
+  for (const link of html.matchAll(/<a\b[^>]*href="\/posts\/[^"#]+\/"[^>]*>([^<]+)<\/a>/g)) {
+    assert.ok(link[1].trim() && !link[1].includes(brand), route + ': use specific article link text');
+  }
   const author = graph.find((node) => node['@type'] === 'Person');
   assert.ok(author, `${route}: author entity`);
   assert.equal(author.name, 'Dhruv Pradeep');
