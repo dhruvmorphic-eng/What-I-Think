@@ -1,9 +1,9 @@
 ---
 title: Humans Are the New Rats
-seoTitle: "AI, Education and an Uncertain Future: Humans Are the New Rats"
+seoTitle: "Why I Left College as AI Took Off"
 date: 2026-12-06
 tags: [ai, openai, education, singularity]
-summary: "Dhruv Pradeep reflects on ChatGPT, leaving college and the gap between AI progress and education. A personal view of an uncertain future."
+summary: "AI tools changed faster than my classes did. Here’s why I left and what still worries me about learning in the age of AI."
 sources:
   - title: "Sam Altman on X: today we launched ChatGPT"
     url: https://x.com/sama/status/1598038815599661056

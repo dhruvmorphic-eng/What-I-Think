@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import { fmt } from '../lib/date';
 import Tags from '../components/Tags.astro';
 import SourceIcons from '../components/SourceIcons.astro';
-import { graph, PERSON_ID, WEBSITE_ID, BLOG_ID, SITE } from '../lib/seo';
+import { SITE_NAME, graph, PERSON_ID, WEBSITE_ID, BLOG_ID, SITE } from '../lib/seo';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -12,7 +12,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
 const jsonLd = graph({
   '@type': 'Blog',
   '@id': BLOG_ID,
-  name: 'What I Think',
+  name: SITE_NAME,
   url: SITE,
   description: 'Quick, sourced takes on AI, tech and whatever the world is talking about.',
   inLanguage: 'en',
@@ -33,7 +33,7 @@ const jsonLd = graph({
 <Base jsonLd={jsonLd}>
   <!-- [block: header] -->
   <header>
-    <h1 class="site-title">What I Think Blog<span aria-hidden="true">_</span></h1>
+    <h1 class="site-title">{SITE_NAME}<span aria-hidden="true">_</span></h1>
     <p class="tagline">firsthand experiments and opinions on AI, technology and startups.</p>
     <p class="byline">
       <span>written by <a rel="author" href="/about/">Dhruv Pradeep</a></span>
@@ -66,9 +66,9 @@ const jsonLd = graph({
     <ul class="posts">
       {posts.map((p) => (
         <li class="post">
-          <h3 class="meta">[<time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>] <a href={`/posts/${p.id}/`}>{p.data.title}</a></h3>
+          <h3 class="meta">[<time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>] <a href={`/posts/${p.id}/`}>{p.data.seoTitle ?? p.data.title}</a></h3>
           <p>{p.data.summary}</p>
-          <SourceIcons sources={p.data.sources} href={`/posts/${p.id}/`} />
+          <SourceIcons label={p.data.seoTitle ?? p.data.title} sources={p.data.sources} href={`/posts/${p.id}/`} />
           <Tags tags={p.data.tags} />
         </li>
       ))}

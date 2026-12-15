@@ -1,6 +1,6 @@
 ---
 title: "Nobody Can See 2029. Not Even the Guy Building It."
-seoTitle: "Why Sam Altman Can’t Predict 2029 in the Age of AI"
+seoTitle: "Why Sam Altman Can’t Predict 2029"
 date: 2026-12-13T15:53:16+05:30
 tags: [ai, singularity, jobs, education, openai, anthropic]
 summary: "Sam Altman says he can’t confidently predict 2029. Could the first sign of the AI singularity be an entry-level job that never gets posted?"

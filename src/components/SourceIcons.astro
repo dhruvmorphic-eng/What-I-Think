@@ -1,7 +1,7 @@
 ---
 import { sourceIcon } from "../lib/source-icon";
 // a small overlapping stack of the favicons of a post's sources
-const { sources = [], href } = Astro.props as { sources?: { url: string }[]; href: string };
+const { sources = [], href, label } = Astro.props as { sources?: { url: string }[]; href: string; label: string };
 const MAX = 8;
 // matches the file names written by scripts/favicons.mjs
 const hosts = [...new Set(sources.map((s) => new URL(s.url).hostname.replace(/^www\./, '')))];
@@ -9,7 +9,7 @@ const shown = hosts.slice(0, MAX);
 const more = hosts.length - shown.length;
 ---
 {hosts.length > 0 && (
-  <a class="src-stack" href={`${href}#sources`} aria-label={`${sources.length} sources`}>
+  <a class="src-stack" href={`${href}#sources`} aria-label={`${sources.length} ${sources.length === 1 ? 'source' : 'sources'} for ${label}`}>
     <span class="src-icons" aria-hidden="true">
       {shown.map((h, i) => (
         <span class="src-icon" title={h} style={`z-index:${MAX - i}`}>

@@ -1,9 +1,9 @@
 ---
 title: "Motion Editors, GPT-6.3 Astra Just Came for Your Job"
-seoTitle: "GPT-6.3 Astra Is Coming for Video and Motion Editing Jobs"
+seoTitle: "Can GPT-6.3 Astra Replace Motion Editors?"
 date: 2026-12-13
 tags: [ai, openai, video-editing, jobs, startups]
-summary: "OpenAI's GPT-6.3 Astra understands sound, motion and timing, and made its own launch video. Why video and motion editing as a job is dying now, not in five years."
+summary: "OpenAI used GPT-6.3 Astra to make its launch video. What the model gets right about sound and timing, and where I think motion editing jobs are headed."
 videos:
   - youtubeId: i-dwTuumiPA
     title: "GPT-6.3 Astra made this entire video"

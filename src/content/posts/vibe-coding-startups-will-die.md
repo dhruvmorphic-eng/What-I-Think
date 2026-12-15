@@ -1,6 +1,6 @@
 ---
 title: "I Predict 70% of Vibe-Coding Startups Will Die Within 15 Months"
-seoTitle: "Why I Think 70% of Vibe-Coding Startups Could Fail"
+seoTitle: "Why I Think 70% of Vibe Coding Startups Could Fail"
 date: 2026-12-09
 tags: [ai, vibe-coding, startups, prediction]
 summary: "Why I predict 70% of dedicated vibe-coding startups could fail by March 2028: model costs, weak retention and distribution. A personal forecast, not a statistic."

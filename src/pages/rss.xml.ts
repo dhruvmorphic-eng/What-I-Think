@@ -1,3 +1,4 @@
+import { SITE_NAME } from '../lib/seo';
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
@@ -13,7 +14,7 @@ export async function GET(context: APIContext) {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   return rss({
-    title: 'what i think',
+    title: SITE_NAME,
     description: 'quick takes on whatever the world is talking about. by Dhruv Pradeep.',
     site: context.site!,
     xmlns: { content: 'http://purl.org/rss/1.0/modules/content/', dc: 'http://purl.org/dc/elements/1.1/' },
@@ -24,7 +25,7 @@ export async function GET(context: APIContext) {
             .map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`)
             .join('')}</ul>`
         : '';
-      const foot = `<hr><p><a href="${site}/posts/${p.id}/">Read on whatithink.blog</a></p>`;
+      const foot = `<hr><p><a href="${site}/posts/${p.id}/">Read on ${SITE_NAME}</a></p>`;
       return {
         title: p.data.title,
         description: p.data.summary,

@@ -1,9 +1,9 @@
 ---
 title: "$10 Billion, Zero Revenue, and Now Kicked Off WhatsApp"
-seoTitle: "Instinct Kicked Off WhatsApp: Why the $10B AI Agent Is in Trouble"
+seoTitle: "Why WhatsApp Dropped the $10B AI Agent Instinct"
 date: 2026-12-12
 tags: [ai, ai-agents, meta, whatsapp, startups]
-summary: "Meta pulls the Instinct AI agent from WhatsApp on December 14. Why a $10 billion startup with zero revenue just lost its best channel, and what it must ship next."
+summary: "What happens when a $10 billion AI startup loses its main way to reach users? Instinct’s split with WhatsApp puts its own app to the test."
 subject:
   name: Instinct
   url: https://instinct.com/
