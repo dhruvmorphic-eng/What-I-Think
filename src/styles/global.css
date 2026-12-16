@@ -128,6 +128,7 @@ footer p { margin: 0; }
 [id] { scroll-margin-top: 24px; }
 .post-summary { border-left: 3px solid var(--fg); padding-left: 16px; }
 .toc, .related, .author-note { margin: 24px 0; }
+.toc summary { cursor: pointer; font-weight: 600; }
 .toc ul, .related ul { padding-left: 20px; }
 .related li { margin-bottom: 16px; }
 .related p { margin: 4px 0; font-size: 13px; }
@@ -169,3 +170,25 @@ body { overflow-wrap: break-word; }
 .tweet blockquote { margin: 0; padding: 0; border: 0; }
 .tweet .tweet-who { margin: 0 0 8px; font-size: 13px; }
 .tweet footer { display: block; font-size: 12px; }
+
+/* The views counter can wrap to any position in the byline. Anchor
+   its tooltip to the whole row so it never widens a phone screen. */
+@media (max-width: 680px) {
+  .byline { position: relative; }
+  .views { position: static; }
+  .views-tip { max-width: min(100%, 320px); font-size: 13px; }
+}
+@media (max-width: 560px) {
+  body { padding-top: 20px; overflow-wrap: anywhere; }
+  .post-body, .post-summary, .post .meta { font-size: 16px; }
+  .icon { width: 36px; height: 36px; }
+  .views-info { width: 28px; height: 28px; font-size: 14px; }
+  .tags a, .src-stack { min-height: 32px; }
+  .listen { flex-wrap: wrap; }
+  .listen button { min-height: 44px; }
+  .toc { margin: 12px 0; }
+  .toc summary { line-height: 44px; }
+  .toc li { margin-bottom: 10px; }
+  .sources li { margin-bottom: 10px; }
+  .post-body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}

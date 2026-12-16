@@ -4,7 +4,7 @@ seoTitle: "Did Grok Buy Cursor? The SpaceX Deal Explained"
 date: 2026-12-01
 updatedDate: 2026-12-16
 tags: [ai, elon, spacex, cursor]
-summary: "SpaceX bought Cursor in August 2026. The Grok Build name came on November 30. Here’s what changed for developers and which features stayed."
+summary: "SpaceX bought Cursor in August 2026 and renamed it Grok Build on November 30. Here’s what happened to your agent sessions, models and @Cursor mentions."
 sources:
   - title: SpaceX gives Cursor a new name and faster interface (9to5Mac)
     url: https://9to5mac.com/2026/11/30/spacex-gives-cursor-a-new-name-and-faster-interface/
