@@ -7,6 +7,6 @@ export async function getStaticPaths() {
 }
 
 export const GET: APIRoute = ({ props }) =>
-  new Response(`# ${props.post.data.title}\n\nBy Dhruv Pradeep, whatithink.blog\n\n${postBlock(props.post, true).replace(/^## .*\n\n/, '')}`, {
+  new Response(`# ${props.post.data.title}\n\n${postBlock(props.post, true).replace(/^## .*\n\n/, '')}`, {
     headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
   });

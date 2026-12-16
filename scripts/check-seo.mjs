@@ -152,4 +152,12 @@ for (const url of canonicalPages) {
 }
 assert.match(await readFile(path.join(root, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/whatithink\.blog\/sitemap-index\.xml/);
 assert.match(await readFile(path.join(root, 'sitemap-index.xml'), 'utf8'), /<loc>https:\/\/whatithink\.blog\/sitemap-0\.xml<\/loc>/);
+for (const url of canonicalPages) {
+  if (!url.startsWith(site + '/posts/')) continue;
+  const md = url.slice(0, -1) + '.md';
+  assert.ok(llms.includes('](' + md + ')'), 'direct link to ' + md);
+  const body = await readFile(path.join(root, new URL(md).pathname), 'utf8');
+  assert.ok(body.includes('[Dhruv Pradeep](' + site + '/about/)'), md + ': author link');
+  assert.doesNotMatch(body, /<button|<figure|<span id=|<div class="yt"|\]\(\//, md);
+}
 console.log(`SEO checks passed: ${pages.length} HTML pages, ${sitemapUrls.length} sitemap URLs, ${internalLinks} local links/assets/anchors, valid JSON-LD and feed coverage.`);
