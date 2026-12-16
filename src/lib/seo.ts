@@ -2,6 +2,7 @@
 // engines see one consistent author, site and blog across every page.
 export const SITE = 'https://whatithink.blog/';
 export const SITE_NAME = 'What I Think Blog';
+export const SITE_DESCRIPTION = 'What I Think Blog is Dhruv Pradeep’s personal blog about AI tools, startups and work. Read hands-on reviews, coding projects and essays with sources.';
 export const PERSON_ID = 'https://dhruvpradeep.in/#person';
 export const AUTHOR_URL = `${SITE}about/`;
 export const WEBSITE_ID = `${SITE}#website`;
@@ -14,7 +15,8 @@ export const person = {
   url: AUTHOR_URL,
   mainEntityOfPage: { '@id': AUTHOR_URL },
   description: 'Dhruv Pradeep is the author of What I Think Blog, a personal blog about AI, technology and the news, and co-founder and CEO of Cnvrted.',
-  jobTitle: 'Co-founder & CEO, Cnvrted',
+  jobTitle: 'Co-founder & CEO',
+  worksFor: { '@type': 'Organization', name: 'Cnvrted', url: 'https://www.cnvrted.com/' },
   image: { '@type': 'ImageObject', url: `${SITE}images/dhruv-pradeep-960.webp`, width: 960, height: 1200 },
   sameAs: [
     'https://dhruvpradeep.in/',
@@ -31,7 +33,7 @@ export const website = {
   alternateName: ['What I Think', 'whatithink.blog'],
   url: SITE,
   inLanguage: 'en',
-  description: 'Quick, sourced takes on AI, tech and the news everyone is talking about, by Dhruv Pradeep.',
+  description: SITE_DESCRIPTION,
   author: { '@id': PERSON_ID },
   publisher: { '@id': PERSON_ID },
 };

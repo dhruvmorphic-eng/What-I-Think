@@ -4,17 +4,26 @@ import Base from '../layouts/Base.astro';
 import { fmt } from '../lib/date';
 import Tags from '../components/Tags.astro';
 import SourceIcons from '../components/SourceIcons.astro';
-import { SITE_NAME, graph, PERSON_ID, WEBSITE_ID, BLOG_ID, SITE } from '../lib/seo';
+import { SITE_DESCRIPTION, SITE_NAME, graph, PERSON_ID, WEBSITE_ID, BLOG_ID, SITE } from '../lib/seo';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 // the homepage is the blog: list every post for search and answer engines
 const jsonLd = graph({
+  '@type': 'WebPage',
+  '@id': SITE,
+  url: SITE,
+  name: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  isPartOf: { '@id': WEBSITE_ID },
+  mainEntity: { '@id': BLOG_ID },
+  author: { '@id': PERSON_ID },
+}, {
   '@type': 'Blog',
   '@id': BLOG_ID,
   name: SITE_NAME,
   url: SITE,
-  description: 'Quick, sourced takes on AI, tech and whatever the world is talking about.',
+  description: SITE_DESCRIPTION,
   inLanguage: 'en',
   author: { '@id': PERSON_ID },
   publisher: { '@id': PERSON_ID },
@@ -34,9 +43,9 @@ const jsonLd = graph({
   <!-- [block: header] -->
   <header>
     <h1 class="site-title">{SITE_NAME}<span aria-hidden="true">_</span></h1>
-    <p class="tagline">firsthand experiments and opinions on AI, technology and startups.</p>
+    <p class="tagline">I test AI tools, build software and write about what changes for people at work.</p>
     <p class="byline">
-      <span>written by <a rel="author" href="/about/">Dhruv Pradeep</a></span>
+      <span>by <a rel="author" href="/about/">Dhruv Pradeep</a>, co-founder of Cnvrted</span>
       <a class="icon" href="https://dhruvpradeep.in/" target="_blank" rel="noopener me" aria-label="dhruvpradeep.in" title="dhruvpradeep.in">
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.7 15.7 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 0 1 5.07 16zm2.95-8H5.07a7.99 7.99 0 0 1 4.33-3.56A15.7 15.7 0 0 0 8.02 8zM12 19.96A14.1 14.1 0 0 1 10.09 16h3.82A14.1 14.1 0 0 1 12 19.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.26 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4z"/></svg>
       </a>
@@ -80,6 +89,8 @@ const jsonLd = graph({
         <a href="/posts/vibe-coding-startups-will-die/">Can AI app builders make money</a> when writing code gets cheaper for everyone?</p>
       <p>For a deeper dive, read about <a href="/posts/quantum-computers-vs-encryption/">quantum computing and encryption</a>
         or <a href="/posts/singularity-what-it-is-and-what-we-do/">what the AI singularity means</a>.</p>
+      <p>Who benefits from the AI race? Start with <a href="/posts/whoever-wins-ai-wins/">what “whoever wins AI, wins” means</a>,
+        then follow <a href="/posts/cursor-is-grok-build/">how SpaceX bought Cursor and turned it into Grok Build</a>.</p>
       <p>Browse <a href="/tags/ai/">AI essays</a>, <a href="/tags/startups/">startup analysis</a>
         or <a href="/topics/">all topics</a>.</p>
     </section>

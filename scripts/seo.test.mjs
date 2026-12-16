@@ -1,3 +1,4 @@
+import { readerMarkdown } from '../src/lib/reader.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { serializeJsonLd, breadcrumbs, escapeXml } from '../src/lib/seo.ts';
@@ -63,4 +64,19 @@ test('pending Turnstile verification leaves public pages readable and interactiv
   assert.doesNotMatch(gate, /document\.documentElement|navigator\.userAgent|blur\(|position:\s*fixed|aria-modal|pointer-events:\s*none/);
   assert.match(gate, /data-nosnippet/);
   assert.match(gate, /turnstile\.render/);
+});
+
+test('reader exports retain media links and quotes while leaving code alone', () => {
+  const code = '```js\nif (a == b) echo("==");\n```';
+  const result = readerMarkdown([
+    '<figure class="tweet"><blockquote><p>A quote</p><footer><a href="https://example.com/">Source</a></footer></blockquote></figure>',
+    '<div class="yt"><button>Play</button><a class="yt-link" href="https://youtu.be/example">Demo</a></div>',
+    '![Image](/image.webp)', code,
+  ].join('\n'), 'https://whatithink.blog');
+  assert.ok(result.includes('> A quote'));
+  assert.ok(result.includes('[Source](https://example.com/)'));
+  assert.ok(result.includes('[Video — Demo](https://youtu.be/example)'));
+  assert.ok(result.includes('![Image](https://whatithink.blog/image.webp)'));
+  assert.ok(result.includes(code));
+  assert.doesNotMatch(result, /<button|<figure/);
 });

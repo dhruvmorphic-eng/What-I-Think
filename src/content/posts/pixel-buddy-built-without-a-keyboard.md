@@ -1,9 +1,9 @@
 ---
 title: I Built a Claude Code Plugin Without Touching My Keyboard
-seoTitle: "I Built a Claude Code Plugin by Voice"
+seoTitle: "Pixel Buddy for Claude Code — Built by Voice"
 date: 2026-12-04
 tags: [claude, vibe-coding, open-source]
-summary: "I built Pixel Buddy, a free open-source Claude Code plugin, by talking to Claude through Wispr Flow. Here’s how it works and where to get it."
+summary: "Pixel Buddy is a free Claude Code plugin that tells you when Claude needs permission or finishes a task. I built it by voice using Wispr Flow."
 sources:
   - title: Pixel Buddy on GitHub (dhruvmorphic-eng/claude-buddy)
     url: https://github.com/dhruvmorphic-eng/claude-buddy
