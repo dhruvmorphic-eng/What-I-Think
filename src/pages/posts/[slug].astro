@@ -112,8 +112,15 @@ const jsonLd = graph(
   <article id="post">
     <p class="post-summary">{post.data.summary}</p>
     {toc.length >= 3 && <nav class="toc" aria-label="On this page">
-      <h2>on this page</h2>
-      <ul>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+      <details open>
+        <summary>on this page</summary>
+        <ul>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
+      </details>
+      <script is:inline>
+        if (window.matchMedia('(max-width: 560px)').matches) {
+          document.querySelector('.toc details').open = false;
+        }
+      </script>
     </nav>}
     <div class="post-body">
       <Content />
