@@ -2,7 +2,7 @@
 title: "Skydive Is Cool. That's What Scares Me."
 seoTitle: "What Is OpenAI Skydive? My Mac Review"
 date: 2026-12-15T14:21:11+05:30
-updatedDate: 2026-12-18T13:53:39+05:30
+updatedDate: 2026-12-18T14:13:44+05:30
 tags: [ai, openai, ai-agents, singularity, prediction]
 summary: "OpenAI Skydive lets ChatGPT control your Mac by voice or text. I tried it for email and file edits. What surprised me was how fast I got used to it."
 videos:
@@ -34,7 +34,9 @@ On December 14, OpenAI launched [Skydive](https://openai.com/index/meet-skydive/
 <a class="yt-link" href="https://www.youtube.com/watch?v=PTuBIC_1tmc">watch "Meet Skydive in ChatGPT" on YouTube ↗</a>
 </div>
 
-## What I tried on my Mac
+<span id="what-i-tried-on-my-mac" aria-hidden="true"></span>
+
+## OpenAI Skydive review on Mac
 
 I started using it. Honestly? Super cool. It opens apps, writes emails, moves stuff around, edits files. It's actually doing a lot of my work for me. And it's making me super lazy. Things I used to do myself, I now just say out loud and watch happen.
 

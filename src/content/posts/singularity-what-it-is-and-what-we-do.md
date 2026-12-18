@@ -1,12 +1,13 @@
 ---
 title: "The Singularity: What It Is, What Could Go Wrong, and What We Do About It"
-seoTitle: "What Is the Technological Singularity?"
+seoTitle: "What Is the AI Singularity? Risks and Timelines"
 date: 2026-12-06
+updatedDate: 2026-12-18T14:13:44+05:30
 tags: [ai, singularity, ai-safety, elon]
-summary: "What would happen if AI improved faster than we could predict? A guide to the technological singularity, the risks and what we can do about them."
+summary: "The AI singularity is the idea that smarter machines could speed up progress beyond our ability to predict it. What evidence would support that idea?"
 sources:
   - title: "Vinge, The Coming Technological Singularity (1993)"
-    url: https://edoras.sdsu.edu/~vinge/misc/singularity.html
+    url: https://ntrs.nasa.gov/citations/19940022856
   - title: "Technological singularity (Wikipedia)"
     url: https://en.wikipedia.org/wiki/Technological_singularity
   - title: "METR, November 2026 capability update"
@@ -41,11 +42,19 @@ sources:
 
 *Elon Musk, 4 Dec 2026: "Welcome to the Singularity".*
 
-## The idea in one minute
+<span id="the-idea-in-one-minute" aria-hidden="true"></span>
 
-Today, humans build AI. The singularity is the moment AI gets good enough to build better AI, and that loop speeds up on its own. In I. J. Good's 1965 model, each new generation appears faster than the last, which makes intelligence "explode." Vernor Vinge gave it the name "singularity" in 1993, because past that point nobody can predict what the world looks like. [graphsearch.epfl.ch](https://graphsearch.epfl.ch/en/concept/54245)
+## What does the technological singularity mean?
 
-Worth knowing: these dates have a poor track record. Vinge predicted greater than human intelligence between 2005 and 2030. Kurzweil moved the singularity to 2045. Confident timelines in this field age badly. [Wikipedia](https://www.wikipedia.org/wiki/AI_singularity) [wikiwand](https://www.wikiwand.com/en/articles/AI_singularity)
+Imagine an AI that helps build a better AI. The next version cuts the time it takes to build its successor in half. If that keeps happening, how far ahead can you plan?
+
+That loop is called **recursive self-improvement**. It’s one way we might reach a singularity. In [Vernor Vinge’s 1993 essay](https://ntrs.nasa.gov/citations/19940022856), he also considered what could happen if people and computers worked together so closely that they could outperform any human on their own.
+
+## When could the AI singularity happen?
+
+Nobody knows. A [survey of 2,778 AI researchers](https://arxiv.org/abs/2401.02843) put the odds of machines outperforming humans at every task at 50% by 2047, assuming scientific progress continues uninterrupted. That’s a forecast about what machines can do. The survey didn’t put a date on a runaway cycle of AI improving itself.
+
+You can feel the uncertainty long before that happens. Take [what Sam Altman said about predicting 2029](/posts/nobody-can-see-2029/) and try picking a degree today.
 
 ## Are we on the path?
 
@@ -67,7 +76,7 @@ The danger is not evil robots. It's a gap between what we ask for and what a ver
 
 ## What do experts actually think?
 
-They disagree, but not by a little. One 2023 survey of 2,778 AI researchers found 37.8% to 51.4% gave at least a 10% chance to advanced AI causing outcomes as bad as human extinction. The median answer was about 5%. The same survey put a 50% chance on high-level machine intelligence by 2047. [arxiv](https://arxiv.org/html/2401.02843v1)
+They disagree, but not by a little. One 2023 survey of 2,778 AI researchers found 37.8% to 51.4% gave at least a 10% chance to advanced AI causing outcomes as bad as human extinction. The median answer was about 5%. [Read the survey results](https://arxiv.org/abs/2401.02843).
 
 A 5% median doesn't mean doom is likely. It means a large share of the people building this think the risk is far from zero. One of the authors said that's more telling than the exact number. [Yahoo News](https://news.yahoo.com/scientists-probability-ai-drive-humans-154303361.html)
 
