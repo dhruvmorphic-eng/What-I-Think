@@ -2,6 +2,7 @@
 title: "$10 Billion, Zero Revenue, and Now Kicked Off WhatsApp"
 seoTitle: "Why WhatsApp Dropped the $10B AI Agent Instinct"
 date: 2026-12-12
+updatedDate: 2026-12-18T13:53:39+05:30
 tags: [ai, ai-agents, meta, whatsapp, startups]
 summary: "What happens when a $10 billion AI startup loses its main way to reach users? Instinct’s split with WhatsApp puts its own app to the test."
 subject:
@@ -43,6 +44,8 @@ Noah's answer is: we'll be an app now. Bro, that kills the magic. As an app, Ins
 So a $10 billion company with no revenue just lost its best channel. Does that valuation make sense Rn? Not even close.
 
 ![Jukan on X, Dec 12, 2026: "Instinct at $10 billion... that's just ridiculous. Users will switch the second another AI is more convenient."](/images/instinct-10b-valuation-jukan-tweet.webp)
+
+I put [Instinct and HeyClicky side by side](/posts/your-startup-is-their-next-feature/). One platform can shut you out. Another can build your best feature.
 
 They still have one real card: tons of data from people using it on WhatsApp. That's an R&D goldmine. Use it and ship something cool, fast. Otherwise this is doom.
 

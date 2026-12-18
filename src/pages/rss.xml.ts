@@ -1,4 +1,4 @@
-import { SITE_NAME } from '../lib/seo';
+import { SITE_DESCRIPTION, SITE_NAME } from '../lib/seo';
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
@@ -15,7 +15,7 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: SITE_NAME,
-    description: 'quick takes on whatever the world is talking about. by Dhruv Pradeep.',
+    description: SITE_DESCRIPTION,
     site: context.site!,
     xmlns: { content: 'http://purl.org/rss/1.0/modules/content/', dc: 'http://purl.org/dc/elements/1.1/' },
     items: posts.map((p) => {
