@@ -140,6 +140,16 @@ for (const [url, links] of navigation) {
 }
 assert.deepEqual(reachable, canonicalPages, 'every canonical page is linked from the homepage or a reachable page');
 const rss = await readFile(path.join(root, 'rss.xml'), 'utf8');
+// References inside article bodies can mask a missing or malformed RSS item.
+const feedLinks = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => {
+  const link = item.match(/<link>([^<]+)<\/link>/)?.[1];
+  assert.ok(link && link.endsWith('/'), 'RSS item needs a canonical post URL');
+  assert.equal(item.match(/<guid[^>]*>([^<]+)<\/guid>/)?.[1], link, 'RSS guid must match link');
+  return decode(link);
+});
+assert.equal(new Set(feedLinks).size, feedLinks.length, 'unique RSS items');
+assert.deepEqual(new Set(feedLinks), new Set([...canonicalPages].filter(url => url.startsWith(site + '/posts/'))));
+assert.equal(feedLinks[0], newest[0], 'RSS leads with the newest canonical article');
 const llms = await readFile(path.join(root, 'llms.txt'), 'utf8');
 const full = await readFile(path.join(root, 'llms-full.txt'), 'utf8');
 for (const url of canonicalPages) {

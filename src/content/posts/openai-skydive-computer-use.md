@@ -1,10 +1,10 @@
 ---
 title: "Skydive Is Cool. That's What Scares Me."
-seoTitle: "What Is OpenAI Skydive? My Mac Review"
+seoTitle: "OpenAI Skydive Review: I Let ChatGPT Run My Mac"
 date: 2026-12-15T14:21:11+05:30
-updatedDate: 2026-12-18T14:13:44+05:30
+updatedDate: 2026-12-18T15:07:38+05:30
 tags: [ai, openai, ai-agents, singularity, prediction]
-summary: "OpenAI Skydive lets ChatGPT control your Mac by voice or text. I tried it for email and file edits. What surprised me was how fast I got used to it."
+summary: "What is OpenAI Skydive? I used voice commands to write emails and edit files on my Mac. The surprise was how quickly I stopped reaching for the keyboard."
 videos:
   - youtubeId: PTuBIC_1tmc
     title: "Meet Skydive in ChatGPT | OpenAI"

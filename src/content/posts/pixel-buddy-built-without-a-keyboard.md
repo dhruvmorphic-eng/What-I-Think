@@ -1,9 +1,10 @@
 ---
 title: I Built a Claude Code Plugin Without Touching My Keyboard
-seoTitle: "Pixel Buddy for Claude Code — Built by Voice"
+seoTitle: "Pixel Buddy: Claude Code Alerts Built by Voice"
 date: 2026-12-04
+updatedDate: 2026-12-18T15:07:38+05:30
 tags: [claude, vibe-coding, open-source]
-summary: "Pixel Buddy is a free Claude Code plugin that tells you when Claude needs permission or finishes a task. I built it by voice using Wispr Flow."
+summary: "When does Claude Code need you back? Eight simulated tests show which Pixel Buddy alerts fire, which stay quiet and what the mute command actually does."
 sources:
   - title: Pixel Buddy on GitHub (dhruvmorphic-eng/claude-buddy)
     url: https://github.com/dhruvmorphic-eng/claude-buddy
@@ -26,6 +27,21 @@ I just talked. I used Wispr Flow to dictate everything to Claude Code: "make him
 My job was taste. Saying what felt off, what looked cheap, what to cut. A lot of my messages were just "nah, not good, forget it". That's still building.
 
 It was honestly the most fun I've had making something in a while. It felt like building with a friend who never gets tired.
+
+## When does Pixel Buddy notify you?
+
+A task that takes 9.999 seconds finishes quietly. One that takes 10 seconds gets a ping. But if Claude needs permission a second in, Buddy asks for you right away.
+
+Here’s what happened in eight simulated runs of [the version 0.2.4 notification code](https://github.com/dhruvmorphic-eng/claude-buddy/blob/3a8a0fea04c3c2340495f736a3e0f8d3d7e7b0f6/hooks/register.tsx#L375-L425). Each case ran twice, once with sound on and once with `/buddy mute`.
+
+- **Finished at 9,999 ms** — no notification or sound in either run.
+- **Finished at 10,000 ms** — a completion notification in both runs.
+- **Finished at 10,001 ms** — same result, even though the message rounds both times to 10 seconds.
+- **Permission requested at 1,000 ms** — a permission notification in both runs.
+
+Mute suppressed all three sound requests and kept every text alert. So if you want to catch a blocked task during a meeting, you can leave the chirps off.
+
+The [reproduction script](https://github.com/dhruvmorphic-eng/What-I-Think/blob/main/docs/pixel-buddy-test.mjs) uses a simulated clock and records notification and audio calls. It tests the plugin’s decision to send an alert. Your operating system still decides whether you see or hear it.
 
 ## What I learned
 

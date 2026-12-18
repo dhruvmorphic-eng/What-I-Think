@@ -1,10 +1,10 @@
 ---
 title: "“Whoever Wins AI, Wins” — So Why Does Everyone Feel Like They’re Losing?"
-seoTitle: "What Trump Meant by “Whoever Wins AI, Wins”"
+seoTitle: "“Whoever Wins AI, Wins” — Trump’s Quote Explained"
 date: 2026-12-02
-updatedDate: 2026-12-16
+updatedDate: 2026-12-18T15:07:38+05:30
 tags: [ai, anthropic, recession, china]
-summary: "Trump told Jensen Huang “whoever wins AI, wins” on September 14, 2026. Read the original exchange and what the US–China race could cost workers."
+summary: "What did Trump mean when he said “whoever wins AI, wins”? Read the transcript and see why a US victory could still leave workers worse off."
 sources:
   - title: "Trump’s call with Jensen Huang, September 14, 2026 (Roll Call transcript)"
     url: https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-jensen-huang-nvidia-live-conference-call-september-14-2026
