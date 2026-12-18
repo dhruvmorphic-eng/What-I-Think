@@ -1,9 +1,10 @@
 ---
 title: "Skydive Is Cool. That's What Scares Me."
-seoTitle: "OpenAI Skydive Review — AI Takes Over My Mac"
+seoTitle: "What Is OpenAI Skydive? My Mac Review"
 date: 2026-12-15T14:21:11+05:30
+updatedDate: 2026-12-18T13:53:39+05:30
 tags: [ai, openai, ai-agents, singularity, prediction]
-summary: "I tried OpenAI Skydive on my Mac. It opens apps, writes emails and edits files in real time. The part that worried me was how quickly I got used to it."
+summary: "OpenAI Skydive lets ChatGPT control your Mac by voice or text. I tried it for email and file edits. What surprised me was how fast I got used to it."
 videos:
   - youtubeId: PTuBIC_1tmc
     title: "Meet Skydive in ChatGPT | OpenAI"
@@ -23,7 +24,7 @@ sources:
     url: https://www.youtube.com/watch?v=PTuBIC_1tmc
 ---
 
-Yesterday, December 14, OpenAI launched [Skydive](https://openai.com/index/meet-skydive/). It's a new mode in the ChatGPT Mac app that sees your screen and runs your computer in real time. You just tell it what to do, by typing or talking. OpenAI says it's 17x faster than their old computer use, and up to 26x faster on the fastest setting.
+On December 14, OpenAI launched [Skydive](https://openai.com/index/meet-skydive/). It's a new mode in the ChatGPT Mac app that sees your screen and runs your computer in real time. You just tell it what to do, by typing or talking. OpenAI says it's 17x faster than their old computer use, and up to 26x faster on the fastest setting.
 
 <div class="yt" data-yt="PTuBIC_1tmc">
 <button type="button" class="yt-play" data-title="Meet Skydive in ChatGPT | OpenAI" aria-label="Play video: Meet Skydive in ChatGPT (OpenAI, 2:20)">
@@ -33,6 +34,8 @@ Yesterday, December 14, OpenAI launched [Skydive](https://openai.com/index/meet-
 <a class="yt-link" href="https://www.youtube.com/watch?v=PTuBIC_1tmc">watch "Meet Skydive in ChatGPT" on YouTube ↗</a>
 </div>
 
+## What I tried on my Mac
+
 I started using it. Honestly? Super cool. It opens apps, writes emails, moves stuff around, edits files. It's actually doing a lot of my work for me. And it's making me super lazy. Things I used to do myself, I now just say out loud and watch happen.
 
 ![Greg Brockman (@gdb) on X, Dec 15, 2026: "free yourself from your keyboard and mouse"](/images/skydive-greg-brockman-tweet-keyboard-mouse.webp)
@@ -40,6 +43,8 @@ I started using it. Honestly? Super cool. It opens apps, writes emails, moves st
 That's the part I keep thinking about. Technology can be super crazy and also get scarier, and right now both are happening at once.
 
 ![Sam Altman (@sama) on X, Dec 15, 2026: "Skydive is very fast and when it works well you feel like a superhero. It is a small reminder of how much better technology can get."](/images/skydive-sam-altman-tweet-superhero.webp)
+
+That convenience cuts both ways. If I can do this inside ChatGPT, [why would I pay for a separate AI assistant like HeyClicky?](/posts/your-startup-is-their-next-feature/)
 
 Go to first principles and the problem is simple. Tech is moving super fast. Humans adapt super slowly. A year ago computer use meant slow screenshots. Now it moves at the speed you talk. Our habits, our jobs, our schools, none of that updates in a year.
 
