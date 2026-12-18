@@ -2,6 +2,7 @@
 title: "I Predict 70% of Vibe-Coding Startups Will Die Within 15 Months"
 seoTitle: "Why I Think 70% of Vibe Coding Startups Could Fail"
 date: 2026-12-09
+updatedDate: 2026-12-18T14:13:44+05:30
 tags: [ai, vibe-coding, startups, prediction]
 summary: "Why I predict 70% of dedicated vibe-coding startups could fail by March 2028: model costs, weak retention and distribution. A personal forecast, not a statistic."
 sources:
@@ -90,6 +91,8 @@ They'll be the ones who own distribution, understand customers, have defensible 
 **My prediction: 70% of dedicated vibe-coding startups will fail to remain sustainable by March 2028.**
 
 This is my personal forecast, not an established industry statistic. I'm defining failure as shutdown, inactivity or significant sustained operating losses.
+
+There’s another risk even if the maths works out. What happens if [ChatGPT adds your startup’s best feature](/posts/your-startup-is-their-next-feature/)? That’s a separate bet I’m making for 2027.
 
 Let's revisit this in 15 months.
 

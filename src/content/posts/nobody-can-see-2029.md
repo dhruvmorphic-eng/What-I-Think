@@ -1,9 +1,10 @@
 ---
 title: "Nobody Can See 2029. Not Even the Guy Building It."
-seoTitle: "Why Sam Altman Can’t Predict 2029"
+seoTitle: "AI in 2029: Why Sam Altman Can’t Predict It"
 date: 2026-12-13T15:53:16+05:30
+updatedDate: 2026-12-18T14:13:44+05:30
 tags: [ai, singularity, jobs, education, openai, anthropic]
-summary: "Sam Altman says he can’t confidently predict 2029. Could the first sign of the AI singularity be an entry-level job that never gets posted?"
+summary: "What will AI change by 2029? Sam Altman says he can’t predict it with confidence. I’m watching the entry-level jobs that never get posted."
 sources:
   - title: "AI made me quit my PhD (The Nerd Stash on Timmy McAllister's video)"
     url: https://thenerdstash.com/florida-phd-student-drops-out-after-professors-allegedly-use-ai-to-create-assignments-that-students-complete-with-ai-we-are-all-cooked/
