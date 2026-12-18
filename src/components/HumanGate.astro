@@ -53,31 +53,45 @@ const SITE_KEY = '0x4AAAAAAGnn5zd9-dj3Ji3Y';
       }, 650);
     }
 
-    // never lock a reader out: if Turnstile can't load or errors, open up
-    var failSafe = setTimeout(function () { letIn('> ok. come in.'); }, 15000);
+    // The widget sits below the article. Start its timeout only when it loads.
+    if (!force && 'IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        observer.disconnect();
+        loadWidget();
+      }, { rootMargin: '600px 0px' });
+      observer.observe(gate);
+    } else {
+      loadWidget();
+    }
 
-    // real key on the live site, a test key that always asks for the click everywhere else
-    var key = /(^|\.)whatithink\.blog$/.test(location.hostname) ? siteKey : '3x00000000000000000000FF';
+    function loadWidget() {
+      // never lock a reader out: if Turnstile can't load or errors, open up
+      var failSafe = setTimeout(function () { letIn('> ok. come in.'); }, 15000);
 
-    window.witTurnstile = function () {
-      if (done) return;
-      dots.innerHTML = '&#9632;&#9632;&#9633;';
-      window.turnstile.render('#wit-ts', {
-        sitekey: key,
-        theme: 'light',
-        size: gate.clientWidth < 332 ? 'compact' : 'normal',
-        action: 'loader',
-        callback: function () { clearTimeout(failSafe); letIn("> human. you're in."); },
-        'error-callback': function () { clearTimeout(failSafe); letIn('> ok. come in.'); },
-        'unsupported-callback': function () { clearTimeout(failSafe); letIn('> ok. come in.'); },
-      });
-    };
+      // real key on the live site, a test key that always asks for the click everywhere else
+      var key = /(^|\.)whatithink\.blog$/.test(location.hostname) ? siteKey : '3x00000000000000000000FF';
 
-    var s = document.createElement('script');
-    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=witTurnstile';
-    s.async = true;
-    s.defer = true;
-    s.onerror = function () { clearTimeout(failSafe); letIn('> ok. come in.'); };
-    document.head.appendChild(s);
+      window.witTurnstile = function () {
+        if (done) return;
+        dots.innerHTML = '&#9632;&#9632;&#9633;';
+        window.turnstile.render('#wit-ts', {
+          sitekey: key,
+          theme: 'light',
+          size: gate.clientWidth < 332 ? 'compact' : 'normal',
+          action: 'loader',
+          callback: function () { clearTimeout(failSafe); letIn("> human. you're in."); },
+          'error-callback': function () { clearTimeout(failSafe); letIn('> ok. come in.'); },
+          'unsupported-callback': function () { clearTimeout(failSafe); letIn('> ok. come in.'); },
+        });
+      };
+
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=witTurnstile';
+      s.async = true;
+      s.defer = true;
+      s.onerror = function () { clearTimeout(failSafe); letIn('> ok. come in.'); };
+      document.head.appendChild(s);
+    }
   })();
 </script>
