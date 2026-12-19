@@ -21,7 +21,6 @@ export const GET: APIRoute = async () => {
     { path: '', modified: latest(posts.map(modified)) },
     { path: 'about/', modified: latest([new Date('2026-12-16'), ...featured.map(modified)]) },
     { path: 'topics/', modified: latest(published) },
-    { path: 'feed/', modified: latest(posts.map(modified)) },
     ...posts.map((p) => ({ path: `posts/${p.id}/`, modified: modified(p).toISOString() })),
     ...tags.map((tag) => ({
       path: `tags/${tag}/`,

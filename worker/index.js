@@ -2,9 +2,7 @@
 // ./dist; only paths with no matching file reach this code.
 //   GET  /api/views  -> { views30, views }  last-30-days and all-time totals
 //   POST /api/views  -> same, after counting one page view (skipped for bots)
-//   GET  /rss.xml    -> the /feed/ page for people in a browser, the XML for feed
-//                       readers, crawlers and /rss.xml?raw
-// Both totals started at 1,140: Cloudflare's 30-day pageview count on Dec 13, 2026
+// Both started at 1,140: Cloudflare's 30-day pageview count on Dec 13, 2026
 // (stored as one day, Dec 10, so it ages out of the 30-day number in January).
 const BOT = /bot|crawl|spider|slurp|scrap|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp|telegram|discord|slack|linkedin|embedly|iframely|feed|curl|wget|python|httpclient|okhttp|go-http/i;
 
@@ -23,21 +21,9 @@ const json = (body, status = 200) =>
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*', 'x-robots-tag': 'noindex' },
   });
 
-// Only a browser opening the address as a page sends these; feed readers don't.
-const feed = async (request, url, env) => {
-  const h = request.headers;
-  const page = !url.searchParams.has('raw') && h.get('sec-fetch-dest') === 'document' && (h.get('accept') ?? '').includes('text/html');
-  let res = await env.ASSETS.fetch(page ? new Request(new URL('/feed/', url), request) : request);
-  if (page && !res.ok && res.status !== 304) res = await env.ASSETS.fetch(request);
-  res = new Response(res.body, res);
-  res.headers.set('vary', 'Accept, Sec-Fetch-Dest');
-  return res;
-};
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/rss.xml') return feed(request, url, env);
     if (url.pathname !== '/api/views') return new Response('Not found', { status: 404 });
 
     if (request.method === 'GET') return json(await read(env.VIEWS));

@@ -62,7 +62,7 @@ function pretty(xml: string) {
   return lines.join('\n');
 }
 
-// The whole feed file: /rss.xml serves it, /feed/ shows it.
+// The whole feed file, formatted to be readable when someone opens /rss.xml.
 export async function feedXml() {
   const site = SITE.replace(/\/$/, '');
   const posts = (await getCollection('posts', ({ data }) => !data.draft))
