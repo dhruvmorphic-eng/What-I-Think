@@ -20,7 +20,7 @@ __      _| |__   __ _| |_  (_) | |_| |__ (_)_ __ | | __
   \\_/\\_/ |_| |_|\\__,_|\\__| |_|  \\__|_| |_|_|_| |_|_|\\_\\
 
   This is an RSS feed. Paste its address into a feed reader to follow the blog.
-  The good-looking version: https://whatithink.blog/feed/
+  The fun version: https://whatithink.blog/feed/
 
 -->`;
 
