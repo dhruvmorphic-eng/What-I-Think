@@ -1,0 +1,128 @@
+---
+// The page people see when they open the RSS feed (worker/index.js also shows it
+// at /rss.xml to browsers; feed readers and crawlers get the XML).
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { fmt } from '../lib/date';
+import { leadImage } from '../lib/post-image';
+import { SITE, SITE_NAME, WEBSITE_ID, breadcrumbs, graph } from '../lib/seo';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const feed = `${SITE}rss.xml`;
+const enc = encodeURIComponent(feed);
+const readers = [
+  { name: 'Feedly', href: `https://feedly.com/i/subscription/feed%2F${enc}` },
+  { name: 'Inoreader', href: `https://www.inoreader.com/feed/${enc}` },
+  { name: 'The Old Reader', href: `https://theoldreader.com/feeds/subscribe?url=${enc}` },
+  { name: 'app on this device', href: `feed:${feed}` },
+];
+const url = `${SITE}feed/`;
+const description = `Follow ${SITE_NAME} by RSS. Get every new post by Dhruv Pradeep in full, in the feed reader you already use, with no email and no algorithm.`;
+const jsonLd = graph(breadcrumbs([{ name: SITE_NAME, url: SITE }, { name: 'RSS feed', url }]), {
+  '@type': 'WebPage', '@id': url, url, name: 'RSS feed', description, isPartOf: { '@id': WEBSITE_ID },
+});
+---
+<Base title="RSS Feed" description={description} jsonLd={jsonLd}>
+  <main id="main-content">
+    <a class="back" href="/">&larr; {SITE_NAME}</a>
+    <div class="head">
+      <h1>rss feed</h1>
+      <svg class="waves" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges">
+        <path d="M1 9h2v2H1z" />
+        <path d="M1 5h2v1h1v1h1v1h1v1h1v2H5V9H4V8H3V7H1z" />
+        <path d="M1 1h4v1h2v1h1v1h1v1h1v2h1v4H9V7H8V6H7V5H6V4H5V3H1z" />
+      </svg>
+    </div>
+    <p>Every new post, in full, in your own feed reader. No email, no algorithm. Copy this address into any reader:</p>
+
+    <div class="address">
+      <code id="feed-url">{feed}</code>
+      <button type="button" id="copy">copy</button>
+    </div>
+    <p class="readers">or open it in {readers.map((r, i) => <Fragment>{i > 0 && ' · '}<a href={r.href} rel={r.href.startsWith('http') ? 'noopener nofollow' : undefined}>{r.name}</a></Fragment>)}</p>
+
+    <div class="printer" aria-hidden="true"><i></i><span>whatithink.blog</span><b></b></div>
+    <div class="slot">
+      <ol class="paper" reversed>
+        {posts.map((p, i) => {
+          const image = leadImage(p.body);
+          return (
+            <li>
+              <p class="wire"><span>no. {String(posts.length - i).padStart(3, '0')}</span><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time></p>
+              {image && <img src={`/dots/${p.id}.png`} width="300" height="150" alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />}
+              <h2><a href={`/posts/${p.id}/`}>{p.data.title}</a></h2>
+              <p>{p.data.summary}</p>
+            </li>
+          );
+        })}
+        <li class="end">*** end of feed ***</li>
+      </ol>
+    </div>
+    <p class="raw">Prefer angle brackets? <a href="/rss.xml?raw">See the raw XML</a>.</p>
+  </main>
+</Base>
+
+<script>
+  const button = document.getElementById('copy') as HTMLButtonElement;
+  const address = document.getElementById('feed-url')!;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent!);
+      button.textContent = 'copied';
+    } catch {
+      getSelection()?.selectAllChildren(address); // no clipboard access: select it instead
+      button.textContent = 'selected';
+    }
+    setTimeout(() => { button.textContent = 'copy'; }, 2000);
+  });
+</script>
+
+<style>
+  .head { display: flex; align-items: center; gap: 16px; }
+  h1 { font-family: var(--head-font); font-weight: 400; font-size: clamp(48px, 14vw, 88px); line-height: 1; }
+  .waves { width: clamp(36px, 10vw, 60px); fill: var(--fg); }
+  .waves path { animation: signal 1.8s steps(1) infinite; }
+  .waves path:nth-child(2) { animation-delay: .3s; }
+  .waves path:nth-child(3) { animation-delay: .6s; }
+  @keyframes signal { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+
+  .address { display: flex; border: 1px solid var(--fg); box-shadow: 4px 4px 0 var(--fg); }
+  .address code { flex: 1; min-width: 0; padding: 10px 12px; font: inherit; overflow-wrap: anywhere; }
+  .address button { min-width: 92px; border: 0; background: var(--fg); color: var(--bg); font: inherit; cursor: pointer; }
+  .address button:hover { text-decoration: underline; }
+  .address button:focus-visible { outline: 2px solid var(--bg); outline-offset: -5px; }
+  .readers { margin: 16px 0 0; font-size: 13px; }
+
+  .printer { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; margin-top: 40px; padding: 12px 16px 20px; background: var(--fg); color: var(--bg); border-radius: 6px 6px 2px 2px; font-family: var(--head-font); font-size: 20px; line-height: 1; }
+  .printer i { width: 8px; height: 8px; background: var(--bg); animation: signal 1.2s steps(1) infinite; }
+  .printer b { position: absolute; inset: auto 12px 5px; height: 4px; background: #555; }
+
+  /* continuous paper: sprocket holes down both edges, a perforation between posts */
+  .slot { overflow: hidden; margin: -7px 16px 0; position: relative; z-index: 2; padding-bottom: 14px; }
+  .paper {
+    --hole: radial-gradient(circle, var(--bg) 0 4px, #999 4.5px 5px, transparent 5.5px);
+    list-style: none; margin: 0; padding: 0 28px; color: #000;
+    background: var(--hole) 0 0 / 28px 24px repeat-y, var(--hole) 100% 0 / 28px 24px repeat-y, #f3f3f3;
+    animation: print 2s steps(30) both;
+  }
+  @keyframes print { from { transform: translateY(-640px); } to { transform: none; } }
+  .paper li { padding: 24px 20px; border: dashed #999; border-width: 0 1px 1px; }
+  .paper li:nth-child(even) { background: #fff; }
+  .paper p { margin: 6px 0 0; }
+  .paper .wire { display: flex; justify-content: space-between; margin: 0; font-family: var(--head-font); font-size: 20px; line-height: 1; }
+  .paper img { display: block; width: 100%; height: auto; margin: 12px 0 0; image-rendering: pixelated; mix-blend-mode: multiply; }
+  .paper h2 { margin-top: 12px; font-size: 17px; line-height: 1.4; }
+  .paper h2 a { text-underline-offset: 3px; }
+  .paper .end { text-align: center; font-family: var(--head-font); font-size: 20px; border-bottom: 0; }
+  .raw { font-size: 13px; }
+
+  @media (max-width: 480px) {
+    .address code { padding: 10px 8px; font-size: 13px; }
+    .address button { min-width: 80px; font-size: 13px; }
+    .slot { margin-inline: 6px; }
+    .paper { padding-inline: 20px; background-size: 20px 24px, 20px 24px, auto; }
+    .paper li { padding-inline: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .waves path, .printer i, .paper { animation: none; } }
+</style>
