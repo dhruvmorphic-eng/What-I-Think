@@ -2,7 +2,7 @@
 title: "Nobody Can See 2029. Not Even the Guy Building It."
 seoTitle: "AI in 2029: Why Sam Altman Can’t Predict It"
 date: 2026-12-13T15:53:16+05:30
-updatedDate: 2026-12-18T14:13:44+05:30
+updatedDate: 2026-12-19T12:49:15+05:30
 tags: [ai, singularity, jobs, education, openai, anthropic]
 summary: "What will AI change by 2029? Sam Altman says he can’t predict it with confidence. I’m watching the entry-level jobs that never get posted."
 sources:
@@ -59,6 +59,8 @@ This is why the singularity is fucked up. Not killer robots, not some sci-fi apo
 ![A black hole with a glowing orange accretion disk: past the event horizon, nothing can be seen, which is why the AI singularity is named after one](/images/singularity-black-hole-event-horizon.webp)
 
 <span id="the-job-market-is-already-feeling-it" aria-hidden="true"></span>
+
+One bet I'd make today is [learning to orchestrate AI](/posts/learn-to-orchestrate-ai/). You can practise deciding what to hand off and what to check without knowing which model will win in 2029.
 
 ## What happens when entry-level jobs disappear?
 

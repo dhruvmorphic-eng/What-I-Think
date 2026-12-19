@@ -2,7 +2,7 @@
 title: I Built a Claude Code Plugin Without Touching My Keyboard
 seoTitle: "Pixel Buddy: Claude Code Alerts Built by Voice"
 date: 2026-12-04
-updatedDate: 2026-12-18T15:07:38+05:30
+updatedDate: 2026-12-19T12:49:15+05:30
 tags: [claude, vibe-coding, open-source]
 summary: "When does Claude Code need you back? Eight simulated tests show which Pixel Buddy alerts fire, which stay quiet and what the mute command actually does."
 sources:
@@ -48,6 +48,8 @@ The [reproduction script](https://github.com/dhruvmorphic-eng/What-I-Think/blob/
 - You don't need to write code to ship something real. You need to know what good looks like and keep saying no until you get there.
 - Voice is faster than typing for this. You say things the way you'd say them to a person.
 - Small and fun beats big and serious. This took one long session, not weeks.
+
+Deciding when Claude should interrupt me is a small example of [how I think about AI orchestration](/posts/learn-to-orchestrate-ai/).
 
 ## Use it
 
