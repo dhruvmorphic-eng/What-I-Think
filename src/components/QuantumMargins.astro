@@ -47,8 +47,10 @@ const rows = Array.from({ length: 13 }, (_, row) => row);
   .quantum-rail {
     position: fixed;
     bottom: 24px;
-    width: clamp(70px, calc((100vw - 760px) / 2 - 32px), 160px);
-    opacity: .65;
+    width: clamp(70px, calc((100vw - 840px) / 2 - 48px), 160px);
+    color: #111;
+    --bg: #b9c3c3;
+    opacity: .7;
   }
   .left { left: max(16px, calc((100vw - 1160px) / 4)); }
   .right { right: max(16px, calc((100vw - 1160px) / 4)); }
@@ -56,24 +58,24 @@ const rows = Array.from({ length: 13 }, (_, row) => row);
   text { font-family: "Fira Code", ui-monospace, monospace; font-size: 11px; }
   .binary-field { width: 160px; height: 244px; overflow: hidden; mask-image: linear-gradient(transparent, #000 40%, #000 80%, transparent); }
   @keyframes binary-fall { from { transform: translateY(0); } to { transform: translateY(234px); } }
-  @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 1080px) and (prefers-reduced-motion: no-preference) {
     .binary-column { animation: binary-fall var(--fall-duration) linear var(--fall-delay) infinite; }
   }
   .gate { font-size: 13px; opacity: .8; }
   .state { font-size: 14px; letter-spacing: 2px; opacity: .8; }
   .caption { font-size: 8px; letter-spacing: 2px; opacity: .5; }
   .quantum-footer { display: none; }
-  @media (max-width: 959px) {
+  @media (max-width: 1079px) {
     .quantum-rail { display: none; }
     .quantum-footer {
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; margin: 32px 0 24px; padding: 20px 0;
-      border-block: 1px dashed #0002;
+      border-block: 1px dashed #fff4;
       font-size: 11px; line-height: 1.8; letter-spacing: 3px;
-      color: #0006;
+      color: #fffa;
     }
-    .footer-state { text-align: center; white-space: nowrap; font-size: 15px; color: #0009; }
-    small { display: block; font-size: 7px; letter-spacing: 1.5px; color: #0006; }
+    .footer-state { text-align: center; white-space: nowrap; font-size: 15px; color: #fffc; }
+    small { display: block; font-size: 7px; letter-spacing: 1.5px; color: #fffa; }
   }
   @media print { .quantum-art { display: none; } }
 </style>

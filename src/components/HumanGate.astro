@@ -6,12 +6,12 @@ const SITE_KEY = '0x4AAAAAAGnn5zd9-dj3Ji3Y';
 <style is:inline>
   #wit-gate { display: grid; place-items: center; margin: 24px auto; transition: opacity .35s ease; }
   #wit-gate.wit-out { opacity: 0; }
-  #wit-gate .wit-card { box-sizing: border-box; width: min(332px, 100%); background: #fff; color: #000; border: 1px solid #000; box-shadow: 6px 6px 0 #000; padding: 14px 14px 12px; font-family: 'Fira Code', ui-monospace, monospace; font-size: 13px; animation: wit-pop .25s ease-out; }
+  #wit-gate .wit-card { box-sizing: border-box; width: min(332px, 100%); background: #1e1e1e; color: #f0f0f0; border: 1px solid #a8a8a8; padding: 14px 14px 12px; font-family: 'Fira Code', ui-monospace, monospace; font-size: 13px; animation: wit-pop .25s ease-out; }
   #wit-gate .wit-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
   #wit-gate .wit-name { font-family: 'VT323', 'Fira Code', monospace; font-size: 24px; line-height: 1; }
   #wit-gate .wit-dots { letter-spacing: 3px; font-size: 10px; }
   #wit-gate .wit-line { margin: 0 0 10px; min-height: 1.4em; }
-  #wit-gate .wit-cursor { display: inline-block; width: .6em; background: #000; animation: wit-blink 1s steps(1) infinite; }
+  #wit-gate .wit-cursor { display: inline-block; width: .6em; background: #bdbdbd; animation: wit-blink 1s steps(1) infinite; }
   #wit-gate .wit-box { min-height: 65px; display: flex; justify-content: center; }
   #wit-gate .wit-foot { margin-top: 8px; font-size: 10px; opacity: .6; text-align: right; }
   @keyframes wit-blink { 50% { opacity: 0; } }
@@ -35,7 +35,7 @@ const SITE_KEY = '0x4AAAAAAGnn5zd9-dj3Ji3Y';
         '<div class="wit-box" id="wit-ts"></div>' +
         '<div class="wit-foot">secured by cloudflare turnstile</div>' +
       '</div>';
-    document.body.appendChild(gate);
+    (document.querySelector('.screen') || document.body).appendChild(gate);
 
     var text = gate.querySelector('.wit-text');
     var dots = gate.querySelector('.wit-dots');
@@ -77,7 +77,7 @@ const SITE_KEY = '0x4AAAAAAGnn5zd9-dj3Ji3Y';
         dots.innerHTML = '&#9632;&#9632;&#9633;';
         window.turnstile.render('#wit-ts', {
           sitekey: key,
-          theme: 'light',
+          theme: 'dark',
           size: gate.clientWidth < 332 ? 'compact' : 'normal',
           action: 'loader',
           callback: function () { clearTimeout(failSafe); letIn("> human. you're in."); },

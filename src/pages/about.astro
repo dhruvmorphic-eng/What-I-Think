@@ -1,4 +1,5 @@
 ---
+import PixelTitle from '../components/PixelTitle.astro';
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { SITE_NAME, graph, breadcrumbs, SITE, PERSON_ID, WEBSITE_ID } from '../lib/seo';
@@ -25,7 +26,8 @@ const jsonLd = graph(breadcrumbs([{ name: SITE_NAME, url: SITE }, { name: 'About
       </figure>
       <div class="author-meta">
         <p class="author-kicker">// author</p>
-        <h1 class="post-title">Dhruv Pradeep</h1>
+        <h1 class="sr-only">Dhruv Pradeep</h1>
+        <PixelTitle text="Dhruv Pradeep" unit={7} />
         <p class="author-role">Co-founder &amp; CEO, Cnvrted</p>
         <p class="author-line">Author of <a href="/">{SITE_NAME}</a>.</p>
       </div>

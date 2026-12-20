@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import PixelTitle from '../../components/PixelTitle.astro';
 import Base from '../../layouts/Base.astro';
 import Tags from '../../components/Tags.astro';
 import SourceIcons from '../../components/SourceIcons.astro';
@@ -37,10 +38,10 @@ const jsonLd = graph(
 <Base title={topic.title} description={topic.description} jsonLd={jsonLd}>
   <main id="main-content">
     <nav aria-label="Breadcrumb"><a href="/">{SITE_NAME}</a> / <a href="/topics/">topics</a> / <span>{topic.title}</span></nav>
-    <h1 class="tag-page-title">{topic.title}</h1>
+    <h1 class="sr-only">{topic.title}</h1>
+    <PixelTitle text={topic.title} unit={6.5} />
     <p class="topic-intro">{topic.intro}</p>
     <p class="post-date">{posts.length} {posts.length === 1 ? 'thought' : 'thoughts'} by <a href="/about/">Dhruv Pradeep</a></p>
-    <hr>
     <ul class="posts">
       {posts.map((p) => <li class="post">
         <span class="meta">[<time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>] <a href={`/posts/${p.id}/`}>{p.data.seoTitle ?? p.data.title}</a></span>

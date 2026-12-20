@@ -50,7 +50,7 @@ const schema = jsonLd ?? graph();
   <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
   {markdown && <link rel="alternate" type="text/markdown" title="Markdown" href={markdown}>}
   <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#1e1e1e">
 
   <!-- link previews -->
   <meta property="og:site_name" content={SITE_NAME}>
@@ -79,9 +79,12 @@ const schema = jsonLd ?? graph();
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/fira-code-latin-46c6557d.woff2" as="font" type="font/woff2" crossorigin>
-  {pathname === '/' && <link rel="preload" href="/fonts/vt323-latin-baeb41f0.woff2" as="font" type="font/woff2" crossorigin>}
 </head>
 <body>
+  <div class="sea" aria-hidden="true"></div>
+  <div class="window">
+  <div class="titlebar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="screen">
   <a class="skip-link" href="#main-content">skip to content</a>
   <slot />
   <hr>
@@ -95,8 +98,11 @@ const schema = jsonLd ?? graph();
       <a href="/about/">about Dhruv Pradeep</a>
       <a href="/rss.xml">RSS feed</a>
     </nav>
+    <p class="prompt" aria-hidden="true">whatithink-1.0$ <span class="cursor"></span></p>
   </footer>
   <HumanGate />
+  </div>
+  </div>
   <script is:inline>
     // click-to-play YouTube: the page ships only a thumbnail; the player loads on click
     document.addEventListener('click', function (e) {
