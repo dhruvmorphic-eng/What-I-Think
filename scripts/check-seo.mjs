@@ -14,6 +14,7 @@ const canonicalPages = new Set();
 const titles = new Set();
 const descriptions = new Set();
 const navigation = new Map();
+const modifiedPosts = new Map();
 let internalLinks = 0;
 let newest = [];
 let lastPublished = 0;
@@ -68,6 +69,7 @@ for (const [file, html] of content) {
   if (route.startsWith('/posts/')) {
     const article = graph.find((node) => node['@type'] === 'BlogPosting');
     assert.equal(article.url, url);
+    modifiedPosts.set(url, Date.parse(article.dateModified));
     const sections = article.hasPart ?? [];
     const body = html.split('class="post-body"')[1].split('</article>')[0];
     const headings = [...body.matchAll(/<h2\b[^>]*>/g)].map(match => attrs(match[0]).id).filter(Boolean);
@@ -126,6 +128,9 @@ assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'sitemap has no dupl
 assert.deepEqual(new Set(sitemapUrls), canonicalPages, 'sitemap covers exactly the canonical HTML pages');
 const changes = new Map([...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(.*?)<\/lastmod>/g)]
   .map(([, url, date]) => [decode(url), Date.parse(date)]));
+for (const [url, modified] of modifiedPosts) {
+  assert.equal(changes.get(url), modified, url + ': sitemap must match the article revision');
+}
 for (const url of canonicalPages) {
   if (url === site + '/' || url === site + '/topics/' || url.startsWith(site + '/tags/')) {
     assert.ok(changes.get(url) >= lastPublished, url + ': sitemap reflects latest publication');
@@ -141,10 +146,26 @@ for (const page of reachable) {
 assert.ok(newest.length > 0);
 for (const [url, links] of navigation) {
   if (url === site + '/' || url.startsWith(site + '/tags/')) {
-    for (const post of newest) assert.ok(links.includes(post), url + ': missing recent post ' + post);
+    for (const post of newest) {
+      assert.ok(links.includes(post), url + ': missing recent post ' + post);
+      assert.ok(changes.get(url) >= modifiedPosts.get(post), url + ': stale recent article listing');
+    }
   }
 }
 assert.deepEqual(reachable, canonicalPages, 'every canonical page is linked from the homepage or a reachable page');
+const redirects = (await readFile(path.join(root, '_redirects'), 'utf8')).split(/\r?\n/);
+for (const alias of ['/feed', '/feed/']) {
+  assert.ok(redirects.includes(alias + ' /rss.xml 301'), alias + ': feed alias must redirect to RSS');
+}
+const icon = await readFile(path.join(root, 'favicon.ico'));
+assert.equal(icon.readUInt16LE(2), 1, 'valid ICO image type');
+assert.equal(icon.readUInt16LE(4), 2, 'ICO includes both favicon sizes');
+for (const [i, size] of [32, 48].entries()) {
+  const entry = 6 + 16 * i;
+  const start = icon.readUInt32LE(entry + 12);
+  const png = await readFile(path.join(root, 'favicon-' + size + '.png'));
+  assert.ok(icon.subarray(start, start + icon.readUInt32LE(entry + 8)).equals(png), 'ICO matches ' + size + 'px icon');
+}
 const rss = await readFile(path.join(root, 'rss.xml'), 'utf8');
 // References inside article bodies can mask a missing or malformed RSS item.
 const feedLinks = [...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => {

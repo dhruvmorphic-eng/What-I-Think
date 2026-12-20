@@ -13,10 +13,11 @@ export const GET: APIRoute = async () => {
     ? new Date(Math.max(...dates.map((date) => date.valueOf()))).toISOString()
     : undefined;
   // Publication changes topic counts and the latest-post links on every archive.
-  // An edit changes the listings for the article's own topics.
+  // The two latest titles also appear on archives outside their own topics.
   const published = posts.map((p) => p.data.date);
   // About features the five newest articles and the author bio revised Dec 16.
   const featured = [...posts].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 5);
+  const recent = featured.slice(0, 2).map(modified);
   const pages: { path: string; modified?: string }[] = [
     { path: '', modified: latest(posts.map(modified)) },
     { path: 'about/', modified: latest([new Date('2026-12-16'), ...featured.map(modified)]) },
@@ -24,7 +25,7 @@ export const GET: APIRoute = async () => {
     ...posts.map((p) => ({ path: `posts/${p.id}/`, modified: modified(p).toISOString() })),
     ...tags.map((tag) => ({
       path: `tags/${tag}/`,
-      modified: latest([...published, ...posts.filter((p) => p.data.tags.map(tagSlug).includes(tag)).map(modified)]),
+      modified: latest([...recent, ...posts.filter((p) => p.data.tags.map(tagSlug).includes(tag)).map(modified)]),
     })),
   ];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${escapeXml(`${SITE}${p.path}`)}</loc>${p.modified ? `<lastmod>${p.modified}</lastmod>` : ''}</url>`).join('')}</urlset>`, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
