@@ -1,9 +1,10 @@
 ---
 title: "Learn to Orchestrate AI or Get Left Behind"
-seoTitle: "What Is AI Orchestration? A Practical Example"
+seoTitle: "What Is AI Orchestration? A Worked Example"
 date: 2026-12-19T12:31:10+05:30
+updatedDate: 2026-12-20T12:04:28+05:30
 tags: [ai, ai-agents, jobs, education]
-summary: "Learn how to orchestrate AI by turning meeting notes into tasks. Try a simple test to catch invented deadlines before they reach your team."
+summary: "AI orchestration connects models, tools and human decisions. Try this meeting notes example to catch invented deadlines before they reach your calendar."
 sources:
   - title: "PwC 2026 Global AI Jobs Barometer"
     url: https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-ai-jobs-barometer.html
@@ -46,6 +47,13 @@ Try this with a made-up meeting transcript and a blank spreadsheet.
 1. Ask a model to pull out each task, its owner and its deadline. Make it quote the line that supports each answer.
 2. Send rows with missing or uncertain details to a review list. Keep them out of the calendar until a person confirms them.
 3. Test it twice. Try “I'll send the draft by Friday” and then “I can probably get to it after Friday.” If both get the same deadline, fix the rule and run it again.
+
+### What should the task list look like?
+
+- **“I'll send the draft by Friday.”** Record Friday as the deadline. If the transcript has no speaker labels, leave the owner blank and ask who said it.
+- **“I can probably get to it after Friday.”** Leave the deadline blank. “After Friday” tells you when work might start. Nobody promised a delivery date.
+
+Try swapping the speakers. If the task stays assigned to the same person, you've found another bug.
 
 I had to make a similar call when I [built Pixel Buddy with Claude Code](/posts/pixel-buddy-built-without-a-keyboard/). A ping after every tiny task would drive me mad. So I set a ten-second threshold for completion alerts. Deciding when a tool should leave you alone is part of the job.
 

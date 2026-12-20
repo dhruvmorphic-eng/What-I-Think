@@ -38,6 +38,10 @@ const jsonLd = graph(
     '@type': 'BlogPosting',
     '@id': `${url}#post`,
     headline: post.data.title,
+    alternativeHeadline: post.data.seoTitle,
+    ...(toc.length && { hasPart: toc.map(({ text, slug }) => ({
+      '@type': 'WebPageElement', name: text, url: new URL(`#${slug}`, url).href,
+    })) }),
     description: post.data.summary,
     datePublished: post.data.date.toISOString(),
     dateModified: (post.data.updatedDate ?? post.data.date).toISOString(),
@@ -93,6 +97,7 @@ const jsonLd = graph(
     <h1 class="post-title post-headline">{post.data.title}</h1>
     <p class="post-date">[<time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>] &middot; by <a rel="author" href="/about/">Dhruv Pradeep</a></p>
     {post.data.updatedDate && <p class="post-date">updated <time datetime={post.data.updatedDate.toISOString()}>{fmt(post.data.updatedDate)}</time></p>}
+    <p class="post-summary">{post.data.summary}</p>
     <Tags tags={post.data.tags} />
     {subject && <p class="subject">
       <span>about</span>
@@ -108,7 +113,6 @@ const jsonLd = graph(
   </header>
 
   <article id="post">
-    <p class="post-summary">{post.data.summary}</p>
     {toc.length >= 3 && <nav class="toc" aria-label="On this page">
       <details open>
         <summary>on this page</summary>

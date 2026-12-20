@@ -68,6 +68,12 @@ for (const [file, html] of content) {
   if (route.startsWith('/posts/')) {
     const article = graph.find((node) => node['@type'] === 'BlogPosting');
     assert.equal(article.url, url);
+    const sections = article.hasPart ?? [];
+    const body = html.split('class="post-body"')[1].split('</article>')[0];
+    const headings = [...body.matchAll(/<h2\b[^>]*>/g)].map(match => attrs(match[0]).id).filter(Boolean);
+    assert.deepEqual(sections.map(section => section.url), headings.map(id => url + '#' + id), route + ': structured sections match visible headings');
+    assert.ok(sections.every(section => section.name?.trim()), route + ': section names');
+    assert.equal(html.match(/class="post-summary"/g)?.length, 1, route + ': single article summary');
     assert.equal(article.isAccessibleForFree, true);
     assert.ok(article.about.length > 0 && article.about.every((topic) => topic.name && topic.url.startsWith(`${site}/tags/`)), `${route}: named topic entities`);
     const markdown = links.find((link) => link.type === 'text/markdown');

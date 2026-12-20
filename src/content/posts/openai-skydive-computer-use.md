@@ -1,10 +1,10 @@
 ---
 title: "Skydive Is Cool. That's What Scares Me."
-seoTitle: "OpenAI Skydive Review: I Let ChatGPT Run My Mac"
+seoTitle: "What Is OpenAI Skydive? My Mac Review"
 date: 2026-12-15T14:21:11+05:30
-updatedDate: 2026-12-18T15:07:38+05:30
+updatedDate: 2026-12-20T12:04:28+05:30
 tags: [ai, openai, ai-agents, singularity, prediction]
-summary: "What is OpenAI Skydive? I used voice commands to write emails and edit files on my Mac. The surprise was how quickly I stopped reaching for the keyboard."
+summary: "I used ChatGPT’s Skydive mode to write emails and edit files on my Mac by voice. Here’s what I handed over and where I’d draw the line."
 videos:
   - youtubeId: PTuBIC_1tmc
     title: "Meet Skydive in ChatGPT | OpenAI"
@@ -23,6 +23,8 @@ sources:
   - title: "Meet Skydive in ChatGPT (OpenAI on YouTube)"
     url: https://www.youtube.com/watch?v=PTuBIC_1tmc
 ---
+
+## What is OpenAI Skydive?
 
 On December 14, OpenAI launched [Skydive](https://openai.com/index/meet-skydive/). It's a new mode in the ChatGPT Mac app that sees your screen and runs your computer in real time. You just tell it what to do, by typing or talking. OpenAI says it's 17x faster than their old computer use, and up to 26x faster on the fastest setting.
 
@@ -45,6 +47,10 @@ I started using it. Honestly? Super cool. It opens apps, writes emails, moves st
 That's the part I keep thinking about. Technology can be super crazy and also get scarier, and right now both are happening at once.
 
 ![Sam Altman (@sama) on X, Dec 15, 2026: "Skydive is very fast and when it works well you feel like a superhero. It is a small reminder of how much better technology can get."](/images/skydive-sam-altman-tweet-superhero.webp)
+
+## When should an AI assistant ask first?
+
+I'd let it draft an email. I'd want to see the recipient, the attachment and the actual words before it hits send. That's where [AI orchestration gets practical](/posts/learn-to-orchestrate-ai/). You decide exactly where the tool has to wait for you.
 
 That convenience cuts both ways. If I can do this inside ChatGPT, [why would I pay for a separate AI assistant like HeyClicky?](/posts/your-startup-is-their-next-feature/)
 
