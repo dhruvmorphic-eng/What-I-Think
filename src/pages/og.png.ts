@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
 import { homeImage } from '../og/render';
 
-export const GET: APIRoute = () =>
-  new Response(new Uint8Array(homeImage()), { headers: { 'Content-Type': 'image/png' } });
+export const GET: APIRoute = async () =>
+  new Response(new Uint8Array(await homeImage()), { headers: { 'Content-Type': 'image/png' } });

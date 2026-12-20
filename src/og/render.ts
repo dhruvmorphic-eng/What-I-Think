@@ -4,10 +4,18 @@ import { Resvg } from '@resvg/resvg-js';
 import path from 'node:path';
 import fs from 'node:fs';
 import sharp from 'sharp';
+import { pixelWords, sunPath, moonPath } from '../lib/pixel';
 
 const W = 1200;
 const H = 630;
-const PAD = 80;
+const HORIZON = Math.round(H * 0.372);
+// the dark page the words sit on, running off the bottom edge like on the site
+const CARD = { x: 44, y: 44, w: 924 };
+const PAD = CARD.x + 48;
+const RIGHT = CARD.x + CARD.w - 48;
+const SKY_X = (CARD.x + CARD.w + W) / 2; // middle of the open sea on the right
+const INK = '#f0f0f0';
+const PAPER = '#1a1b1f';
 const FONTS = path.join(process.cwd(), 'src/og/fonts');
 const fontFiles = ['FiraCode-Regular.ttf', 'FiraCode-Bold.ttf', 'VT323-Regular.ttf'].map((f) => path.join(FONTS, f));
 
@@ -31,12 +39,31 @@ function wrap(text: string, maxChars: number): string[] {
   return lines;
 }
 
-const badge = `
-  <rect x="${W - PAD - 72}" y="${PAD - 18}" width="72" height="72" rx="12" fill="#000"/>
-  <text x="${W - PAD - 36}" y="${PAD + 34}" text-anchor="middle" font-family="Fira Code" font-weight="700" font-size="44" letter-spacing="-6" fill="#fff">!?</text>`;
+function pixelText(text: string, x: number, y: number, unit: number, fill: string): string {
+  return pixelWords(text).map((word) => {
+    const out = `<path transform="translate(${x} ${y}) scale(${unit})" d="${word.d}" fill="${fill}"/>`;
+    x += (word.width + 3) * unit;
+    return out;
+  }).join('');
+}
 
-const dashed = (y: number) =>
-  `<line x1="${PAD}" y1="${y}" x2="${W - PAD}" y2="${y}" stroke="#000" stroke-width="2" stroke-dasharray="8 8"/>`;
+const body = (d: string, x: number, y: number, size: number, fill: string) =>
+  `<circle cx="${x}" cy="${y}" r="${size * 1.1}" fill="url(#glow)" opacity=".5"/>
+  <path transform="translate(${x - size / 2} ${y - size / 2}) scale(${size / 9})" d="${d}" fill="${fill}"/>`;
+
+// broken strips of light on the water
+const glint = (x: number, fill: string) => Array.from({ length: 17 }, (_, i) => {
+  const w = 130 - i * 5;
+  return `<rect x="${x - w / 2}" y="${HORIZON + 5 + i * 13}" width="${w}" height="4" fill="${fill}" opacity="${(0.75 * (1 - i / 17)).toFixed(2)}"/>`;
+}).join('');
+
+const glow = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+
+async function sea(time: 'day' | 'night'): Promise<Buffer> {
+  const file = path.join(process.cwd(), 'src/assets', `sea-${time}.webp`);
+  const full = 800; // photo height at 1200 wide; crop so the horizon lands on HORIZON
+  return sharp(file).resize(W, full).extract({ left: 0, top: Math.round(full * 0.372) - HORIZON, width: W, height: H }).blur(0.6).png().toBuffer();
+}
 
 function png(svg: string): Buffer {
   const r = new Resvg(svg, {
@@ -44,6 +71,11 @@ function png(svg: string): Buffer {
     font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Fira Code' },
   });
   return r.render().asPng();
+}
+
+// a limited palette keeps the files small enough for every app to show them
+async function paint(back: Buffer, svg: string): Promise<Buffer> {
+  return sharp(back).composite([{ input: png(svg) }]).png({ palette: true, colours: 160, quality: 90, dither: 0.6, effort: 8 }).toBuffer();
 }
 
 // same overlapping favicon stack as the post list, drawn into the image
@@ -65,88 +97,102 @@ async function sourceStack(sources: { url: string }[], cy: number): Promise<stri
   let out = '';
   // draw right to left so the first icon sits on top
   if (more > 0) {
-    out += `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff" stroke="#000" stroke-width="2"/>
+    out += `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff" stroke="${PAPER}" stroke-width="2"/>
       <text x="${x}" y="${cy + 7}" text-anchor="middle" font-family="Fira Code" font-weight="700" font-size="19" fill="#000">+${more}</text>`;
     x -= STEP;
   }
   for (let i = icons.length - 1; i >= 0; i--, x -= STEP) {
-    out += `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff" stroke="#000" stroke-width="2"/>
+    out += `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff" stroke="${PAPER}" stroke-width="2"/>
       <image href="${icons[i]}" x="${x - ICON / 2}" y="${cy - ICON / 2}" width="${ICON}" height="${ICON}"/>`;
   }
   const n = sources.length;
   const tx = PAD + R * 2 + STEP * (count - 1) + 18;
-  out += `<text x="${tx}" y="${cy + 9}" font-family="Fira Code" font-size="26" fill="#000" text-decoration="underline">${n} ${n === 1 ? 'source' : 'sources'}</text>`;
+  out += `<text x="${tx}" y="${cy + 9}" font-family="Fira Code" font-size="26" fill="${INK}" text-decoration="underline">${n} ${n === 1 ? 'source' : 'sources'}</text>`;
   return out;
 }
 
-// official logo of the post's subject, drawn in a framed box on the right of the title
+// official logo of the post's subject, on a white tag over the water
 type Subject = { name: string; wordmark: string; icon?: string };
-const LOGO_W = 250;
 async function dataUri(publicPath: string, height: number): Promise<{ uri: string; w: number; h: number }> {
   const file = path.join(process.cwd(), 'public', publicPath);
   const buf = await sharp(file, { density: 300 }).resize({ height }).png().toBuffer();
   const meta = await sharp(buf).metadata();
   return { uri: `data:image/png;base64,${buf.toString('base64')}`, w: meta.width!, h: meta.height! };
 }
-async function subjectLogo(subject: Subject, top: number, bottom: number): Promise<string> {
-  const x = W - PAD - LOGO_W;
-  const box = `<rect x="${x}" y="${top}" width="${LOGO_W}" height="${bottom - top}" fill="#fff" stroke="#000" stroke-width="2"/>`;
+async function subjectLogo(subject: Subject): Promise<string> {
+  const w = 176, h = 190, x = SKY_X - w / 2, y = 330;
   const word = await dataUri(subject.wordmark, 52);
-  const ww = Math.min(word.w, LOGO_W - 40);
+  const ww = Math.min(word.w, w - 32);
   const wh = Math.round(word.h * (ww / word.w));
-  let out = `<rect x="${x + 8}" y="${top + 8}" width="${LOGO_W}" height="${bottom - top}" fill="#000"/>${box}`;
-  let wy = top + (bottom - top - wh) / 2;
+  let out = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fff"/>`;
+  let wy = y + (h - wh) / 2;
   if (subject.icon) {
-    const icon = await dataUri(subject.icon, 120);
-    const gap = 16;
-    const total = icon.h + gap + wh;
-    const iy = top + (bottom - top - total) / 2;
-    out += `<image href="${icon.uri}" x="${x + (LOGO_W - icon.w) / 2}" y="${iy}" width="${icon.w}" height="${icon.h}"/>`;
-    wy = iy + icon.h + gap;
+    const icon = await dataUri(subject.icon, 96);
+    const iy = y + (h - icon.h - 14 - wh) / 2;
+    out += `<image href="${icon.uri}" x="${SKY_X - icon.w / 2}" y="${iy}" width="${icon.w}" height="${icon.h}"/>`;
+    wy = iy + icon.h + 14;
   }
-  out += `<image href="${word.uri}" x="${x + (LOGO_W - ww) / 2}" y="${wy}" width="${ww}" height="${wh}"/>`;
-  return out;
+  return out + `<image href="${word.uri}" x="${SKY_X - ww / 2}" y="${wy}" width="${ww}" height="${wh}"/>`;
 }
 
 export async function postImage(title: string, date: string, sources: { url: string }[] = [], subject?: Subject): Promise<Buffer> {
-  const stack = await sourceStack(sources, H - 152);
-  const maxLines = stack ? 3 : 4;
-  // pick the largest size that fits
-  const usable = W - PAD * 2 - (subject ? LOGO_W + 40 : 0);
-  let size = 64;
-  let lines = wrap(title, Math.floor(usable / (size * 0.6)));
-  while (lines.length > maxLines && size > 36) {
-    size -= 4;
-    lines = wrap(title, Math.floor(usable / (size * 0.6)));
+  const stack = await sourceStack(sources, H - 122);
+  // pick the largest size that fits between the name and the sources
+  const room = (stack ? H - 170 : H - 110) - 164;
+  let size = 68;
+  let lines: string[];
+  do {
+    size -= 2;
+    lines = wrap(title, Math.floor((RIGHT - PAD) / (size * 0.6)));
+  } while (size > 34 && (lines.length * size * 1.2 > room || lines.some((l) => l.length * size * 0.6 > RIGHT - PAD)));
+  // even out the lines so no word is left alone at the end
+  for (let max = Math.max(...lines.map((l) => l.length)) - 1; max > 8; max--) {
+    const tighter = wrap(title, max);
+    if (tighter.length > lines.length || tighter.some((l) => l.length > max)) break;
+    lines = tighter;
   }
-  const lh = Math.round(size * 1.25);
-  const top = (stack ? 186 : 200) + size;
+  const lh = Math.round(size * 1.2);
+  const top = 164 + (room - lines.length * lh) / 2 + size * 0.92;
   const titleSvg = lines
-    .map((l, i) => `<text x="${PAD}" y="${top + i * lh}" font-family="Fira Code" font-weight="700" font-size="${size}" fill="#000">${esc(l)}</text>`)
+    .map((l, i) => `<text x="${PAD}" y="${top + i * lh}" font-family="Fira Code" font-weight="700" font-size="${size}" letter-spacing="-.5" fill="#fff">${esc(l)}</text>`)
     .join('');
 
-  return png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <rect width="${W}" height="${H}" fill="#fff"/>
-  <text x="${PAD}" y="${PAD + 40}" font-family="VT323" font-size="72" fill="#000">what i think_</text>
-  ${badge}
-  ${dashed(160)}
+  return paint(await sea('night'), `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  ${glow}
+  ${subject ? '' : glint(SKY_X, '#e9eefc')}
+  ${body(moonPath, SKY_X, 130, 96, '#f3f1e4')}
+  <rect x="${CARD.x}" y="${CARD.y}" width="${CARD.w}" height="${H}" rx="14" fill="${PAPER}" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+  ${pixelText('what i think', PAD, 88, 6, INK)}
   ${titleSvg}
-  ${subject ? await subjectLogo(subject, 196, stack ? 440 : 470) : ''}
   ${stack}
-  ${dashed(H - 110)}
-  <text x="${PAD}" y="${H - 55}" font-family="Fira Code" font-size="28" fill="#000">[${esc(date)}] · by Dhruv Pradeep</text>
-  <text x="${W - PAD}" y="${H - 55}" text-anchor="end" font-family="Fira Code" font-size="28" fill="#000">whatithink.blog</text>
+  ${subject ? await subjectLogo(subject) : ''}
+  <text x="${PAD}" y="${H - 46}" font-family="Fira Code" font-size="26" fill="${INK}">[${esc(date)}] by Dhruv Pradeep</text>
+  <text x="${RIGHT}" y="${H - 46}" text-anchor="end" font-family="Fira Code" font-size="26" fill="${INK}">whatithink.blog</text>
 </svg>`);
 }
 
-export function homeImage(): Buffer {
-  return png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <rect width="${W}" height="${H}" fill="#fff"/>
-  ${badge}
-  <text x="${PAD}" y="330" font-family="VT323" font-size="180" fill="#000">what i think_</text>
-  <text x="${PAD}" y="400" font-family="Fira Code" font-size="31" fill="#000">quick takes on whatever the world is talking about.</text>
-  ${dashed(H - 110)}
-  <text x="${PAD}" y="${H - 55}" font-family="Fira Code" font-size="28" fill="#000">written by Dhruv Pradeep</text>
-  <text x="${W - PAD}" y="${H - 55}" text-anchor="end" font-family="Fira Code" font-size="28" fill="#000">whatithink.blog</text>
+// the blog itself: one sea, half day and half night
+export async function homeImage(): Promise<Buffer> {
+  const half = W / 2;
+  const night = await sharp(await sea('night')).extract({ left: half, top: 0, width: half, height: H }).toBuffer();
+  const back = await sharp(await sea('day')).composite([{ input: night, left: half, top: 0 }]).png().toBuffer();
+  const unit = 15;
+  const words = pixelWords('what i think');
+  const width = (words.reduce((sum, w) => sum + w.width, 0) + 3 * (words.length - 1)) * unit;
+  const x = (W - width) / 2;
+  const y = 330;
+  const side = (from: number, paper: string, ink: string, id: string) => `<clipPath id="${id}"><rect x="${from}" y="0" width="${half}" height="${H}"/></clipPath>
+  <g clip-path="url(#${id})">
+    <rect x="90" y="270" width="${W - 180}" height="${H}" rx="14" fill="${paper}"/>
+    ${pixelText('what i think', x, y, unit, ink)}
+    <text x="${half}" y="494" text-anchor="middle" font-family="Fira Code" font-size="29" fill="${ink}">AI, startups and work, by Dhruv Pradeep</text>
+    <text x="${half}" y="560" text-anchor="middle" font-family="Fira Code" font-weight="700" font-size="29" fill="${ink}">whatithink.blog</text>
+  </g>`;
+  return paint(back, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  ${glow}
+  ${body(sunPath, 300, 130, 118, '#ffb81f')}
+  ${body(moonPath, 900, 130, 118, '#f3f1e4')}
+  ${side(0, '#f6f4ef', '#141414', 'day')}
+  ${side(half, PAPER, INK, 'night')}
 </svg>`);
 }

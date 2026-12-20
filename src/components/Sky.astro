@@ -1,16 +1,13 @@
 ---
 // The sea behind every page, and the light/dark switch that lives in its sky:
 // click the sun and it sets behind the horizon, click the moon and it's morning.
-const SUN = ['....#....', '.#.....#.', '...###...', '..#####..', '#.#####.#', '..#####..', '...###...', '.#.....#.', '....#....'];
-const MOON = ['...####..', '.####....', '####.....', '###......', '###......', '###......', '####.....', '.####....', '...####..'];
-const draw = (rows: string[]) => rows.flatMap((row, y) =>
-  [...row.matchAll(/#+/g)].map((run) => `M${run.index} ${y}h${run[0].length}v.86h-${run[0].length}z`)).join('');
+import { sunPath, moonPath } from '../lib/pixel';
 ---
 <div class="sea" aria-hidden="true"><div class="sea-day"></div><div class="sea-night"></div><div class="glint"></div></div>
 <div class="sky">
   <button type="button" class="sun-moon" id="sun-moon" aria-label="Dark mode" aria-pressed="false" title="switch day and night">
-    <svg class="sun" viewBox="0 0 9 9" aria-hidden="true" focusable="false"><path d={draw(SUN)} /></svg>
-    <svg class="moon" viewBox="0 0 9 9" aria-hidden="true" focusable="false"><path d={draw(MOON)} /></svg>
+    <svg class="sun" viewBox="0 0 9 9" aria-hidden="true" focusable="false"><path d={sunPath} /></svg>
+    <svg class="moon" viewBox="0 0 9 9" aria-hidden="true" focusable="false"><path d={moonPath} /></svg>
   </button>
 </div>
 <script is:inline>
