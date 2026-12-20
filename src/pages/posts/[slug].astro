@@ -98,7 +98,6 @@ const jsonLd = graph(
     <p class="post-date">[<time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>] &middot; by <a rel="author" href="/about/">Dhruv Pradeep</a></p>
     {post.data.updatedDate && <p class="post-date">updated <time datetime={post.data.updatedDate.toISOString()}>{fmt(post.data.updatedDate)}</time></p>}
     <p class="post-summary">{post.data.summary}</p>
-    <Tags tags={post.data.tags} />
     {subject && <p class="subject">
       <span>about</span>
       <a href={subject.url} target="_blank" rel="noopener" aria-label={`${subject.name} official website`}>
@@ -128,6 +127,7 @@ const jsonLd = graph(
       <Content />
     </div>
 
+    <Tags tags={post.data.tags} />
     {post.data.sources.length > 0 && (
       <div class="sources" id="sources">
         <h2>sources</h2>

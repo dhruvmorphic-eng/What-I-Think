@@ -1,10 +1,10 @@
 ---
 title: "Nobody Can See 2029. Not Even the Guy Building It."
-seoTitle: "AI in 2029: Why Sam Altman Can’t Predict It"
+seoTitle: "AI in 2029: What Happens to Entry-Level Jobs?"
 date: 2026-12-13T15:53:16+05:30
-updatedDate: 2026-12-19T12:49:15+05:30
+updatedDate: 2026-12-20T12:31:02+05:30
 tags: [ai, singularity, jobs, education, openai, anthropic]
-summary: "What will AI change by 2029? Sam Altman says he can’t predict it with confidence. I’m watching the entry-level jobs that never get posted."
+summary: "Sam Altman says he can’t predict 2029. I’d watch what companies ask junior hires to do, how many they hire and who teaches them the job."
 sources:
   - title: "AI made me quit my PhD (The Nerd Stash on Timmy McAllister's video)"
     url: https://thenerdstash.com/florida-phd-student-drops-out-after-professors-allegedly-use-ai-to-create-assignments-that-students-complete-with-ai-we-are-all-cooked/
@@ -38,7 +38,7 @@ His lab head told the group at the start of this year that writing code by hand 
 
 Then on December 6, Sam Altman went on [the a16z Show](https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/) and said we're on the eve of [the singularity](/posts/singularity-what-it-is-and-what-we-do/). He said that in 2000 you could predict 2020 pretty well, and in 2020 you could still predict 2025. Now, in his words, "I don't feel like I can make a super confident prediction about 2029."
 
-The man running the company building this thing can't see four years ahead. That's not a soundbite. That's the whole problem.
+The man running the company building this thing can't tell you what 2029 looks like. That's not a soundbite. That's the whole problem.
 
 <span id="the-fog" aria-hidden="true"></span>
 
@@ -75,6 +75,16 @@ Fine. But that's exactly what scares me.
 Unemployment data tells you what already happened. It's a rear-view mirror. And the damage AI does first doesn't show up as a layoff. It shows up as a job that was never posted. Nobody gets fired from the entry-level role that quietly stopped existing. There's no press release for the analyst position that went to an agent instead. The bottom rung of the ladder can disappear completely while every chart says the building is fine.
 
 By the time the stats catch up, a whole generation will have spent years applying into a void and blaming themselves.
+
+## Which technology changes would I watch before 2029?
+
+Imagine two companies using AI to write the first draft of a research report. Both say they can finish the work in half the time. Here's what I'd ask them.
+
+- **Who gets hired?** One team hires the same number of juniors and takes on more clients. The other stops hiring graduates. Same tool, two very different job markets.
+- **What does the junior actually do?** If the job is now checking the draft, look at a real error. Would a new hire know which number to question and where to find the original source?
+- **Who teaches them?** If a senior analyst used to mark up that first draft, what replaces the feedback when the draft comes from a model?
+
+That's why I'd look at the next batch of internships and ask to see a first-week assignment. It'll tell you more about getting started in that field than another demo.
 
 <span id="people-dont-even-know-what-theyre-getting-done" aria-hidden="true"></span>
 
