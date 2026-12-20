@@ -304,6 +304,31 @@ body { overflow-wrap: break-word; }
   .sun-moon { top: 14px; width: 44px; height: 44px; }
   .glint { display: none; }
 }
+/* ---------- easy reading ---------- */
+body { font-size: 16px; line-height: 1.65; }
+.post-headline { font-size: clamp(26px, 5vw, 36px); line-height: 1.25; letter-spacing: -.02em; font-weight: 700; margin: 14px 0 14px; text-wrap: balance; }
+.post-body { font-size: 17px; line-height: 1.8; }   /* about 70 letters a line on a computer */
+.post-summary { font-size: 17px; line-height: 1.7; }
+article .post-summary { margin-bottom: 42px; }
+.post-body p, .post-body ul, .post-body ol { margin: 0 0 22px; }
+.post-body li { margin-bottom: 8px; }
+.post-body h2 { font-size: 22px; line-height: 1.35; margin: 44px 0 14px; }
+.post-body h3 { font-size: 18px; margin: 32px 0 10px; }
+.post-body img { margin: 12px 0 14px; }
+.post-body a { text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.prose h2, .sources h2, .related h2, .reading-guide h2, #latest { font-size: 18px; }
+.post .meta { font-size: 17px; line-height: 1.5; }
+.post p { margin-top: 8px; }
+.tags, .src-stack, .post-date, .flow, .branches a, .listen button, footer, .author-note, .tweet .tweet-who, .tweet footer, .yt-link { font-size: 14px; }
+.sources, .related p, .reading-guide p { font-size: 15px; }
+.sources li { margin-bottom: 8px; }
+.author-kicker, .views, .views-tip { font-size: 13px; }
+@media (max-width: 560px) {
+  .post-body, .post-summary { font-size: 16.5px; line-height: 1.75; }
+  .post .meta { font-size: 16.5px; }
+  .post-body h2 { font-size: 20px; margin-top: 36px; }
+}
+
 @media print {
   :root, :root[data-theme="dark"] { --bg: #fff; --fg: #000; }
   .sea, .sky, .prompt { display: none; }

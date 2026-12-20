@@ -2,7 +2,6 @@
 import QuantumMargins from '../../components/QuantumMargins.astro';
 import { getCollection, render } from 'astro:content';
 import { sourceIcon } from '../../lib/source-icon';
-import PixelTitle from '../../components/PixelTitle.astro';
 import Base from '../../layouts/Base.astro';
 import { fmt } from '../../lib/date';
 import { relatedPosts } from '../../lib/related';
@@ -91,8 +90,7 @@ const jsonLd = graph(
   <nav aria-label="Breadcrumb"><a class="back" href="/">&larr; {SITE_NAME}</a>{section && <> / <a href={section.url}>{section.name}</a></>}</nav>
 
   <header>
-    <h1 class="post-title sr-only">{post.data.title}</h1>
-    <PixelTitle text={post.data.title} unit={post.data.title.length > 45 ? 5.6 : 7} />
+    <h1 class="post-title post-headline">{post.data.title}</h1>
     <p class="post-date">[<time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>] &middot; by <a rel="author" href="/about/">Dhruv Pradeep</a></p>
     {post.data.updatedDate && <p class="post-date">updated <time datetime={post.data.updatedDate.toISOString()}>{fmt(post.data.updatedDate)}</time></p>}
     <Tags tags={post.data.tags} />
