@@ -1,10 +1,10 @@
 ---
 title: "“Whoever Wins AI, Wins” — So Why Does Everyone Feel Like They’re Losing?"
-seoTitle: "“Whoever Wins AI, Wins” — Trump’s Quote Explained"
+seoTitle: "Trump’s “Whoever Wins AI, Wins” in Context"
 date: 2026-12-02
-updatedDate: 2026-12-18T15:07:38+05:30
+updatedDate: 2026-12-20T12:04:28+05:30
 tags: [ai, anthropic, recession, china]
-summary: "What did Trump mean when he said “whoever wins AI, wins”? Read the transcript and see why a US victory could still leave workers worse off."
+summary: "Trump said it on a call with Nvidia’s Jensen Huang on September 14, 2026. Here’s the transcript and why I think winning the AI race could still cost jobs."
 sources:
   - title: "Trump’s call with Jensen Huang, September 14, 2026 (Roll Call transcript)"
     url: https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-jensen-huang-nvidia-live-conference-call-september-14-2026
@@ -46,13 +46,11 @@ sources:
     url: https://www.lowyinstitute.org/publications/asia-power-snapshot-china-the-united-states-and-the-race-for-ai-dominance
 ---
 
-**TL;DR:** AI is no longer just a tech story. It is the economy, a superpower race, and—according to some of the people building it—a safety gamble. One young Anthropic researcher, Jacob Coxon, walked away from his job and unvested stock to say so out loud. This post looks at what he warned about, why the money behind AI is getting shaky, and why it feels like the world is sprinting somewhere nobody fully understands.
-
 <span id="the-only-story-in-town" aria-hidden="true"></span>
 
 ## Who said “whoever wins AI, wins” and what did it mean?
 
-Donald Trump said **“whoever wins AI, wins”** during a [September 14, 2026 call with Nvidia’s Jensen Huang](https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-jensen-huang-nvidia-live-conference-call-september-14-2026). I read that as a bet that the country leading in AI gets to set the terms for everyone else.
+In the [transcript of Trump’s call with Jensen Huang](https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-jensen-huang-nvidia-live-conference-call-september-14-2026), Trump says **“whoever wins AI, wins.”** I read that as a bet that the country leading in AI gets to set the terms for everyone else.
 
 He has also said he does not want to “stifle the growth of something that will be bigger than the industrial revolution,” and has dismissed calls for an industry-wide slowdown because it could let China catch up.
 
@@ -218,7 +216,7 @@ What would actually help?
 
 1. **Pay attention.** Read beyond the stock headlines. Understand what agents, alignment, and self-improvement mean.
 2. **Treat AI risk as a political issue.** Coxon’s main point is that only governments—and international coordination—can slow a race like this.
-3. **Prepare your career.** Learn to work *with* AI tools, and build the skills that are hard to automate: judgment, relationships, and taste.
+3. **Prepare your career.** [Practise directing AI tools and checking their work](/posts/learn-to-orchestrate-ai/), and build the skills that are hard to automate: judgment, relationships, and taste.
 4. **Don’t bet your savings on hype.** AI can change the world and still be a terrible investment at the wrong price.
 
 **Bottom line:** Trump may be right that whoever wins AI wins. The real question is whether the rest of us win too—or whether we are just spectators to a race being run with our jobs, our savings, and maybe our future.

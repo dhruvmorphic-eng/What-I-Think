@@ -142,7 +142,7 @@ footer p { margin: 0; }
 .skip-link:focus { position: static; display: block; margin-bottom: 16px; }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
 [id] { scroll-margin-top: 24px; }
-.post-summary { border-left: 3px solid var(--fg); padding-left: 16px; }
+.post-summary { margin: 12px 0; border-left: 3px solid var(--fg); padding-left: 16px; }
 .toc, .related, .author-note { margin: 24px 0; }
 .toc summary { cursor: pointer; font-weight: 600; }
 .toc ul, .related ul { padding-left: 20px; }
@@ -204,7 +204,9 @@ body { overflow-wrap: break-word; }
   .listen button { min-height: 44px; }
   .toc { margin: 12px 0; }
   .toc summary { line-height: 44px; }
-  .toc li { margin-bottom: 10px; }
+  .toc li { margin-bottom: 4px; }
+  .toc li a, .related li > a, .back { display: inline-flex; align-items: center; min-height: 44px; }
+  .post-body :is(h2, h3) { scroll-margin-top: 16px; }
   .sources li { margin-bottom: 10px; }
   .post-body pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
