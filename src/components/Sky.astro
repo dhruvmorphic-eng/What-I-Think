@@ -17,6 +17,7 @@ import { sunPath, moonPath } from '../lib/pixel';
     function saved() { try { return localStorage.getItem('wit-theme'); } catch (e) { return null; } }
     function show(theme, move) {
       if (move) {
+        prepare();
         root.classList.add('turning');
         clearTimeout(timer);
         timer = setTimeout(function () { root.classList.remove('turning'); }, 1500);
@@ -35,7 +36,9 @@ import { sunPath, moonPath } from '../lib/pixel';
     // no choice made yet: keep following the device
     system.addEventListener('change', function (e) { if (!saved()) show(e.matches ? 'dark' : 'light', true); });
     window.addEventListener('storage', function (e) { if (e.key === 'wit-theme' && e.newValue) show(e.newValue, true); });
-    // fetch the other sea once the page is done, so the first click is instant
-    window.addEventListener('load', function () { setTimeout(function () { root.classList.add('both-seas'); }, 1200); });
+    // Load the alternate background on intent, never on a timer for every visit.
+    function prepare() { root.classList.add('both-seas'); }
+    button.addEventListener('pointerdown', prepare, { once: true });
+    button.addEventListener('focus', prepare, { once: true });
   })();
 </script>
