@@ -48,8 +48,8 @@ const rows = Array.from({ length: 13 }, (_, row) => row);
     position: fixed;
     bottom: 24px;
     width: clamp(70px, calc((100vw - 840px) / 2 - 48px), 160px);
-    color: #111;
-    --bg: #b9c3c3;
+    color: var(--on-sea);
+    --bg: var(--sea-tint);
     opacity: .7;
   }
   .left { left: max(16px, calc((100vw - 1160px) / 4)); }
@@ -70,12 +70,12 @@ const rows = Array.from({ length: 13 }, (_, row) => row);
     .quantum-footer {
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; margin: 32px 0 24px; padding: 20px 0;
-      border-block: 1px dashed #fff4;
+      border-block: 1px dashed var(--line);
       font-size: 11px; line-height: 1.8; letter-spacing: 3px;
-      color: #fffa;
+      color: inherit;
     }
-    .footer-state { text-align: center; white-space: nowrap; font-size: 15px; color: #fffc; }
-    small { display: block; font-size: 7px; letter-spacing: 1.5px; color: #fffa; }
+    .footer-state { text-align: center; white-space: nowrap; font-size: 15px; color: inherit; }
+    small { display: block; font-size: 7px; letter-spacing: 1.5px; color: inherit; }
   }
   @media print { .quantum-art { display: none; } }
 </style>

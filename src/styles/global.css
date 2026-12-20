@@ -1,11 +1,29 @@
 /* ---------- theme ---------- */
 :root {
-  --bg: #1e1e1e;
+  /* day */
+  --bg: #f6f4ef;
+  --fg: #141414;
+  --link: var(--fg);
+  --mark-bg: #141414;
+  --mark-fg: #f6f4ef;
+  --line: #77746e;          /* boxes and arrows */
+  --on-sea: #141414;
+  --sea-tint: #b9c3c3;
+  --glint: #ffe2a0;
+  --shadow: 0 0 0 1px #0003, 0 24px 70px #0005;
+  --head-font: "VT323", ui-monospace, monospace; /* swap to try another display face */
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #1a1b1f;
   --fg: #f0f0f0;
-  --link: #fff;
   --mark-bg: #f0f0f0;
   --mark-fg: #111;
-  --head-font: "VT323", ui-monospace, monospace; /* swap to try another display face */
+  --line: #a0a0a4;
+  --on-sea: #dfe6f5;
+  --sea-tint: #1c2538;
+  --glint: #e9eefc;
+  --shadow: 0 0 0 1px #ffffff1f, 0 24px 70px #000a;
   color-scheme: dark;
 }
 
@@ -177,7 +195,7 @@ body { overflow-wrap: break-word; }
   .views-tip { max-width: min(100%, 320px); font-size: 13px; }
 }
 @media (max-width: 560px) {
-  body { padding: 36px 10px 48px; overflow-wrap: anywhere; }
+  body { padding: 72px 10px 48px; overflow-wrap: anywhere; }
   .post-body, .post-summary, .post .meta { font-size: 16px; }
   .icon { width: 36px; height: 36px; }
   .views-info { width: 28px; height: 28px; font-size: 14px; }
@@ -192,25 +210,54 @@ body { overflow-wrap: break-word; }
 }
 
 /* ---------- terminal window over the sea ---------- */
-.sea { position: fixed; inset: 0; height: 100lvh; z-index: -1; background: #aeb8b9 url('../assets/sea.webp') center / cover; }
-.window { max-width: 800px; margin: 0 auto; background: var(--bg); border-radius: 10px; box-shadow: 0 0 0 1px #0007, 0 24px 70px #0008; }
+.sea, .sea > div { position: fixed; inset: 0; height: 100lvh; }
+.sea { z-index: -1; background: var(--sea-tint); }
+/* 37.2% is the horizon in the photo, so it sits at the same height on every screen */
+.sea-day, .sea-night { background: center 37.2% / cover no-repeat; }
+:root:not([data-theme="dark"]) .sea-day, .both-seas .sea-day { background-image: url('../assets/sea-day.webp'); }
+:root[data-theme="dark"] .sea-night, .both-seas .sea-night { background-image: url('../assets/sea-night.webp'); }
+.sea-night { opacity: 0; }
+:root[data-theme="dark"] .sea-night { opacity: 1; }
+
+/* sun and moon: the sky ends at the horizon, so they set behind it */
+.sky { --x: max(24px, calc((100vw - 800px) / 4 - 34px)); position: fixed; inset: 0 0 auto; height: 37.2lvh; overflow: hidden; pointer-events: none; }
+.sun-moon { position: absolute; top: 15lvh; right: var(--x); width: 68px; height: 68px; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; }
+.sun-moon svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sun { fill: #ffb81f; filter: drop-shadow(0 0 16px #ffd98a); }
+.moon { fill: #f3f1e4; filter: drop-shadow(0 0 16px #cfdcff99); transform: translateY(26lvh); }
+:root[data-theme="dark"] .sun { transform: translateY(26lvh); }
+:root[data-theme="dark"] .moon { transform: none; }
+.sun-moon:hover .sun, .sun-moon:hover .moon { filter: drop-shadow(0 0 22px #fff); }
+/* its light on the water, in broken rows like the titles */
+.sea > .glint {
+  inset: 37.6lvh max(0px, calc((100vw - 800px) / 4 - 70px)) auto auto; width: 140px; height: 34lvh; opacity: .75;
+  background: radial-gradient(50% 100% at 50% 0, var(--glint), transparent);
+  mask: repeating-linear-gradient(#000 0 3px, #0000 3px 11px);
+}
+:root[data-theme="dark"] .glint { opacity: .6; }
+.turning .sea-night { transition: opacity 1.3s ease; }
+.turning .sun, .turning .moon { transition: transform 1.2s cubic-bezier(.5, 0, .3, 1); }
+.turning .window, .turning .wit-card { transition: background-color 1s ease, color 1s ease; }
+.turning .pixel svg { transition: fill 1s ease; }
+@media (prefers-reduced-motion: reduce) { .turning * { transition: none !important; } }
+.window { max-width: 800px; margin: 0 auto; background: var(--bg); border-radius: 10px; box-shadow: var(--shadow); position: relative; z-index: 1; }
 .screen { padding: 36px 44px 28px; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .pixel { container-type: inline-size; margin: 12px 0 18px; }
 .pixel-words { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 2) calc(var(--u) * 3); }
-.pixel svg { display: block; height: auto; fill: #fff; }
+.pixel svg { display: block; height: auto; fill: var(--fg); }
 
 /* boxes joined by arrows */
-.post, .post-summary, .toc, .sources, .related, .reading-guide { border: 1px solid #a8a8a8; padding: 16px 18px; }
+.post, .post-summary, .toc, .sources, .related, .reading-guide { border: 1px solid var(--line); padding: 16px 18px; }
 #latest { margin-top: 32px; }
 .posts { margin: 14px 0 0; }
 .post { position: relative; margin: 0 0 38px; }
-.post:first-child, .post-summary { border: 4px double #f0f0f0; }
+.post:first-child, .post-summary { border: 4px double var(--fg); }
 .post:not(:last-child)::after, .post-summary::after {
   content: "\25BC"; position: absolute; left: 50%; top: calc(100% + 1px); height: 37px; width: 12px; margin-left: -6px;
   display: flex; align-items: flex-end; justify-content: center; font-size: 9px; line-height: 1;
-  background: linear-gradient(#a8a8a8, #a8a8a8) center top / 1px 29px no-repeat;
+  background: linear-gradient(var(--line), var(--line)) center top / 1px 29px no-repeat;
 }
 .post:last-child { margin-bottom: 0; }
 .post-summary { position: relative; margin: 22px 0 42px; }
@@ -219,29 +266,30 @@ body { overflow-wrap: break-word; }
 .sources, .related { margin-top: 32px; }
 
 .flow { position: relative; margin: 0; padding: 26px 0 8px; text-align: center; font-size: 13px; }
-.flow::before { content: ""; position: absolute; left: 50%; top: 0; height: 22px; border-left: 1px solid #a8a8a8; }
+.flow::before { content: ""; position: absolute; left: 50%; top: 0; height: 22px; border-left: 1px solid var(--line); }
 .branches ul { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 0; padding: 0; }
 .branches li { position: relative; padding-top: 30px; }
-.branches li::before { content: ""; position: absolute; top: 0; left: -5px; right: -5px; border-top: 1px solid #a8a8a8; }
+.branches li::before { content: ""; position: absolute; top: 0; left: -5px; right: -5px; border-top: 1px solid var(--line); }
 .branches li:first-child::before { left: 50%; }
 .branches li:last-child::before { right: 50%; }
 .branches li::after {
   content: "\25BC"; position: absolute; left: 50%; top: 0; height: 29px; width: 12px; margin-left: -6px;
   display: flex; align-items: flex-end; justify-content: center; font-size: 9px; line-height: 1;
-  background: linear-gradient(#a8a8a8, #a8a8a8) center top / 1px 21px no-repeat;
+  background: linear-gradient(var(--line), var(--line)) center top / 1px 21px no-repeat;
 }
-.branches a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 12px; border: 1px solid #a8a8a8; font-size: 13px; line-height: 1.35; text-decoration: none; }
+.branches a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 12px; border: 1px solid var(--line); font-size: 13px; line-height: 1.35; text-decoration: none; }
 .branches b { font-weight: 600; }
 .reading-guide { margin: 32px 0 0; }
 
 .prompt { flex-basis: 100%; margin-top: 20px !important; font-size: 15px; }
-.cursor { display: inline-block; width: 9px; height: 18px; vertical-align: -4px; background: #bdbdbd; animation: cursor 1.1s steps(1) infinite; }
+.cursor { display: inline-block; width: 9px; height: 18px; vertical-align: -4px; background: var(--fg); opacity: .75; animation: cursor 1.1s steps(1) infinite; }
 @keyframes cursor { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
-.post-body pre { overflow-x: auto; padding: 14px 16px; border: 1px solid #a8a8a8; }
+.post-body pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); }
 
 @media (max-width: 560px) {
-  .sea { background-image: url('../assets/sea-phone.webp'); }
+  :root:not([data-theme="dark"]) .sea-day, .both-seas .sea-day { background-image: url('../assets/sea-day-phone.webp'); }
+  :root[data-theme="dark"] .sea-night, .both-seas .sea-night { background-image: url('../assets/sea-night-phone.webp'); }
   .screen { padding: 24px 16px 20px; }
   .post, .post-summary, .toc, .sources, .related, .reading-guide { padding: 14px; }
   .toc { padding-block: 2px; margin-bottom: 24px; }
@@ -251,9 +299,13 @@ body { overflow-wrap: break-word; }
   .branches a { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; }
   .branches li:last-child { grid-column: 1 / -1; }
 }
+/* no room beside the page: the sun sits in the strip of sky above it */
+@media (max-width: 979px) {
+  .sun-moon { top: 14px; width: 44px; height: 44px; }
+  .glint { display: none; }
+}
 @media print {
-  :root { --bg: #fff; --fg: #000; --link: #000; }
-  .sea, .prompt { display: none; }
-  .pixel svg { fill: #000; }
+  :root, :root[data-theme="dark"] { --bg: #fff; --fg: #000; }
+  .sea, .sky, .prompt { display: none; }
   .window { box-shadow: none; }
 }

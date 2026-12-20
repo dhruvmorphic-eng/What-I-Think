@@ -2,6 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/global.css';
 import { SITE_DESCRIPTION, SITE_NAME, graph, serializeJsonLd, AUTHOR_URL } from '../lib/seo';
+import Sky from '../components/Sky.astro';
 import HumanGate from '../components/HumanGate.astro';
 
 interface Props {
@@ -50,7 +51,15 @@ const schema = jsonLd ?? graph();
   <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
   {markdown && <link rel="alternate" type="text/markdown" title="Markdown" href={markdown}>}
   <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml">
-  <meta name="theme-color" content="#1e1e1e">
+  <meta name="theme-color" content="#c3cbd0">
+  <script is:inline>
+    // pick day or night before anything is drawn: the reader's choice, else their device setting
+    (function () {
+      var t; try { t = localStorage.getItem('wit-theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
 
   <!-- link previews -->
   <meta property="og:site_name" content={SITE_NAME}>
@@ -81,7 +90,7 @@ const schema = jsonLd ?? graph();
   <link rel="preload" href="/fonts/fira-code-latin-46c6557d.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-  <div class="sea" aria-hidden="true"></div>
+  <Sky />
   <div class="window">
   <div class="screen">
   <a class="skip-link" href="#main-content">skip to content</a>
