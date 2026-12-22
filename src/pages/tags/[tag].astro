@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { toneOf, day } from '../../lib/thoughts';
+import { day } from '../../lib/thoughts';
 import { tagSlug } from '../../lib/tags';
 import { topicFor } from '../../lib/topics';
 import { SITE_NAME, graph, breadcrumbs, SITE, WEBSITE_ID } from '../../lib/seo';
@@ -39,7 +39,7 @@ const jsonLd = graph(
     <p class="topic-intro">{topic.intro}</p>
     <p class="post-date">{posts.length} {posts.length === 1 ? 'thought' : 'thoughts'} by <a href="/about/">Dhruv Pradeep</a></p>
     <ul class="posts">
-      {posts.map((p) => <li class={`post tone-${toneOf(p)}`}>
+      {posts.map((p) => <li class="post">
         <time datetime={p.data.date.toISOString()}>{day(p.data.date)}</time>
         <div><h2><a href={`/posts/${p.id}/`}>{p.data.seoTitle ?? p.data.title}</a></h2>
         <p>{p.data.summary}</p></div>

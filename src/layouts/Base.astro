@@ -14,7 +14,6 @@ interface Props {
   tags?: string[];
   noindex?: boolean; // utility/error pages only
   jsonLd?: Record<string, unknown>; // structured data for search engines
-  tone?: string; // subject colour of a post page
   home?: boolean;
   markdown?: string; // site-relative path to a Markdown copy of the page
 }
@@ -28,7 +27,6 @@ const {
   tags = [],
   noindex = false,
   jsonLd,
-  tone,
   home = false,
   markdown,
 } = Astro.props;
@@ -54,7 +52,7 @@ const schema = jsonLd ?? graph();
   <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
   {markdown && <link rel="alternate" type="text/markdown" title="Markdown" href={markdown}>}
   <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#f6f6f5">
   <script is:inline>
     // pick day or night before anything is drawn: the reader's choice, else their device setting
     (function () {
@@ -92,7 +90,7 @@ const schema = jsonLd ?? graph();
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body class={tone && `tone-${tone}`} data-home={home ? '' : undefined}>
+<body>
   <div class="screen">
   <a class="skip-link" href="#main-content">Skip to content</a>
   <div class="bar">

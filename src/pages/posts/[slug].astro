@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { sourceIcon } from '../../lib/source-icon';
 import Base from '../../layouts/Base.astro';
-import { toneOf, thinkOf, day } from '../../lib/thoughts';
+import { thinkOf, day } from '../../lib/thoughts';
 import { relatedPosts } from '../../lib/related';
 import { topicFor } from '../../lib/topics';
 import { tagSlug } from '../../lib/tags';
@@ -86,7 +86,6 @@ const jsonLd = graph(
   modified={post.data.updatedDate ?? post.data.date}
   tags={post.data.tags}
   jsonLd={jsonLd}
-  tone={toneOf(post)}
   markdown={`/posts/${post.id}.md`}
 >
   <div class="progress" aria-hidden="true"></div>
@@ -112,15 +111,10 @@ const jsonLd = graph(
   <article id="post">
     <p class="post-summary">{post.data.summary}</p>
     {toc.length >= 3 && <nav class="toc" aria-label="On this page">
-      <details open>
+      <details>
         <summary>On this page</summary>
         <ul>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
       </details>
-      <script is:inline>
-        if (window.matchMedia('(max-width: 560px)').matches) {
-          document.querySelector('.toc details').open = false;
-        }
-      </script>
     </nav>}
     <div class="post-body">
       <Content />
@@ -144,7 +138,7 @@ const jsonLd = graph(
   </article>
   {related.length > 0 && <section class="related" aria-labelledby="related-title">
     <h2 id="related-title">I also think</h2>
-    <ul>{related.map((p) => <li class={`tone-${toneOf(p)}`}><a href={`/posts/${p.id}/`}><span class="claim">{thinkOf(p)}</span></a><p>{p.data.seoTitle ?? p.data.title}</p></li>)}</ul>
+    <ul>{related.map((p) => <li><a href={`/posts/${p.id}/`}><span class="claim">{thinkOf(p)}</span></a><p>{p.data.seoTitle ?? p.data.title}</p></li>)}</ul>
   </section>}
   <aside class="author-note" aria-label="About the author">
     <p>Written by <a href="/about/">Dhruv Pradeep</a>. Personal views on AI, tech and the news, with sources linked above.</p>

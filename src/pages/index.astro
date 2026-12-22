@@ -1,12 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { TONES, toneOf, thinkOf, day } from '../lib/thoughts';
+import { thinkOf, day } from '../lib/thoughts';
 import { SITE_DESCRIPTION, SITE_NAME, graph, PERSON_ID, WEBSITE_ID, BLOG_ID, SITE } from '../lib/seo';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const first = posts[posts.length - 1].data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 // the homepage is the blog: list every post for search and answer engines
 const jsonLd = graph({
   '@type': 'WebPage',
@@ -40,20 +39,15 @@ const jsonLd = graph({
 ---
 <Base jsonLd={jsonLd} home>
   <main id="main-content">
-    {/* the whole blog is one sentence: every post is a piece of it, newest first */}
-    <p class="think"><span class="say">I think </span>{posts.map((p, i) => <><span class="say">{i === posts.length - 1 && i > 0 ? 'and ' : ''}</span><a class={`tone-${toneOf(p)}`} href={`/posts/${p.id}/`}><span class="claim">{thinkOf(p)}</span><span class="peek"><b>{p.data.seoTitle ?? p.data.title}</b> {day(p.data.date)}</span></a><span class="say">{i === posts.length - 1 ? '. ' : ', '}</span></>)}<span class="say">Mostly about </span>{TONES.map((t, i) => <><span class="say">{i === TONES.length - 1 ? 'and ' : ''}</span><a class={`topic tone-${t.tone}`} href={`/tags/${t.tag}/`}><span class="claim">{t.label}</span></a><span class="say">{i === TONES.length - 1 ? '. ' : i === TONES.length - 2 ? ' ' : ', '}</span></>)}<span class="say">And I only started on {first}.</span></p>
-
-    <section class="list" aria-labelledby="latest">
-      <h2 id="latest">The same thoughts, as a list</h2>
-      <ul class="posts">
-        {posts.map((p) => (
-          <li class={`post tone-${toneOf(p)}`}>
-            <time datetime={p.data.date.toISOString()}>{day(p.data.date)}</time>
-            <div><h3><a href={`/posts/${p.id}/`}>{p.data.seoTitle ?? p.data.title}</a></h3>
-            <p>{p.data.summary}</p></div>
-          </li>
+    {/* "I think" moves to the thought you are on, so one sentence reads at a time */}
+    <section class="thoughts" id="latest" aria-label="Every post, newest first">
+      <p class="i-think" aria-hidden="true">I think</p>
+      <ul>
+        {posts.map((p, i) => (
+          <li class={i === 0 ? 'on' : undefined}><a href={`/posts/${p.id}/`} data-title={p.data.seoTitle ?? p.data.title} data-date={day(p.data.date)}>{thinkOf(p)}</a></li>
         ))}
       </ul>
+      <p class="caption" aria-hidden="true"><span>{posts[0].data.seoTitle ?? posts[0].data.title}</span> <span>{day(posts[0].data.date)}</span></p>
     </section>
     <section class="who">
       <p>I’m <a rel="author" href="/about/">Dhruv Pradeep</a>, co-founder of Cnvrted. I test AI tools, build software and write about what changes for people at work.</p>
@@ -67,3 +61,38 @@ const jsonLd = graph({
     </section>
   </main>
 </Base>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.thoughts')!;
+  const word = box.querySelector<HTMLElement>('.i-think')!;
+  const [title, date] = box.querySelectorAll<HTMLElement>('.caption span');
+  const rows = [...box.querySelectorAll('li')];
+  let on = rows[0];
+  const place = () => { word.style.transform = `translateY(${on.offsetTop}px)`; };
+  const pick = (row: HTMLLIElement) => {
+    if (row === on) return;
+    on.classList.remove('on');
+    on = row;
+    on.classList.add('on');
+    const { title: t, date: d } = on.querySelector('a')!.dataset;
+    title.textContent = t ?? '';
+    date.textContent = d ?? '';
+    place();
+  };
+  rows.forEach((row) => {
+    row.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pick(row); });
+    row.addEventListener('focusin', () => pick(row));
+  });
+  // no mouse: scrolling walks through the thoughts, first to last
+  const touch = matchMedia('(hover: none)');
+  const walk = () => {
+    if (!touch.matches) return;
+    const top = box.offsetTop, height = box.offsetHeight;
+    const end = Math.max(1, Math.min(document.documentElement.scrollHeight - innerHeight, top + height - innerHeight * 0.5));
+    const at = Math.min(1, Math.max(0, scrollY / end)) * height;
+    pick(rows.findLast((row) => row.offsetTop <= at) ?? rows[0]);
+  };
+  addEventListener('scroll', walk, { passive: true });
+  addEventListener('resize', place);
+  document.fonts.ready.then(place);
+</script>
