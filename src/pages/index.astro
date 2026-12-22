@@ -1,36 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { tagSlug } from '../lib/tags';
-import { topicFor } from '../lib/topics';
 import { thinkOf, day } from '../lib/thoughts';
 import { SITE_DESCRIPTION, SITE_NAME, graph, PERSON_ID, WEBSITE_ID, BLOG_ID, SITE } from '../lib/seo';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const counts = new Map<string, number>();
-for (const slug of posts.flatMap((p) => p.data.tags.map(tagSlug))) counts.set(slug, (counts.get(slug) ?? 0) + 1);
-const topics = [...counts].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-type Row = { text: string; href: string; note: string; side?: string; out?: boolean; me?: boolean };
-// one screen, three faces: each opening word completes every line of its own list
-const faces: { id: string; word: string; label: string; rows: Row[] }[] = [
-  { id: 'latest', word: 'I think', label: 'Every post, newest first', rows: posts.map((p) => ({
-    text: thinkOf(p), href: `/posts/${p.id}/`, note: p.data.seoTitle ?? p.data.title, side: day(p.data.date),
-  })) },
-  { id: 'topics', word: 'I cover', label: 'Topics', rows: [
-    ...topics.map(([slug, n]) => ({ text: topicFor(slug).title, href: `/tags/${slug}/`, note: `${n} posts` })),
-    { text: 'a few other things', href: '/topics/', note: `All ${counts.size} topics` },
-  ] },
-  { id: 'about', word: 'I am', label: 'About Dhruv Pradeep', rows: [
-    { text: 'Dhruv Pradeep', href: '/about/', note: 'I test AI tools, build software and write about what changes for people at work.' },
-    { text: 'co-founder of Cnvrted', href: 'https://www.cnvrted.com/', note: 'cnvrted.com', out: true },
-    { text: 'on X', href: 'https://x.com/dhruvprad', note: '@dhruvprad', out: true, me: true },
-    { text: 'on LinkedIn', href: 'https://www.linkedin.com/in/dhruvprad/', note: 'in/dhruvprad', out: true, me: true },
-    { text: 'on GitHub', href: 'https://github.com/dhruvmorphic-eng', note: 'dhruvmorphic-eng', out: true, me: true },
-    { text: 'at dhruvpradeep.in', href: 'https://dhruvpradeep.in/', note: 'My personal site', out: true, me: true },
-    { text: 'in your feed reader', href: '/rss.xml', note: 'RSS feed' },
-  ] },
-];
 // the homepage is the blog: list every post for search and answer engines
 const jsonLd = graph({
   '@type': 'WebPage',
@@ -63,151 +38,64 @@ const jsonLd = graph({
 });
 ---
 <Base jsonLd={jsonLd} home>
-  <main id="main-content" style={`--n: ${posts.length}`}>
-    {faces.map((face, f) => (
-      <section class:list={['face', { now: f === 0 }]} id={face.id} aria-label={face.label}>
-        <div class="roll">
-          <p class="word" aria-hidden="true">{face.word}</p>
-          <ul>
-            {face.rows.map((row, i) => (
-              <li class={i === 0 ? 'on' : undefined} data-note={row.note} data-side={row.side}><a href={row.href} target={row.out ? '_blank' : undefined} rel={row.out ? (row.me ? 'noopener me' : 'noopener') : undefined}>{row.text}</a></li>
-            ))}
-            {face.id === 'about' && <li class="reads" data-nosnippet data-note="All-time page views, based on Cloudflare analytics."><span>read <span id="views-n"></span> times</span></li>}
-          </ul>
-        </div>
-      </section>
-    ))}
+  <main id="main-content">
+    {/* "I think" moves to the thought you are on, so one sentence reads at a time */}
+    <section class="thoughts" id="latest" aria-label="Every post, newest first">
+      <p class="word" aria-hidden="true">I think</p>
+      <ul>
+        {posts.map((p, i) => (
+          <li class={i === 0 ? 'on' : undefined} data-title={p.data.seoTitle ?? p.data.title} data-date={day(p.data.date)}><a href={`/posts/${p.id}/`}>{thinkOf(p)}</a></li>
+        ))}
+      </ul>
+      <p class="caption" aria-hidden="true"><span>{posts[0].data.seoTitle ?? posts[0].data.title}</span> <span>{day(posts[0].data.date)}</span></p>
+    </section>
   </main>
-  <p class="caption" aria-hidden="true"><span>{faces[0].rows[0].note}</span> <span>{faces[0].rows[0].side}</span></p>
 </Base>
 
 <script>
-  const faces = [...document.querySelectorAll<HTMLElement>('.face')].map((el) => ({
-    el,
-    roll: el.querySelector<HTMLElement>('.roll')!,
-    word: el.querySelector<HTMLElement>('.word')!,
-    rows: [...el.querySelectorAll<HTMLLIElement>('li')],
-  }));
-  const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.faces a')];
-  const [note, side] = document.querySelectorAll<HTMLElement>('.caption span');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const touch = matchMedia('(hover: none)');
-  let now = 0;
-  let on = faces[0].rows[0];
-
-  // the opening word glides to the line you are on
-  const place = () => { faces[now].word.style.transform = `translateY(${on.offsetTop}px)`; };
+  const box = document.querySelector<HTMLElement>('.thoughts')!;
+  const word = box.querySelector<HTMLElement>('.word')!;
+  const bar = document.querySelector<HTMLElement>('.bar')!;
+  const caption = box.querySelector<HTMLElement>('.caption')!;
+  const [title, date] = caption.querySelectorAll('span');
+  const rows = [...box.querySelectorAll('li')];
+  let on = rows[0];
+  const place = () => { word.style.transform = `translateY(${on.offsetTop}px)`; };
   const pick = (row: HTMLLIElement) => {
-    if (row !== on) {
-      faces[now].rows.forEach((r) => r.classList.toggle('on', r === row));
-      on = row;
-      note.textContent = row.dataset.note ?? '';
-      side.textContent = row.dataset.side ?? '';
-    }
+    if (row === on) return;
+    on.classList.remove('on');
+    on = row;
+    on.classList.add('on');
+    title.textContent = on.dataset.title ?? '';
+    date.textContent = on.dataset.date ?? '';
     place();
   };
 
-  // the whole face turns over, line by line, like a departures board
-  const turn = (face: (typeof faces)[number], frames: Keyframe[], duration: number, delay: number, easing: string) => {
-    const lines = [face.word, ...face.rows];
-    return lines.map((line, i) => line.animate(frames, { duration, delay: delay + Math.min(i, 14) * 16, easing, fill: 'both' }));
-  };
-  let flying: Animation[] = [];
-  const go = (next: number) => {
-    if (next === now || !faces[next]) return;
-    flying.forEach((a) => a.cancel());
-    const old = faces[now], fresh = faces[next];
-    const way = next > now ? 1 : -1;
-    faces.forEach((f) => f.el.classList.remove('leaving', 'now'));
-    now = next;
-    fresh.el.classList.add('now');
-    fresh.roll.scrollTop = 0;
-    tabs.forEach((t, i) => (i === next ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
-    fresh.word.style.transition = 'none';
-    pick(fresh.rows[0]);
-    void fresh.word.offsetTop;
-    fresh.word.style.transition = '';
-    history.replaceState(null, '', next ? `#${fresh.el.id}` : location.pathname + location.search);
-    if (still.matches) return;
-    old.el.classList.add('leaving');
-    const out = turn(old, [{ rotate: 'x 0deg', opacity: 1 }, { rotate: `x ${90 * way}deg`, opacity: 0 }], 190, 0, 'ease-in');
-    const into = turn(fresh, [{ rotate: `x ${-90 * way}deg`, opacity: 0 }, { rotate: 'x 0deg', opacity: 1 }], 380, 150, 'cubic-bezier(.2, .8, .2, 1)');
-    flying = [...out, ...into];
-    Promise.all(out.map((a) => a.finished)).then(() => { old.el.classList.remove('leaving'); out.forEach((a) => a.cancel()); }).catch(() => {});
-    Promise.all(into.map((a) => a.finished)).then(() => into.forEach((a) => a.cancel())).catch(() => {});
-  };
-
-  faces.forEach((face) => {
-    face.rows.forEach((row) => {
-      row.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && row !== on) pick(row); });
-      row.addEventListener('focusin', () => pick(row));
-    });
-    // no mouse: scrolling a long list walks the word through it, first to last
-    face.roll.addEventListener('scroll', () => {
-      const room = face.roll.scrollHeight - face.roll.clientHeight;
-      if (!touch.matches || room < 8 || face !== faces[now]) return;
-      const last = face.rows[face.rows.length - 1];
-      const at = Math.min(1, Math.max(0, face.roll.scrollTop / room)) * (last.offsetTop + last.offsetHeight);
-      pick(face.rows.findLast((row) => row.offsetTop <= at) ?? face.rows[0]);
-    }, { passive: true });
+  // the mouse decides while it is on the list; otherwise scrolling walks from the first thought to the last
+  let mouse: { x: number; y: number } | null = null;
+  box.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mouse = { x: e.clientX, y: e.clientY };
+    const row = (e.target as Element).closest('li');
+    if (row) pick(row);
   });
-
-  tabs.forEach((tab, i) => tab.addEventListener('click', (e) => { e.preventDefault(); go(i); }));
-
-  const canScroll = (way: number) => {
-    const { scrollTop, scrollHeight, clientHeight } = faces[now].roll;
-    return way > 0 ? scrollTop + clientHeight < scrollHeight - 2 : scrollTop > 2;
+  box.addEventListener('pointerleave', () => { mouse = null; });
+  rows.forEach((row) => row.addEventListener('focusin', () => pick(row)));
+  let queued = false;
+  const walk = () => {
+    queued = false;
+    if (mouse) {
+      const row = document.elementFromPoint(mouse.x, mouse.y)?.closest('li');
+      if (row && box.contains(row)) pick(row as HTMLLIElement);
+      return;
+    }
+    // the reading line drifts from the top of the visible list to its bottom, so it is always on screen
+    const top = box.getBoundingClientRect().top;
+    const done = Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+    const at = bar.offsetHeight + 40 + done * (innerHeight - bar.offsetHeight - caption.offsetHeight - 120) - top;
+    pick(rows.findLast((row) => row.offsetTop <= at) ?? rows[0]);
   };
-  // one wheel gesture turns one face; the rest of its momentum is ignored
-  let lastWheel = 0, pushed = 0, spent = false;
-  addEventListener('wheel', (e) => {
-    if (e.ctrlKey) return;
-    if (e.timeStamp - lastWheel > 160) { pushed = 0; spent = false; }
-    lastWheel = e.timeStamp;
-    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (delta === e.deltaY && canScroll(Math.sign(delta)) && pushed === 0 && !turned) { spent = true; return; }
-    e.preventDefault();
-    if (spent) return;
-    pushed += delta;
-    if (Math.abs(pushed) > 24) { spent = true; turned = true; setTimeout(() => { turned = false; }, 600); go(now + Math.sign(pushed)); }
-  }, { passive: false });
-  let turned = false;
-
-  let start: { x: number; y: number; up: boolean; down: boolean } | null = null;
-  addEventListener('touchstart', (e) => {
-    const t = e.touches[0];
-    start = e.touches.length === 1 ? { x: t.clientX, y: t.clientY, up: !canScroll(-1), down: !canScroll(1) } : null;
-  }, { passive: true });
-  addEventListener('touchend', (e) => {
-    if (!start) return;
-    const dx = e.changedTouches[0].clientX - start.x, dy = e.changedTouches[0].clientY - start.y;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(now - Math.sign(dx));
-    else if (dy < -50 && start.down) go(now + 1);
-    else if (dy > 50 && start.up) go(now - 1);
-    start = null;
-  }, { passive: true });
-
-  addEventListener('keydown', (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') go(now + 1);
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(now - 1);
-    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      const links = faces[now].rows.flatMap((r) => r.querySelector('a') ?? []);
-      const at = links.findIndex((a) => a.closest('li') === on);
-      const link = links[Math.min(links.length - 1, Math.max(0, at + (e.key === 'ArrowDown' ? 1 : -1)))];
-      link.focus();
-      pick(link.closest('li')!);
-    } else return;
-    e.preventDefault();
-  });
-
-  const fromHash = () => go(Math.max(0, faces.findIndex((f) => `#${f.el.id}` === location.hash)));
-  addEventListener('hashchange', fromHash);
-  fromHash();
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(walk); } }, { passive: true });
   addEventListener('resize', place);
   document.fonts.ready.then(place);
-
-  // "I am" is where the human check belongs on this page
-  const gate = document.getElementById('wit-gate');
-  if (gate) faces[2].roll.append(gate);
 </script>

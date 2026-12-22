@@ -2,6 +2,7 @@
 import '../styles/fonts.css';
 import '../styles/global.css';
 import { SITE_DESCRIPTION, SITE_NAME, graph, serializeJsonLd, AUTHOR_URL } from '../lib/seo';
+import Header from '../components/Header.astro';
 import HumanGate from '../components/HumanGate.astro';
 
 interface Props {
@@ -59,7 +60,6 @@ const schema = jsonLd ?? graph();
       var t; try { t = localStorage.getItem('wit-theme'); } catch (e) {}
       if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add('js');
     })();
   </script>
 
@@ -94,30 +94,11 @@ const schema = jsonLd ?? graph();
 <body data-home={home ? '' : undefined}>
   <div class="screen">
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="bar">
-    {home ? <h1>{SITE_NAME}</h1> : <a class="brand" href="/">{SITE_NAME}</a>}
-    <nav aria-label="Main">
-      {!home && <a href="/topics/">Topics</a>}
-      {!home && <a href="/about/">About</a>}
-      <button type="button" class="lights" id="lights" aria-pressed="false"><span class="to-dark">Lights off</span><span class="to-light">Lights on</span></button>
-    </nav>
-  </div>
+  {home && <h1 class="sr-only">{SITE_NAME}</h1>}
+  <Header />
   <slot />
   <footer>
-    {home ? <>
-      <nav class="faces" aria-label="Sections"><a href="#latest" aria-current="true">Thoughts</a><a href="#topics">Topics</a><a href="#about">About</a></nav>
-      <p>&copy; {year} <a href="/">{SITE_NAME}</a></p>
-    </> : <>
-    <p>&copy; {year} whatithink.blog. Written by a human.</p>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="/">{SITE_NAME}</a>
-      <a href="/topics/">All topics</a>
-      <a href="/tags/ai/">AI essays</a>
-      <a href="/tags/startups/">Startup analysis</a>
-      <a href="/about/">About Dhruv Pradeep</a>
-      <a href="/rss.xml">RSS feed</a>
-    </nav>
-    </>}
+    <p>{year} whatithink.blog</p>
   </footer>
   <HumanGate />
   </div>

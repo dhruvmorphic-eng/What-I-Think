@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import { tagSlug } from '../lib/tags';
+import { topicFor } from '../lib/topics';
+import { SITE_NAME } from '../lib/seo';
+
+const counts = new Map<string, number>();
+for (const post of await getCollection('posts', ({ data }) => !data.draft)) {
+  for (const slug of post.data.tags.map(tagSlug)) counts.set(slug, (counts.get(slug) ?? 0) + 1);
+}
+const topics = [...counts].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+<header class="bar">
+  <p class="brand"><a href="/">{SITE_NAME}</a> <span class="views" data-nosnippet title="All-time page views, based on Cloudflare analytics."><span id="views-n"></span> views</span></p>
+  <nav aria-label="Main">
+    <details class="topics" id="topics-menu">
+      <summary><span>Topics</span></summary>
+      <ul>
+        {topics.map(([slug, n], i) => <li style={`--i: ${i}`}><a href={`/tags/${slug}/`}>{topicFor(slug).title}</a>&nbsp;<small>{n}</small></li>)}
+        <li style={`--i: ${topics.length}`}><a href="/topics/">All topics</a>&nbsp;<small>{counts.size}</small></li>
+      </ul>
+    </details>
+    <a href="/about/"><span>About</span></a>
+    <a href="https://x.com/dhruvprad" target="_blank" rel="noopener me"><span>X</span></a>
+    <a href="https://www.linkedin.com/in/dhruvprad/" target="_blank" rel="noopener me"><span>LinkedIn</span></a>
+    <a href="https://github.com/dhruvmorphic-eng" target="_blank" rel="noopener me"><span>GitHub</span></a>
+  </nav>
+  <button type="button" class="lights" id="lights" aria-pressed="false"><span class="to-dark">Lights off</span><span class="to-light">Lights on</span></button>
+</header>
+<script is:inline>
+  (function () {
+    var menu = document.getElementById('topics-menu');
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+  })();
+</script>
