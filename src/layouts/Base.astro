@@ -95,7 +95,7 @@ const schema = jsonLd ?? graph();
   <div class="screen">
   <a class="skip-link" href="#main-content">Skip to content</a>
   {home && <h1 class="sr-only">{SITE_NAME}</h1>}
-  <Header />
+  <Header home={home} />
   <slot />
   <footer>
     <p>{year} whatithink.blog</p>
