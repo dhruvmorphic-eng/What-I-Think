@@ -1,5 +1,6 @@
 ---
 title: "The Singularity: What It Is, What Could Go Wrong, and What We Do About It"
+think: "we should buy insurance against the singularity"
 seoTitle: "What Is the AI Singularity? Risks and Timelines"
 date: 2026-12-06
 updatedDate: 2026-12-18T14:13:44+05:30

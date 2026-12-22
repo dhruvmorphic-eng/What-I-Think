@@ -1,5 +1,6 @@
 ---
 title: Delimitation Passed. Federalism Took the Hit.
+think: "delimitation was a bad move"
 seoTitle: "How Delimitation Changes India’s Lok Sabha"
 date: 2026-12-02
 tags: [india, politics, delimitation, federalism]

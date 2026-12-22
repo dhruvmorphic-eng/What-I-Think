@@ -1,5 +1,6 @@
 ---
 title: "Nobody Can See 2029. Not Even the Guy Building It."
+think: "the floor is moving while everyone stares at the ceiling"
 seoTitle: "AI in 2029: What Happens to Entry-Level Jobs?"
 date: 2026-12-13T15:53:16+05:30
 updatedDate: 2026-12-20T12:31:02+05:30

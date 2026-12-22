@@ -1,5 +1,6 @@
 ---
 title: Humans Are the New Rats
+think: "humans are the new rats"
 seoTitle: "Why I Left College as AI Took Off"
 date: 2026-12-06
 tags: [ai, openai, education, singularity]

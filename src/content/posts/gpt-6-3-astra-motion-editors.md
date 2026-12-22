@@ -1,5 +1,6 @@
 ---
 title: "Motion Editors, GPT-6.3 Astra Just Came for Your Job"
+think: "most motion work at startups won’t need a human within a year"
 seoTitle: "Can GPT-6.3 Astra Replace Motion Editors?"
 date: 2026-12-13
 tags: [ai, openai, video-editing, jobs, startups]

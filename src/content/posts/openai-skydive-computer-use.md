@@ -1,5 +1,6 @@
 ---
 title: "Skydive Is Cool. That's What Scares Me."
+think: "2028 is when we get rotted"
 seoTitle: "What Is OpenAI Skydive? My Mac Review"
 date: 2026-12-15T14:21:11+05:30
 updatedDate: 2026-12-20T12:04:28+05:30

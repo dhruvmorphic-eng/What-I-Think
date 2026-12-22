@@ -1,10 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import PixelTitle from '../../components/PixelTitle.astro';
 import Base from '../../layouts/Base.astro';
-import Tags from '../../components/Tags.astro';
-import SourceIcons from '../../components/SourceIcons.astro';
-import { fmt } from '../../lib/date';
+import { toneOf, day } from '../../lib/thoughts';
 import { tagSlug } from '../../lib/tags';
 import { topicFor } from '../../lib/topics';
 import { SITE_NAME, graph, breadcrumbs, SITE, WEBSITE_ID } from '../../lib/seo';
@@ -38,25 +35,23 @@ const jsonLd = graph(
 <Base title={topic.title} description={topic.description} jsonLd={jsonLd}>
   <main id="main-content">
     <nav aria-label="Breadcrumb"><a href="/">{SITE_NAME}</a> / <a href="/topics/">topics</a> / <span>{topic.title}</span></nav>
-    <h1 class="sr-only">{topic.title}</h1>
-    <PixelTitle text={topic.title} unit={6.5} />
+    <h1 class="page-title">{topic.title}</h1>
     <p class="topic-intro">{topic.intro}</p>
     <p class="post-date">{posts.length} {posts.length === 1 ? 'thought' : 'thoughts'} by <a href="/about/">Dhruv Pradeep</a></p>
     <ul class="posts">
-      {posts.map((p) => <li class="post">
-        <span class="meta">[<time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>] <a href={`/posts/${p.id}/`}>{p.data.seoTitle ?? p.data.title}</a></span>
-        <p>{p.data.summary}</p>
-        <SourceIcons label={p.data.seoTitle ?? p.data.title} sources={p.data.sources} href={`/posts/${p.id}/`} />
-        <Tags tags={p.data.tags.filter((name) => tagSlug(name) !== tag)} />
+      {posts.map((p) => <li class={`post tone-${toneOf(p)}`}>
+        <time datetime={p.data.date.toISOString()}>{day(p.data.date)}</time>
+        <div><h2><a href={`/posts/${p.id}/`}>{p.data.seoTitle ?? p.data.title}</a></h2>
+        <p>{p.data.summary}</p></div>
       </li>)}
     </ul>
     {recent.length > 0 && (
       <nav class="toc" aria-labelledby="recent-heading">
-        <h2 id="recent-heading">latest posts in other topics</h2>
+        <h2 id="recent-heading">Latest posts in other topics</h2>
         <ul>{recent.map((p) => (
           <li><a href={`/posts/${p.id}/`}>{p.data.seoTitle ?? p.data.title}</a></li>
         ))}</ul>
-        <a href="/#latest">all posts on {SITE_NAME}</a>
+        <a href="/#latest">All posts on {SITE_NAME}</a>
       </nav>
     )}
   </main>

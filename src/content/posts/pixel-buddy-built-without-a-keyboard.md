@@ -1,5 +1,6 @@
 ---
 title: I Built a Claude Code Plugin Without Touching My Keyboard
+think: "Claude Code needed a little buddy"
 seoTitle: "Pixel Buddy: Claude Code Alerts Built by Voice"
 date: 2026-12-04
 updatedDate: 2026-12-19T12:49:15+05:30

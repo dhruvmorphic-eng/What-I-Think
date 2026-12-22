@@ -1,9 +1,8 @@
 ---
-import QuantumMargins from '../../components/QuantumMargins.astro';
 import { getCollection, render } from 'astro:content';
 import { sourceIcon } from '../../lib/source-icon';
 import Base from '../../layouts/Base.astro';
-import { fmt } from '../../lib/date';
+import { toneOf, thinkOf, day } from '../../lib/thoughts';
 import { relatedPosts } from '../../lib/related';
 import { topicFor } from '../../lib/topics';
 import { tagSlug } from '../../lib/tags';
@@ -87,34 +86,34 @@ const jsonLd = graph(
   modified={post.data.updatedDate ?? post.data.date}
   tags={post.data.tags}
   jsonLd={jsonLd}
+  tone={toneOf(post)}
   markdown={`/posts/${post.id}.md`}
 >
   <div class="progress" aria-hidden="true"></div>
   <main id="main-content">
-  <nav aria-label="Breadcrumb"><a class="back" href="/">&larr; {SITE_NAME}</a>{section && <> / <a href={section.url}>{section.name}</a></>}</nav>
-
-  <header>
-    <h1 class="post-title post-headline">{post.data.title}</h1>
-    <p class="post-date">[<time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>] &middot; by <a rel="author" href="/about/">Dhruv Pradeep</a></p>
-    {post.data.updatedDate && <p class="post-date">updated <time datetime={post.data.updatedDate.toISOString()}>{fmt(post.data.updatedDate)}</time></p>}
-    <p class="post-summary">{post.data.summary}</p>
+  <header class="hero">
+    <nav aria-label="Breadcrumb"><a class="back" href="/">{SITE_NAME}</a>{section && <> / <a href={section.url}>{section.name}</a></>}</nav>
+    <h1 class="post-title">{post.data.title}</h1>
+    {post.data.think && post.data.think.toLowerCase() !== post.data.title.toLowerCase() && <p class="claim-line"><span>I think</span> {thinkOf(post)}.</p>}
+    <p class="post-date"><time datetime={post.data.date.toISOString()}>{day(post.data.date)}</time> by <a rel="author" href="/about/">Dhruv Pradeep</a>{post.data.updatedDate && <>, updated <time datetime={post.data.updatedDate.toISOString()}>{day(post.data.updatedDate)}</time></>}</p>
     {subject && <p class="subject">
-      <span>about</span>
+      <span>About</span>
       <a href={subject.url} target="_blank" rel="noopener" aria-label={`${subject.name} official website`}>
         {subject.icon && <img src={subject.icon} alt={`${subject.name} icon`} width="97" height="256" />}
         <img src={subject.wordmark} alt={`${subject.name} logo`} width="243" height="59" />
       </a>
     </p>}
     <p class="listen" hidden>
-      <button type="button" class="listen-play">&#9654; listen &middot; {minutes} min</button>
-      <button type="button" class="listen-stop" hidden>&#9632; stop</button>
+      <button type="button" class="listen-play">&#9654; Listen &middot; {minutes} min</button>
+      <button type="button" class="listen-stop" hidden>&#9632; Stop</button>
     </p>
   </header>
 
   <article id="post">
+    <p class="post-summary">{post.data.summary}</p>
     {toc.length >= 3 && <nav class="toc" aria-label="On this page">
       <details open>
-        <summary>on this page</summary>
+        <summary>On this page</summary>
         <ul>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul>
       </details>
       <script is:inline>
@@ -130,7 +129,7 @@ const jsonLd = graph(
     <Tags tags={post.data.tags} />
     {post.data.sources.length > 0 && (
       <div class="sources" id="sources">
-        <h2>sources</h2>
+        <h2>Sources</h2>
         <ol>
           {post.data.sources.map((s) => (
             <li>
@@ -143,10 +142,9 @@ const jsonLd = graph(
       </div>
     )}
   </article>
-  {post.id === 'quantum-computers-vs-encryption' && <QuantumMargins />}
   {related.length > 0 && <section class="related" aria-labelledby="related-title">
-    <h2 id="related-title">related thoughts</h2>
-    <ul>{related.map((p) => <li><a href={`/posts/${p.id}/`}>{p.data.seoTitle ?? p.data.title}</a><p>{p.data.summary}</p></li>)}</ul>
+    <h2 id="related-title">I also think</h2>
+    <ul>{related.map((p) => <li class={`tone-${toneOf(p)}`}><a href={`/posts/${p.id}/`}><span class="claim">{thinkOf(p)}</span></a><p>{p.data.seoTitle ?? p.data.title}</p></li>)}</ul>
   </section>}
   <aside class="author-note" aria-label="About the author">
     <p>Written by <a href="/about/">Dhruv Pradeep</a>. Personal views on AI, tech and the news, with sources linked above.</p>
@@ -213,7 +211,7 @@ const jsonLd = graph(
     };
 
     const render = () => {
-      play.textContent = state === 'playing' ? '❚❚ pause' : state === 'paused' ? '▶ resume' : label;
+      play.textContent = state === 'playing' ? '❚❚ Pause' : state === 'paused' ? '▶ Resume' : label;
       play.setAttribute('aria-pressed', String(state === 'playing'));
       stop.hidden = state === 'idle';
     };

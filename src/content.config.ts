@@ -7,6 +7,8 @@ const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: z.object({
     title: z.string().min(1),
+    // the post's claim, written to follow the words "I think"
+    think: z.string().min(1).optional(),
     seoTitle: z.string().min(1).optional(),
     date: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),

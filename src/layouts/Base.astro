@@ -2,7 +2,6 @@
 import '../styles/fonts.css';
 import '../styles/global.css';
 import { SITE_DESCRIPTION, SITE_NAME, graph, serializeJsonLd, AUTHOR_URL } from '../lib/seo';
-import Sky from '../components/Sky.astro';
 import HumanGate from '../components/HumanGate.astro';
 
 interface Props {
@@ -15,6 +14,8 @@ interface Props {
   tags?: string[];
   noindex?: boolean; // utility/error pages only
   jsonLd?: Record<string, unknown>; // structured data for search engines
+  tone?: string; // subject colour of a post page
+  home?: boolean;
   markdown?: string; // site-relative path to a Markdown copy of the page
 }
 const {
@@ -27,6 +28,8 @@ const {
   tags = [],
   noindex = false,
   jsonLd,
+  tone,
+  home = false,
   markdown,
 } = Astro.props;
 const title = pageTitle ? `${pageTitle} | ${SITE_NAME}` : `${SITE_NAME} — AI & Technology by Dhruv Pradeep`;
@@ -51,7 +54,7 @@ const schema = jsonLd ?? graph();
   <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
   {markdown && <link rel="alternate" type="text/markdown" title="Markdown" href={markdown}>}
   <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml">
-  <meta name="theme-color" content="#c3cbd0">
+  <meta name="theme-color" content="#ffffff">
   <script is:inline>
     // pick day or night before anything is drawn: the reader's choice, else their device setting
     (function () {
@@ -87,30 +90,45 @@ const schema = jsonLd ?? graph();
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/fira-code-latin-46c6557d.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body>
-  <Sky />
-  <div class="window">
+<body class={tone && `tone-${tone}`} data-home={home ? '' : undefined}>
   <div class="screen">
-  <a class="skip-link" href="#main-content">skip to content</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="bar">
+    {home ? <h1>{SITE_NAME}</h1> : <a class="brand" href="/">{SITE_NAME}</a>}
+    <nav aria-label="Main">
+      <a href="/topics/">Topics</a>
+      <a href="/about/">About</a>
+      <button type="button" class="lights" id="lights" aria-pressed="false"><span class="to-dark">Lights off</span><span class="to-light">Lights on</span></button>
+    </nav>
+  </div>
   <slot />
-  <hr>
   <footer>
-    <p>&copy; {year} whatithink.blog &middot; written by a human.</p>
+    <p>&copy; {year} whatithink.blog. Written by a human.</p>
     <nav class="footer-links" aria-label="Footer">
       <a href="/">{SITE_NAME}</a>
-      <a href="/topics/">all topics</a>
+      <a href="/topics/">All topics</a>
       <a href="/tags/ai/">AI essays</a>
-      <a href="/tags/startups/">startup analysis</a>
-      <a href="/about/">about Dhruv Pradeep</a>
+      <a href="/tags/startups/">Startup analysis</a>
+      <a href="/about/">About Dhruv Pradeep</a>
       <a href="/rss.xml">RSS feed</a>
     </nav>
-    <p class="prompt" aria-hidden="true">whatithink-1.0$ <span class="cursor"></span></p>
   </footer>
   <HumanGate />
   </div>
-  </div>
+  <script is:inline>
+    (function () {
+      var root = document.documentElement, b = document.getElementById('lights');
+      function show() { b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')); }
+      b.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('wit-theme', root.dataset.theme); } catch (e) {}
+        show();
+      });
+      show();
+    })();
+  </script>
   <script is:inline>
     // click-to-play YouTube: the page ships only a thumbnail; the player loads on click
     document.addEventListener('click', function (e) {

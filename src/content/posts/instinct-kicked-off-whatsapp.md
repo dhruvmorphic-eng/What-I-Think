@@ -1,5 +1,6 @@
 ---
 title: "$10 Billion, Zero Revenue, and Now Kicked Off WhatsApp"
+think: "Instinct has a couple of months to ship something cool"
 seoTitle: "Why WhatsApp Dropped the $10B AI Agent Instinct"
 date: 2026-12-12
 updatedDate: 2026-12-18T13:53:39+05:30

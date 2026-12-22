@@ -1,5 +1,6 @@
 ---
 title: "Quantum Computers vs Encryption: What You Need to Know"
+think: "your encryption has an expiry date"
 seoTitle: "Can Quantum Computers Break Encryption?"
 date: 2026-12-07
 tags: [quantum, encryption, cybersecurity, ai, anthropic]
