@@ -29,6 +29,7 @@ const topics = [...counts].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] |
 </script>
 {home && <script>
   const bar = document.querySelector<HTMLElement>('.bar')!;
+  const sentence = bar.querySelector<HTMLElement>('.say')!;
   const words = [...bar.querySelectorAll<HTMLElement>('.k')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   // the page keeps the full sentence's height, so nothing below jumps when it shortens
@@ -45,16 +46,22 @@ const topics = [...counts].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] |
     words.forEach((w) => w.getAnimations().forEach((a) => a.cancel()));
     size(short);
     if (still.matches) return;
+    // a page-coloured shadow stands in for the old height while the header changes
+    const gap = Math.max(0, tall - bar.offsetHeight);
+    if (gap) bar.animate([{ boxShadow: `0 ${gap}px 0 var(--bg)` }, { boxShadow: '0 0 0 var(--bg)' }], { duration: 520, easing: 'ease-in' });
+    const is = words.map((w) => w.getBoundingClientRect());
+    // on narrow screens words change lines and would fly across each other, so the sentence fades in instead
+    if (is.some((now, i) => Math.abs((now.top - is[0].top) - (was[i].top - was[0].top)) > now.height / 2)) {
+      sentence.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+      return;
+    }
     words.forEach((w, i) => {
-      const now = w.getBoundingClientRect();
+      const now = is[i];
       w.animate([
         { transformOrigin: '0 0', transform: `translate(${was[i].left - now.left}px, ${was[i].top - now.top}px) scale(${was[i].height / now.height})` },
         { transformOrigin: '0 0', transform: 'none' },
       ], { duration: 520, delay: i * 18, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' });
     });
-    // a page-coloured shadow stands in for the old height while the words travel
-    const gap = Math.max(0, tall - bar.offsetHeight);
-    bar.animate([{ boxShadow: `0 ${gap}px 0 var(--bg)` }, { boxShadow: '0 0 0 var(--bg)' }], { duration: 520, easing: 'ease-in' });
     bar.querySelectorAll('.long, .brief').forEach((w) => w.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], 700));
   };
   const check = () => {
@@ -63,6 +70,12 @@ const topics = [...counts].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] |
     else if (short && scrollY < 12) say(false);
   };
   addEventListener('scroll', check, { passive: true });
-  addEventListener('resize', () => size(bar.classList.contains('short')));
+  // a phone's address bar sliding away also counts as a resize; only a new width needs measuring
+  let width = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    size(bar.classList.contains('short'));
+  });
   if (scrollY > 48) size(true);
 </script>}

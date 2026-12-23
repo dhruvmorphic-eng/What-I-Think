@@ -213,7 +213,9 @@ main > .toc h2 { font-size: 27px; }
   .views:not(:has(#views-n:empty)) + footer { margin-top: 0; }
   .bar { padding: 18px 0 12px; font-size: 21px; line-height: 1.4; }
   .bar.short { padding: 12px 0; font-size: 19px; line-height: 1.5; }
-  .topics ul { columns: 1; max-height: 74dvh; overflow-y: auto; }
+  .say { text-wrap: wrap; }
+  .word { transition-duration: .22s; }
+  .topics ul { columns: auto; max-height: 74dvh; overflow-y: auto; }
   .screen { --col: 82px; --say: 27px; --indent: 14px; }
   .pics img { height: 64px; }
   .thoughts .ends { padding-bottom: 38px; }
