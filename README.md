@@ -45,7 +45,7 @@ No CMS. Off-white or charcoal, one typeface (Schibsted Grotesk), and a tiny char
 |---|---|
 | 📝 **Markdown posts** | front matter for title, date, summary, tags, sources |
 | 🔵 **Source favicon stack** | overlapping logos of every source on each post card, plus an "N sources" jump link |
-| 🖼️ **OG images at build time** | one per post, drawn with resvg: the post's "I think" line, the mascot and the favicon stack |
+| 🖼️ **OG images at build time** | one per post, drawn with resvg: the post's "I think" line, its portraits and the favicon stack |
 | 📡 **Full-content RSS** | the whole article, images and sources in `/rss.xml`, not a teaser |
 | 🔍 **SEO / AEO / GEO** | JSON-LD graph (WebSite, Person, Blog, BlogPosting), real `lastmod`, canonical URLs, AI-crawler-friendly `robots.txt` |
 | 🤖 **`/llms.txt` + `/llms-full.txt`** | the whole blog as clean text for language models |
@@ -68,7 +68,7 @@ flowchart LR
   B --> E[RSS item]
   B --> F[sitemap + llms.txt]
   G[source URLs] --> H[favicon .webp] --> C
-  C & D & E & F --> I[git push] --> J[Vercel] --> K((whatithink.blog))
+  C & D & E & F --> I[git push] --> J[Cloudflare] --> K((whatithink.blog))
 ```
 
 ## ✍️ write a post
@@ -78,6 +78,7 @@ Create `src/content/posts/<slug>.md`. The slug becomes the URL: `/posts/<slug>/`
 ```md
 ---
 title: my take on the thing
+think: "the thing is overrated"  # follows "I think" on the homepage, post and link preview
 date: 2026-12-01
 # updatedDate: 2026-12-06  # only for a substantive edit
 summary: one line shown on the homepage.
@@ -90,6 +91,8 @@ draft: false   # true hides it from the site
 
 the take, in a few short paragraphs. ==wrap a line in double equals== to highlight it.
 ```
+
+> **Full guide: [docs/PUBLISHING.md](docs/PUBLISHING.md)** covers every setting, pictures, portraits, link previews, the design rules and the launch checklist.
 
 > Images go in `public/images/` and are used as `/images/name.webp`. Titles with a colon or quotes need double quotes in the front matter.
 
@@ -112,12 +115,12 @@ src/
   content/posts/   the posts (Markdown)
   components/      SourceIcons and friends
   layouts/         Base.astro (head, SEO)
-  lib/             seo.ts, llms.ts, topics.ts
+  lib/             seo.ts, llms.ts, topics.ts, portraits.ts
   og/              OG image renderer (resvg + sharp)
-  pages/           index, posts, tags, topics, about, rss.xml, llms.txt, og/
+  pages/           index, posts, tags, topics, about, rss.xml, llms.txt, og/, portraits/
 public/            images, favicons, robots.txt
-scripts/           favicons.mjs
-docs/              README images
+scripts/           favicons, resized images, SEO checks
+docs/              PUBLISHING.md (the guide), README images
 ```
 </details>
 

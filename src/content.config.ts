@@ -7,10 +7,20 @@ const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: z.object({
     title: z.string().min(1),
-    // the post's claim, written to follow the words "I think"
-    think: z.string().min(1).optional(),
-    // small black-and-white portraits beside the post's line on the homepage: public/images/poster/<name>.webp
-    portraits: z.array(z.string().regex(/^[a-z-]+$/)).max(3).default([]),
+    // the post's claim, written to follow the words "I think": the homepage line, the
+    // big line on the post and the link preview all use it (see docs/PUBLISHING.md)
+    think: z.string({ error: 'Add a "think" line: the post\'s claim, worded to follow "I think". See docs/PUBLISHING.md' })
+      .min(1).max(80, 'Keep "think" to 80 characters so it fits the homepage and the link preview')
+      .refine((line) => !/^i think\b/i.test(line), 'Leave "I think" out of the "think" line; the site adds it')
+      .refine((line) => !/\.$/.test(line), 'End the "think" line without a full stop'),
+    // up to 3 small black-and-white portraits, cropped at build time from pictures in public/images/.
+    // x and y are the centre of the crop and zoom its height, all as a share of the picture (0 to 1)
+    portraits: z.array(z.object({
+      image: z.string().regex(/^\/images\/[\w-]+\.(webp|png|jpe?g)$/),
+      x: z.number().min(0).max(1).default(0.5),
+      y: z.number().min(0).max(1).default(0.5),
+      zoom: z.number().min(0.1).max(1).default(0.8),
+    }).strict()).max(3).default([]),
     seoTitle: z.string().min(1).optional(),
     date: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),

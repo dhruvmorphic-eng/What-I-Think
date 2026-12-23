@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 
 export const GET: APIRoute = async ({ props }) => {
   const { post } = props as { post: Awaited<ReturnType<typeof getCollection<'posts'>>>[number] };
-  return new Response(new Uint8Array(await postImage(thinkOf(post), day(post.data.date), post.data.sources, post.data.subject)), {
+  return new Response(new Uint8Array(await postImage({ ...post.data, think: thinkOf(post), date: day(post.data.date) })), {
     headers: { 'Content-Type': 'image/png' },
   });
 };

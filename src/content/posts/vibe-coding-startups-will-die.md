@@ -1,7 +1,8 @@
 ---
 title: "I Predict 70% of Vibe-Coding Startups Will Die Within 15 Months"
 think: "70% of vibe-coding startups will die by March 2028"
-portraits: [wrath]
+portraits:
+  - { image: /images/great-day-of-his-wrath-john-martin.webp, x: 0.52, y: 0.45, zoom: 0.8 }
 seoTitle: "Why I Think 70% of Vibe Coding Startups Could Fail"
 date: 2026-12-09
 updatedDate: 2026-12-18T14:13:44+05:30

@@ -1,31 +1,36 @@
 // Renders 1200x630 link-preview (Open Graph) images as PNG at build time.
-// Each one is a sentence off the homepage: "I think ...", with the living dot on the "i".
-// Uses the bundled font files so output is identical on every machine.
+// Each one is a line of the homepage poem: "I think", then the post's claim stepping to the right,
+// with the post's portraits. Colours and typeface match src/styles/global.css; when the look
+// changes, bump ?v= in src/layouts/Base.astro so X and LinkedIn fetch the new picture.
 import { Resvg } from '@resvg/resvg-js';
 import path from 'node:path';
 import fs from 'node:fs';
 import sharp from 'sharp';
+import { portrait, type Portrait } from '../lib/portraits';
 
 const W = 1200;
 const H = 630;
 const PAD = 72;
-const BG = '#f6f6f5';
-const FG = '#262626';
-const SOFT = '#696967';
-const LINE = '#dededc';
-const fontFiles = ['Regular', 'Medium'].map((n) => path.join(process.cwd(), 'src/og/fonts', `SchibstedGrotesk-${n}.ttf`));
-const font = { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Schibsted Grotesk' };
+const BG = '#fbf7f4';
+const FG = '#1d1a18';
+const SOFT = '#6d6763';
+const LINE = '#e3dcd7';
+const FACE = 'EB Garamond';
+const TRACK = -0.03;
+const font = { fontFiles: [path.join(process.cwd(), 'src/og/fonts/EBGaramond-Regular.ttf')], loadSystemFonts: false, defaultFontFamily: FACE };
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const type = (x: number, y: number, size: number, fill: string, words: string, extra = '') =>
-  `<text x="${x}" y="${y}" font-family="Schibsted Grotesk" font-size="${size}" fill="${fill}" ${extra}>${esc(words)}</text>`;
+  `<text x="${x}" y="${y}" font-family="${FACE}" font-size="${size}" fill="${fill}" ${extra}>${esc(words)}</text>`;
+
+const tight = (size: number) => `letter-spacing="${size * TRACK}"`;
 
 // advance width at 1px, measured between two full stops so spaces count too
 const widths = new Map<string, number>();
 const ink = (words: string) => {
-  const box = new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="9000" height="300">${type(100, 200, 100, '#000', words, 'font-weight="500"')}</svg>`, { font }).getBBox();
+  const box = new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="9000" height="300">${type(100, 200, 100, '#000', words, tight(100))}</svg>`, { font }).getBBox();
   return (box?.width ?? 0) / 100;
 };
 function width(words: string): number {
@@ -44,15 +49,6 @@ function wrap(text: string, max: number): string[] {
     } else line = next;
   }
   return line ? [...lines, line] : lines;
-}
-
-// "I think" with a dotless i, and the mascot sitting where the dot was
-function iThink(x: number, y: number, size: number): string {
-  const r = size * .25;
-  const cx = x + (width('I th') + width('\u0131') / 2) * size;
-  const cy = y - size * .57 - r;
-  const eye = (dx: number) => `<rect x="${cx + r * dx}" y="${cy - r * .4}" width="${r * .4}" height="${r * .7}" rx="${r * .2}" fill="${BG}"/>`;
-  return `${type(x, y, size, FG, 'I th\u0131nk', 'font-weight="500"')}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${FG}"/>${eye(-.2)}${eye(.38)}`;
 }
 
 function png(svg: string): Promise<Buffer> {
@@ -80,7 +76,7 @@ async function sourceStack(sources: { url: string }[], cy: number): Promise<stri
   // draw right to left so the first icon sits on top
   if (more > 0) {
     out += `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff" stroke="${BG}" stroke-width="2"/>
-      <text x="${x}" y="${cy + 7}" text-anchor="middle" font-family="Schibsted Grotesk" font-weight="500" font-size="19" fill="${FG}">+${more}</text>`;
+      <text x="${x}" y="${cy + 7}" text-anchor="middle" font-family="${FACE}" font-size="19" fill="${FG}">+${more}</text>`;
     x -= STEP;
   }
   for (let i = icons.length - 1; i >= 0; i--, x -= STEP) {
@@ -89,7 +85,7 @@ async function sourceStack(sources: { url: string }[], cy: number): Promise<stri
   }
   const n = sources.length;
   const tx = PAD + R * 2 + STEP * (count - 1) + 18;
-  out += `<text x="${tx}" y="${cy + 9}" font-family="Schibsted Grotesk" font-size="27" fill="${SOFT}">${n} ${n === 1 ? 'source' : 'sources'}</text>`;
+  out += `<text x="${tx}" y="${cy + 9}" font-family="${FACE}" font-size="31" fill="${SOFT}">${n} ${n === 1 ? 'source' : 'sources'}</text>`;
   return out;
 }
 
@@ -113,35 +109,52 @@ async function subjectLogo(subject: Subject): Promise<string> {
   return out;
 }
 
-export async function postImage(think: string, date: string, sources: { url: string }[] = [], subject?: Subject): Promise<Buffer> {
+async function portraitRow(portraits: Portrait[]): Promise<string> {
+  const h = 176, w = Math.round(h * 187 / 240), gap = 14;
+  const left = W - PAD - portraits.length * w - (portraits.length - 1) * gap;
+  const pictures = await Promise.all(portraits.map(async (p) => (await sharp(await portrait(p, 2)).png().toBuffer()).toString('base64')));
+  return pictures.map((data, i) => `<image href="data:image/png;base64,${data}" x="${left + i * (w + gap)}" y="56" width="${w}" height="${h}"/>`).join('');
+}
+
+type Card = { think: string; date: string; sources?: { url: string }[]; subject?: Subject; portraits?: Portrait[] };
+export async function postImage({ think, date, sources = [], subject, portraits = [] }: Card): Promise<Buffer> {
   const stack = await sourceStack(sources, H - 66);
-  // the biggest size that fits between the top and the line above the sources
-  const room = H - 132 - 52;
-  let size = 124;
-  let lines: string[];
+  // the company logo or the portraits sit top right, level with "I think"
+  const corner = subject ? await subjectLogo(subject) : portraits.length ? await portraitRow(portraits) : '';
+  const floor = H - 122;
+  const start = corner ? 240 : 56;
+  // the biggest size whose stepped lines fit the width and the height
+  let size = 122;
+  let lines: string[] = [];
+  const step = () => size * .55;
+  const fits = () => lines.length <= 3 && lines.every((l, i) => width(l) * size + i * step() <= W - PAD * 2)
+    && (corner ? start + lines.length * size * 1.08 : start + (lines.length + 1) * size * 1.08) <= floor - 28;
   do {
     size -= 2;
-    lines = wrap(think, (W - PAD * 2) / size);
-  } while (size > 52 && ((lines.length + 1) * size * 1.14 + size * .1 > room || lines.length > 3 || lines.some((l) => width(l) * size > W - PAD * 2)));
+    // every line has to clear the deepest step, so the text keeps its shape
+    lines = wrap(think, (W - PAD * 2 - step() * 1.5) / size);
+  } while (size > 50 && !fits());
   // even out the lines so no word is left alone at the end
   for (let max = Math.max(...lines.map(width)); max > 2; max -= .1) {
     const tighter = wrap(think, max);
     if (tighter.length > lines.length || tighter.some((l) => width(l) > max)) break;
     lines = tighter;
   }
-  const lh = size * 1.14;
-  const top = 52 + (room - (lines.length + 1) * lh) / 2 + size * .95;
-  return png(`${iThink(PAD, top, size)}
-  ${lines.map((l, i) => type(PAD, top + (i + 1) * lh, size, FG, l, 'font-weight="500"')).join('')}
-  <rect x="${PAD}" y="${H - 122}" width="${W - PAD * 2}" height="2" fill="${LINE}"/>
-  ${stack || type(PAD, H - 57, 27, SOFT, date)}
-  ${type(W - PAD, H - 57, 27, SOFT, `${stack ? `${date}  \u00b7  ` : ''}whatithink.blog`, 'text-anchor="end"')}
-  ${subject ? await subjectLogo(subject) : ''}`);
+  const lh = size * 1.08;
+  const block = (lines.length + (corner ? 0 : 1)) * lh;
+  const first = start + (floor - start - block) / 2 + size * .82;
+  const says = corner ? type(PAD, 56 + size * .82, size, SOFT, 'I think', tight(size)) : type(PAD, first, size, SOFT, 'I think', tight(size));
+  return png(`${corner}${says}
+  ${lines.map((l, i) => type(PAD + i * step(), first + (i + (corner ? 0 : 1)) * lh, size, FG, l, tight(size))).join('')}
+  <rect x="${PAD}" y="${floor}" width="${W - PAD * 2}" height="2" fill="${LINE}"/>
+  ${stack || type(PAD, H - 56, 31, SOFT, date)}
+  ${type(W - PAD, H - 56, 31, SOFT, `${stack ? `${date}  \u00b7  ` : ''}whatithink.blog`, 'text-anchor="end"')}`);
 }
 
-export async function homeImage(): Promise<Buffer> {
-  const size = 270;
-  return png(`${iThink((W - width('I th\u0131nk') * size) / 2, 370, size)}
-  ${type(W / 2, 478, 36, SOFT, 'Dhruv Pradeep, thinking out loud on AI, startups and work', 'text-anchor="middle"')}
-  ${type(W / 2, 548, 36, FG, 'whatithink.blog', 'text-anchor="middle" font-weight="500"')}`);
+export async function homeImage(portraits: Portrait[]): Promise<Buffer> {
+  return png(`${await portraitRow(portraits)}
+  ${type(PAD - 8, 424, 250, FG, 'I think', tight(250))}
+  <rect x="${PAD}" y="${H - 122}" width="${W - PAD * 2}" height="2" fill="${LINE}"/>
+  ${type(PAD, H - 56, 34, SOFT, 'Dhruv Pradeep, thinking out loud')}
+  ${type(W - PAD, H - 56, 34, FG, 'whatithink.blog', 'text-anchor="end"')}`);
 }

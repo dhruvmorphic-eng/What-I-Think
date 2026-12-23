@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
+import sharp from 'sharp';
 const root = path.resolve('dist');
 const site = 'https://whatithink.blog';
 const walk = async (directory) => (await Promise.all((await readdir(directory, { withFileTypes: true })).map((entry) => entry.isDirectory() ? walk(path.join(directory, entry.name)) : path.join(directory, entry.name)))).flat();
@@ -121,6 +122,18 @@ for (const [file, html] of content) {
     }
     internalLinks++;
   }
+}
+// every page has a real 1200x630 link preview, and every homepage portrait is a small upright picture
+for (const [file, html] of content) {
+  const preview = new URL(html.match(/property="og:image" content="([^"]+)"/)[1]).pathname;
+  const { width, height } = await sharp(path.join(root, preview)).metadata();
+  assert.deepEqual([width, height], [1200, 630], `${file}: link preview size`);
+  const slug = path.relative(root, file).match(/^posts\/([^/]+)\/index\.html$/)?.[1];
+  if (slug) assert.equal(preview, `/og/${slug}.png`, `${slug}: has its own link preview`);
+}
+for (const [, src] of content.get(path.join(root, 'index.html')).matchAll(/src="(\/portraits\/[^"]+)"/g)) {
+  const { width, height } = await sharp(path.join(root, src)).metadata();
+  assert.deepEqual([width, height], [187, 240], `${src}: portrait size`);
 }
 const sitemap = await readFile(path.join(root, 'sitemap-0.xml'), 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => decode(match[1]));

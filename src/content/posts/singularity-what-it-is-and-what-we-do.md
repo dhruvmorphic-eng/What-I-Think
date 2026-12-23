@@ -1,7 +1,8 @@
 ---
 title: "The Singularity: What It Is, What Could Go Wrong, and What We Do About It"
 think: "we should buy insurance against the singularity"
-portraits: [black-hole]
+portraits:
+  - { image: /images/singularity-black-hole-event-horizon.webp, x: 0.42, y: 0.5, zoom: 0.95 }
 seoTitle: "What Is the AI Singularity? Risks and Timelines"
 date: 2026-12-06
 updatedDate: 2026-12-18T14:13:44+05:30

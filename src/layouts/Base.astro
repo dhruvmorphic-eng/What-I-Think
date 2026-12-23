@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const url = new URL(pathname, Astro.site).href;
 // bump v when the preview design changes, so apps fetch the new image
-const imageUrl = `${new URL(image, Astro.site).href}?v=4`;
+const imageUrl = `${new URL(image, Astro.site).href}?v=5`;
 const schema = jsonLd ?? graph();
 ---
 <!doctype html>

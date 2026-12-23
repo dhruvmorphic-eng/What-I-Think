@@ -1,7 +1,8 @@
 ---
 title: "Nobody Can See 2029. Not Even the Guy Building It."
 think: "the floor is moving while everyone stares at the ceiling"
-portraits: [figure]
+portraits:
+  - { image: /images/singularity-voxel-human-letters-halo.webp, x: 0.5, y: 0.33, zoom: 0.62 }
 seoTitle: "AI in 2029: What Happens to Entry-Level Jobs?"
 date: 2026-12-13T15:53:16+05:30
 updatedDate: 2026-12-20T12:31:02+05:30
