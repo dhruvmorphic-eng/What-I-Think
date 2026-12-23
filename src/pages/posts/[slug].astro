@@ -25,6 +25,7 @@ const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 160));
 const site = Astro.site!;
 const subject = post.data.subject;
+const same = thinkOf(post).toLowerCase() === post.data.title.toLowerCase();
 const url = new URL(`/posts/${post.id}/`, site).href;
 const sectionTag = post.data.tags.find(tag => tagSlug(tag) !== 'ai') ?? post.data.tags[0];
 const section = sectionTag && {
@@ -91,10 +92,13 @@ const jsonLd = graph(
   <div class="progress" aria-hidden="true"></div>
   <main id="main-content">
   <header class="hero">
-    <nav aria-label="Breadcrumb"><a class="back" href="/">{SITE_NAME}</a>{section && <> / <a href={section.url}>{section.name}</a></>}</nav>
-    <h1 class="post-title">{post.data.title}</h1>
-    {post.data.think && post.data.think.toLowerCase() !== post.data.title.toLowerCase() && <p class="claim-line"><span>I think</span> {thinkOf(post)}.</p>}
-    <p class="post-date"><time datetime={post.data.date.toISOString()}>{day(post.data.date)}</time> by <a rel="author" href="/about/">Dhruv Pradeep</a>{post.data.updatedDate && <>, updated <time datetime={post.data.updatedDate.toISOString()}>{day(post.data.updatedDate)}</time></>}</p>
+    {/* the homepage line, in the same place and size, so a clicked thought glides into its post */}
+    <div class="claim-line" id="claim">
+      <p class="word">I think</p>
+      {same ? <h1 class="said post-title">{thinkOf(post)}</h1> : <p class="said">{thinkOf(post)}</p>}
+    </div>
+    {!same && <h1 class="post-title">{post.data.title}</h1>}
+    <p class="post-date"><time datetime={post.data.date.toISOString()}>{day(post.data.date)}</time> by <a rel="author" href="/about/">Dhruv Pradeep</a>{section && <> in <a href={section.url}>{section.name}</a></>}{post.data.updatedDate && <>, updated <time datetime={post.data.updatedDate.toISOString()}>{day(post.data.updatedDate)}</time></>}</p>
     {subject && <p class="subject">
       <span>About</span>
       <a href={subject.url} target="_blank" rel="noopener" aria-label={`${subject.name} official website`}>

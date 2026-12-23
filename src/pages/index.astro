@@ -51,37 +51,43 @@ const jsonLd = graph({
   </main>
 </Base>
 
-<script>
-  const box = document.querySelector<HTMLElement>('.thoughts')!;
-  const word = box.querySelector<HTMLElement>('.word')!;
-  const bar = document.querySelector<HTMLElement>('.bar')!;
+<script is:inline>
+(function () {
+  const box = document.querySelector('.thoughts');
+  const word = box.querySelector('.word');
+  const bar = document.querySelector('.bar');
   const rows = [...box.querySelectorAll('li')];
   let on = rows[0];
   const place = () => { word.style.transform = `translateY(${on.offsetTop}px)`; };
-  const pick = (row: HTMLLIElement) => {
+  const pick = (row) => {
     if (row === on) return;
     on.classList.remove('on');
     on = row;
     on.classList.add('on');
     place();
   };
+  // jump instead of gliding
+  const settle = () => { word.style.transition = 'none'; place(); void word.offsetTop; word.style.transition = ''; };
 
   // the mouse decides while it is on the list; otherwise scrolling walks from the first thought to the last
-  let mouse: { x: number; y: number } | null = null;
+  let mouse = null;
   box.addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     mouse = { x: e.clientX, y: e.clientY };
-    const row = (e.target as Element).closest('li');
+    const row = e.target.closest('li');
     if (row) pick(row);
   });
   box.addEventListener('pointerleave', () => { mouse = null; });
-  rows.forEach((row) => row.addEventListener('focusin', () => pick(row)));
+  rows.forEach((row) => {
+    row.addEventListener('focusin', () => pick(row));
+    row.addEventListener('click', () => { pick(row); settle(); });
+  });
   let queued = false;
   const walk = () => {
     queued = false;
     if (mouse) {
       const row = document.elementFromPoint(mouse.x, mouse.y)?.closest('li');
-      if (row && box.contains(row)) pick(row as HTMLLIElement);
+      if (row && box.contains(row)) pick(row);
       return;
     }
     // the reading line drifts from the top of the visible list to its bottom, so it is always on screen
@@ -92,8 +98,17 @@ const jsonLd = graph({
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(walk); } }, { passive: true });
   addEventListener('resize', place);
-  // start in place: only later moves glide
-  const settle = () => { word.style.transition = 'none'; place(); void word.offsetTop; word.style.transition = ''; };
+  // coming back from a post: its line is the one waiting for you
+  const restore = () => {
+    const from = window['navigation']?.activation?.from?.url;
+    const row = from && rows.find((r) => r.firstElementChild.pathname === new URL(from).pathname);
+    if (!row) return;
+    const { top, bottom } = row.getBoundingClientRect();
+    if (top > bar.offsetHeight && bottom < innerHeight) { pick(row); settle(); }
+  };
   settle();
+  restore();
+  addEventListener('pagereveal', restore);
   document.fonts.ready.then(settle);
+})();
 </script>

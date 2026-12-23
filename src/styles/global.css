@@ -5,8 +5,17 @@
 * { box-sizing: border-box; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 400 18px/1.6 "Schibsted Grotesk", system-ui, sans-serif; overflow-wrap: break-word; }
-@view-transition { navigation: auto; }
-.screen { --col: 132px; max-width: 1000px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+/* a clicked thought glides to the top of its post while the rest of the page melts away */
+.bar { view-transition-name: bar; }
+.thoughts .on a, .said { view-transition-name: thought; }
+.word { view-transition-name: i-think; }
+::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.3, .9, .2, 1); }
+::view-transition-old(bar) { display: none; }
+::view-transition-new(bar) { animation: none; }
+::view-transition-old(root) { animation-duration: .22s; }
+::view-transition-new(root) { animation: arrive .5s .22s ease-out both; }
+@keyframes arrive { from { opacity: 0; } }
+.screen { --col: clamp(120px, 16.5vw, 196px); --say: clamp(27px, 3.9vw, 46px); max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
 a { color: inherit; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a:hover { text-decoration-color: currentColor; }
 h1, h2, h3, p { margin: 0; }
@@ -19,8 +28,8 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; font-weight: 600; text-w
 .skip-link:focus { position: static; display: block; padding: 12px 0; }
 
 /* header: a sentence whose words are the links */
-.bar { position: relative; z-index: 5; padding: 26px 0 14px; font-size: clamp(22px, 2.5vw, 27px); line-height: 1.95; letter-spacing: -.016em; color: var(--soft); background: var(--bg); }
-.bar.short { padding: 18px 0; font-size: 17px; line-height: 1.6; letter-spacing: 0; }
+.bar { position: relative; z-index: 5; padding: 24px 0 14px; font-size: 19px; line-height: 1.95; color: var(--soft); background: var(--bg); }
+.bar.short { padding: 18px 0; font-size: 17px; line-height: 1.6; }
 .say { text-wrap: pretty; }
 .glue { white-space: nowrap; }
 .k { position: relative; display: inline-block; font: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; color: var(--fg); text-decoration: none; }
@@ -32,7 +41,7 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; font-weight: 600; text-w
 .topics summary::-webkit-details-marker { display: none; }
 .topics::details-content { display: contents; }
 .topics:not([open]) ul { display: none; }
-.topics ul { position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 14px 0 26px; list-style: none; columns: 3; column-gap: 32px; font-size: 16px; letter-spacing: 0; color: var(--fg); background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--bg) 78%, transparent); clip-path: inset(0 -100vmax -100vmax); }
+.topics ul { position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 14px 0 26px; list-style: none; columns: 3; column-gap: 32px; font-size: 16px; color: var(--fg); background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--bg) 78%, transparent); clip-path: inset(0 -100vmax -100vmax); }
 .topics li { break-inside: avoid; white-space: nowrap; line-height: 1.35; animation: land .38s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 22ms) both; }
 .topics li a { display: inline-block; padding: 8px 0; text-decoration: none; }
 .topics li a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -42,7 +51,7 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; font-weight: 600; text-w
 :root[data-theme="dark"] .to-dark, :root:not([data-theme="dark"]) .to-light { display: none; }
 
 /* a character pops up behind the word you point at */
-.pop { position: absolute; left: 50%; bottom: calc(50% + .4em); width: 32px; height: 32px; margin-left: -16px; clip-path: inset(-12px -12px 0); pointer-events: none; }
+.pop { position: absolute; left: 50%; bottom: calc(50% + .46em); width: 28px; height: 28px; margin-left: -14px; clip-path: inset(-12px -12px 0); pointer-events: none; }
 .short .pop { bottom: calc(50% + .48em); width: 23px; height: 23px; margin-left: -11.5px; }
 .pop svg { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--fg); stroke: var(--fg); stroke-width: 0; stroke-linecap: round; stroke-linejoin: round; transform: translateY(112%); transition: transform .16s ease-in; }
 .pop .eyes, .pop .fill-cut { fill: var(--bg); stroke: none; }
@@ -67,7 +76,8 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; font-weight: 600; text-w
 
 /* home: a long roll of thoughts under a fixed header */
 [data-home] .bar { position: sticky; top: 0; }
-.thoughts { position: relative; padding-left: var(--col); padding-top: clamp(20px, 5vh, 52px); font-size: clamp(22px, 2.5vw, 27px); line-height: 1.3; letter-spacing: -.016em; }
+.thoughts { position: relative; padding-left: var(--col); padding-top: clamp(20px, 5vh, 52px); }
+.thoughts, .claim-line { font-size: var(--say); line-height: 1.16; letter-spacing: -.03em; }
 .thoughts ul { list-style: none; margin: 0; padding: 0; }
 .thoughts li { color: var(--soft); transition: color .25s; text-wrap: balance; }
 .thoughts li a { display: block; padding: 20px 0; color: inherit; text-decoration: none; }
@@ -93,11 +103,12 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; font-weight: 600; text-w
 .post p { margin-top: 6px; color: var(--soft); max-width: 66ch; }
 
 /* a post */
-.hero, article, .related, .author-note { margin-left: var(--col); max-width: 660px; }
-.hero { margin-top: 24px; margin-bottom: 40px; }
-.hero nav, .hero .post-date { font-size: 16px; color: var(--soft); }
-.hero .post-title { margin-top: 20px; font-size: clamp(29px, 4vw, 40px); line-height: 1.18; letter-spacing: -.022em; }
-.claim-line { position: relative; margin-top: 18px; font-size: 21px; line-height: 1.45; color: var(--soft); }
+article, .related, .author-note, .hero > :not(.claim-line) { margin-left: var(--col); max-width: 660px; }
+.hero { margin-top: clamp(20px, 5vh, 52px); margin-bottom: 44px; }
+.hero .post-date { font-size: 16px; color: var(--soft); }
+.hero > .post-title { margin-top: 8px; font-size: 24px; line-height: 1.3; }
+.claim-line { position: relative; padding-left: var(--col); }
+.claim-line .said { padding: 20px 0; font: inherit; letter-spacing: inherit; text-wrap: balance; }
 .hero .post-date { margin-top: 18px; }
 .subject { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 16px; }
 .subject a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: #fff; }
@@ -179,14 +190,15 @@ main > .toc h2 { font-size: 21px; }
 [data-home] .screen > footer { margin-top: 0; padding: 40px 0 32px var(--col); }
 
 @media (max-width: 620px) {
-  .bar { padding: 20px 0 14px; font-size: 21px; line-height: 1.5; }
+  .bar { padding: 18px 0 12px; font-size: 17px; line-height: 1.65; }
   .bar.short { padding: 12px 0; font-size: 16px; line-height: 1.75; }
   .topics ul { columns: 1; max-height: 74dvh; overflow-y: auto; }
-  .screen { --col: 78px; }
-  .thoughts { font-size: 21px; padding-top: 16px; }
-  .thoughts li a, .word { padding: 14px 0; }
+  .screen { --col: 90px; --say: 24px; }
+  .thoughts { padding-top: 16px; }
+  .claim-line { margin-left: 0; }
+  .thoughts li a, .word, .claim-line .said { padding: 14px 0; }
   .thoughts li { --seen: view(block 80px 0px) !important; }
-  .hero, article, .related, .author-note { margin-left: 0; }
+  article, .related, .author-note, .hero > :not(.claim-line) { margin-left: 0; }
   .related h2 { position: static; width: auto; margin-bottom: 12px; color: var(--soft); }
   .post { grid-template-columns: 1fr; }
   .hero { margin-top: 8px; margin-bottom: 28px; }
