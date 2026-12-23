@@ -109,7 +109,7 @@ const jsonLd = graph({
     }
     if (phone.matches) {
       // the thought right under "I think" finishes the sentence
-      const line = word.getBoundingClientRect().bottom + 30 - box.getBoundingClientRect().top;
+      const line = word.getBoundingClientRect().bottom + 46 - box.getBoundingClientRect().top;
       pick(rows.findLast((row) => row.offsetTop <= line) ?? rows[0]);
       return;
     }

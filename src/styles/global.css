@@ -243,7 +243,8 @@ main > .toc h2 { font-size: 27px; }
   [data-home] .bar { position: relative; scroll-snap-align: start; }
   .thoughts { padding-top: 4px; }
   .thoughts .word { position: sticky; z-index: 3; padding: 14px 0 6px; background: var(--bg); }
-  .thoughts li { padding: 0 0 30px; animation: none; scroll-snap-align: start; }
+  .thoughts li, .thoughts .ends { padding: 0 0 34px; }
+  .thoughts li { animation: none; scroll-snap-align: start; }
   .thoughts li a, .thoughts .end { padding: 0; }
   .thoughts li:not(.ends) + .end { margin-top: 0; }
   .thoughts .end { min-height: calc(100lvh - var(--pin) - 128px); }
