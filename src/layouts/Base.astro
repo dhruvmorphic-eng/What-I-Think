@@ -54,14 +54,6 @@ const schema = jsonLd ?? graph();
   {markdown && <link rel="alternate" type="text/markdown" title="Markdown" href={markdown}>}
   <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml">
   <meta name="theme-color" content="#fbf7f4">
-  <script is:inline>
-    // pick day or night before anything is drawn: the reader's choice, else their device setting
-    (function () {
-      var t; try { t = localStorage.getItem('wit-theme'); } catch (e) {}
-      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = t;
-    })();
-  </script>
 
   <!-- link previews -->
   <meta property="og:site_name" content={SITE_NAME}>
@@ -89,9 +81,7 @@ const schema = jsonLd ?? graph();
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  {!home && <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>}
-  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/barlow-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   {/* hold the first frame until the big sentence is parsed, so page transitions have something to land on */}
   <style is:inline>@view-transition { navigation: auto; }</style>
   <script is:inline>
@@ -114,27 +104,6 @@ const schema = jsonLd ?? graph();
   </footer>
   <HumanGate />
   </div>
-  <script is:inline>
-    (function () {
-      var root = document.documentElement, b = document.getElementById('lights');
-      function show() { b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')); }
-      b.addEventListener('click', function () {
-        var flip = function () {
-          root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          try { localStorage.setItem('wit-theme', root.dataset.theme); } catch (e) {}
-          show();
-        };
-        if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          // the whole page changes colour together, header included
-          root.classList.add('flipping');
-          var done = function () { root.classList.remove('flipping'); };
-          document.startViewTransition(flip).finished.then(done, done);
-        }
-        else flip();
-      });
-      show();
-    })();
-  </script>
   <script is:inline>
     // click-to-play YouTube: the page ships only a thumbnail; the player loads on click
     document.addEventListener('click', function (e) {
