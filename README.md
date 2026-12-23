@@ -37,7 +37,7 @@ $ git push
 → live at whatithink.blog in about a minute
 ```
 
-No CMS. No database. No dark-mode toggle. Plain black and white, Fira Code body text, a VT323 header. A post is a Markdown file, and everything else is generated.
+No CMS. Off-white or charcoal, one typeface (Schibsted Grotesk), and a dot on the "i" that is alive. A post is a Markdown file, and everything else is generated.
 
 ## ✨ what's inside
 
@@ -45,7 +45,7 @@ No CMS. No database. No dark-mode toggle. Plain black and white, Fira Code body 
 |---|---|
 | 📝 **Markdown posts** | front matter for title, date, summary, tags, sources |
 | 🔵 **Source favicon stack** | overlapping logos of every source on each post card, plus an "N sources" jump link |
-| 🖼️ **OG images at build time** | one per post, drawn with resvg in Fira Code + VT323, favicon stack included |
+| 🖼️ **OG images at build time** | one per post, drawn with resvg: the post's "I think" line, the mascot and the favicon stack |
 | 📡 **Full-content RSS** | the whole article, images and sources in `/rss.xml`, not a teaser |
 | 🔍 **SEO / AEO / GEO** | JSON-LD graph (WebSite, Person, Blog, BlogPosting), real `lastmod`, canonical URLs, AI-crawler-friendly `robots.txt` |
 | 🤖 **`/llms.txt` + `/llms-full.txt`** | the whole blog as clean text for language models |

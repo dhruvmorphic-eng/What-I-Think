@@ -1,81 +1,63 @@
 // Renders 1200x630 link-preview (Open Graph) images as PNG at build time.
-// Uses the bundled font files so output is identical locally and on Vercel.
+// Each one is a sentence off the homepage: "I think ...", with the living dot on the "i".
+// Uses the bundled font files so output is identical on every machine.
 import { Resvg } from '@resvg/resvg-js';
 import path from 'node:path';
 import fs from 'node:fs';
 import sharp from 'sharp';
-import { pixelWords, sunPath, moonPath } from '../lib/pixel';
 
 const W = 1200;
 const H = 630;
-const HORIZON = Math.round(H * 0.372);
-// the dark page the words sit on, running off the bottom edge like on the site
-const CARD = { x: 44, y: 44, w: 924 };
-const PAD = CARD.x + 48;
-const RIGHT = CARD.x + CARD.w - 48;
-const SKY_X = (CARD.x + CARD.w + W) / 2; // middle of the open sea on the right
-const INK = '#f0f0f0';
-const PAPER = '#1a1b1f';
-const FONTS = path.join(process.cwd(), 'src/og/fonts');
-const fontFiles = ['FiraCode-Regular.ttf', 'FiraCode-Bold.ttf', 'VT323-Regular.ttf'].map((f) => path.join(FONTS, f));
+const PAD = 72;
+const BG = '#f6f6f5';
+const FG = '#262626';
+const SOFT = '#696967';
+const LINE = '#dededc';
+const fontFiles = ['Regular', 'Medium'].map((n) => path.join(process.cwd(), 'src/og/fonts', `SchibstedGrotesk-${n}.ttf`));
+const font = { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Schibsted Grotesk' };
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// Fira Code is monospace: every glyph is 0.6em wide, so we can wrap by character count.
-function wrap(text: string, maxChars: number): string[] {
+const type = (x: number, y: number, size: number, fill: string, words: string, extra = '') =>
+  `<text x="${x}" y="${y}" font-family="Schibsted Grotesk" font-size="${size}" fill="${fill}" ${extra}>${esc(words)}</text>`;
+
+// advance width at 1px, measured between two full stops so spaces count too
+const widths = new Map<string, number>();
+const ink = (words: string) => {
+  const box = new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="9000" height="300">${type(100, 200, 100, '#000', words, 'font-weight="500"')}</svg>`, { font }).getBBox();
+  return (box?.width ?? 0) / 100;
+};
+function width(words: string): number {
+  if (!widths.has(words)) widths.set(words, ink(`.${words}.`) - ink('..'));
+  return widths.get(words)!;
+}
+
+function wrap(text: string, max: number): string[] {
   const lines: string[] = [];
   let line = '';
   for (const word of text.split(/\s+/)) {
     const next = line ? `${line} ${word}` : word;
-    if (next.length > maxChars && line) {
+    if (line && width(next) > max) {
       lines.push(line);
       line = word;
-    } else {
-      line = next;
-    }
+    } else line = next;
   }
-  if (line) lines.push(line);
-  return lines;
+  return line ? [...lines, line] : lines;
 }
 
-function pixelText(text: string, x: number, y: number, unit: number, fill: string): string {
-  return pixelWords(text).map((word) => {
-    const out = `<path transform="translate(${x} ${y}) scale(${unit})" d="${word.d}" fill="${fill}"/>`;
-    x += (word.width + 3) * unit;
-    return out;
-  }).join('');
+// "I think" with a dotless i, and the mascot sitting where the dot was
+function iThink(x: number, y: number, size: number): string {
+  const r = size * .25;
+  const cx = x + (width('I th') + width('\u0131') / 2) * size;
+  const cy = y - size * .57 - r;
+  const eye = (dx: number) => `<rect x="${cx + r * dx}" y="${cy - r * .4}" width="${r * .4}" height="${r * .7}" rx="${r * .2}" fill="${BG}"/>`;
+  return `${type(x, y, size, FG, 'I th\u0131nk', 'font-weight="500"')}<circle cx="${cx}" cy="${cy}" r="${r}" fill="${FG}"/>${eye(-.2)}${eye(.38)}`;
 }
 
-const body = (d: string, x: number, y: number, size: number, fill: string) =>
-  `<circle cx="${x}" cy="${y}" r="${size * 1.1}" fill="url(#glow)" opacity=".5"/>
-  <path transform="translate(${x - size / 2} ${y - size / 2}) scale(${size / 9})" d="${d}" fill="${fill}"/>`;
-
-// broken strips of light on the water
-const glint = (x: number, fill: string) => Array.from({ length: 17 }, (_, i) => {
-  const w = 130 - i * 5;
-  return `<rect x="${x - w / 2}" y="${HORIZON + 5 + i * 13}" width="${w}" height="4" fill="${fill}" opacity="${(0.75 * (1 - i / 17)).toFixed(2)}"/>`;
-}).join('');
-
-const glow = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
-
-async function sea(time: 'day' | 'night'): Promise<Buffer> {
-  const file = path.join(process.cwd(), 'src/assets', `sea-${time}.webp`);
-  const full = 800; // photo height at 1200 wide; crop so the horizon lands on HORIZON
-  return sharp(file).resize(W, full).extract({ left: 0, top: Math.round(full * 0.372) - HORIZON, width: W, height: H }).blur(0.6).png().toBuffer();
-}
-
-function png(svg: string): Buffer {
-  const r = new Resvg(svg, {
-    fitTo: { mode: 'width', value: W },
-    font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Fira Code' },
-  });
-  return r.render().asPng();
-}
-
-// a limited palette keeps the files small enough for every app to show them
-async function paint(back: Buffer, svg: string): Promise<Buffer> {
-  return sharp(back).composite([{ input: png(svg) }]).png({ palette: true, colours: 160, quality: 90, dither: 0.6, effort: 8 }).toBuffer();
+function png(svg: string): Promise<Buffer> {
+  const image = new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${BG}"/>${svg}</svg>`, { font }).render().asPng();
+  return sharp(image).png({ palette: true, colours: 200, quality: 95, effort: 8 }).toBuffer();
 }
 
 // same overlapping favicon stack as the post list, drawn into the image
@@ -97,21 +79,21 @@ async function sourceStack(sources: { url: string }[], cy: number): Promise<stri
   let out = '';
   // draw right to left so the first icon sits on top
   if (more > 0) {
-    out += `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff" stroke="${PAPER}" stroke-width="2"/>
-      <text x="${x}" y="${cy + 7}" text-anchor="middle" font-family="Fira Code" font-weight="700" font-size="19" fill="#000">+${more}</text>`;
+    out += `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff" stroke="${BG}" stroke-width="2"/>
+      <text x="${x}" y="${cy + 7}" text-anchor="middle" font-family="Schibsted Grotesk" font-weight="500" font-size="19" fill="${FG}">+${more}</text>`;
     x -= STEP;
   }
   for (let i = icons.length - 1; i >= 0; i--, x -= STEP) {
-    out += `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff" stroke="${PAPER}" stroke-width="2"/>
+    out += `<circle cx="${x}" cy="${cy}" r="${R}" fill="#fff" stroke="${BG}" stroke-width="2"/>
       <image href="${icons[i]}" x="${x - ICON / 2}" y="${cy - ICON / 2}" width="${ICON}" height="${ICON}"/>`;
   }
   const n = sources.length;
   const tx = PAD + R * 2 + STEP * (count - 1) + 18;
-  out += `<text x="${tx}" y="${cy + 9}" font-family="Fira Code" font-size="26" fill="${INK}" text-decoration="underline">${n} ${n === 1 ? 'source' : 'sources'}</text>`;
+  out += `<text x="${tx}" y="${cy + 9}" font-family="Schibsted Grotesk" font-size="27" fill="${SOFT}">${n} ${n === 1 ? 'source' : 'sources'}</text>`;
   return out;
 }
 
-// official logo of the post's subject, on a white tag over the water
+// official logo of the post's subject, top right
 type Subject = { name: string; wordmark: string; icon?: string };
 async function dataUri(publicPath: string, height: number): Promise<{ uri: string; w: number; h: number }> {
   const file = path.join(process.cwd(), 'public', publicPath);
@@ -120,79 +102,46 @@ async function dataUri(publicPath: string, height: number): Promise<{ uri: strin
   return { uri: `data:image/png;base64,${buf.toString('base64')}`, w: meta.width!, h: meta.height! };
 }
 async function subjectLogo(subject: Subject): Promise<string> {
-  const w = 176, h = 190, x = SKY_X - w / 2, y = 330;
-  const word = await dataUri(subject.wordmark, 52);
-  const ww = Math.min(word.w, w - 32);
-  const wh = Math.round(word.h * (ww / word.w));
-  let out = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fff"/>`;
-  let wy = y + (h - wh) / 2;
+  const word = await dataUri(subject.wordmark, 50);
+  let x = W - PAD - word.w;
+  let out = `<image href="${word.uri}" x="${x}" y="72" width="${word.w}" height="${word.h}"/>`;
   if (subject.icon) {
-    const icon = await dataUri(subject.icon, 96);
-    const iy = y + (h - icon.h - 14 - wh) / 2;
-    out += `<image href="${icon.uri}" x="${SKY_X - icon.w / 2}" y="${iy}" width="${icon.w}" height="${icon.h}"/>`;
-    wy = iy + icon.h + 14;
+    const icon = await dataUri(subject.icon, 76);
+    x -= icon.w + 18;
+    out += `<image href="${icon.uri}" x="${x}" y="58" width="${icon.w}" height="${icon.h}"/>`;
   }
-  return out + `<image href="${word.uri}" x="${SKY_X - ww / 2}" y="${wy}" width="${ww}" height="${wh}"/>`;
+  return out;
 }
 
-export async function postImage(title: string, date: string, sources: { url: string }[] = [], subject?: Subject): Promise<Buffer> {
-  const stack = await sourceStack(sources, H - 122);
-  // pick the largest size that fits between the name and the sources
-  const room = (stack ? H - 170 : H - 110) - 164;
-  let size = 68;
+export async function postImage(think: string, date: string, sources: { url: string }[] = [], subject?: Subject): Promise<Buffer> {
+  const stack = await sourceStack(sources, H - 66);
+  // the biggest size that fits between the top and the line above the sources
+  const room = H - 132 - 52;
+  let size = 124;
   let lines: string[];
   do {
     size -= 2;
-    lines = wrap(title, Math.floor((RIGHT - PAD) / (size * 0.6)));
-  } while (size > 34 && (lines.length * size * 1.2 > room || lines.some((l) => l.length * size * 0.6 > RIGHT - PAD)));
+    lines = wrap(think, (W - PAD * 2) / size);
+  } while (size > 52 && ((lines.length + 1) * size * 1.14 + size * .1 > room || lines.length > 3 || lines.some((l) => width(l) * size > W - PAD * 2)));
   // even out the lines so no word is left alone at the end
-  for (let max = Math.max(...lines.map((l) => l.length)) - 1; max > 8; max--) {
-    const tighter = wrap(title, max);
-    if (tighter.length > lines.length || tighter.some((l) => l.length > max)) break;
+  for (let max = Math.max(...lines.map(width)); max > 2; max -= .1) {
+    const tighter = wrap(think, max);
+    if (tighter.length > lines.length || tighter.some((l) => width(l) > max)) break;
     lines = tighter;
   }
-  const lh = Math.round(size * 1.2);
-  const top = 164 + (room - lines.length * lh) / 2 + size * 0.92;
-  const titleSvg = lines
-    .map((l, i) => `<text x="${PAD}" y="${top + i * lh}" font-family="Fira Code" font-weight="700" font-size="${size}" letter-spacing="-.5" fill="#fff">${esc(l)}</text>`)
-    .join('');
-
-  return paint(await sea('night'), `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  ${glow}
-  ${subject ? '' : glint(SKY_X, '#e9eefc')}
-  ${body(moonPath, SKY_X, 130, 96, '#f3f1e4')}
-  <rect x="${CARD.x}" y="${CARD.y}" width="${CARD.w}" height="${H}" rx="14" fill="${PAPER}" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
-  ${pixelText('what i think', PAD, 88, 6, INK)}
-  ${titleSvg}
-  ${stack}
-  ${subject ? await subjectLogo(subject) : ''}
-  <text x="${PAD}" y="${H - 46}" font-family="Fira Code" font-size="26" fill="${INK}">[${esc(date)}] by Dhruv Pradeep</text>
-  <text x="${RIGHT}" y="${H - 46}" text-anchor="end" font-family="Fira Code" font-size="26" fill="${INK}">whatithink.blog</text>
-</svg>`);
+  const lh = size * 1.14;
+  const top = 52 + (room - (lines.length + 1) * lh) / 2 + size * .95;
+  return png(`${iThink(PAD, top, size)}
+  ${lines.map((l, i) => type(PAD, top + (i + 1) * lh, size, FG, l, 'font-weight="500"')).join('')}
+  <rect x="${PAD}" y="${H - 122}" width="${W - PAD * 2}" height="2" fill="${LINE}"/>
+  ${stack || type(PAD, H - 57, 27, SOFT, date)}
+  ${type(W - PAD, H - 57, 27, SOFT, `${stack ? `${date}  \u00b7  ` : ''}whatithink.blog`, 'text-anchor="end"')}
+  ${subject ? await subjectLogo(subject) : ''}`);
 }
 
-// the blog itself: one sea, half day and half night
 export async function homeImage(): Promise<Buffer> {
-  const half = W / 2;
-  const night = await sharp(await sea('night')).extract({ left: half, top: 0, width: half, height: H }).toBuffer();
-  const back = await sharp(await sea('day')).composite([{ input: night, left: half, top: 0 }]).png().toBuffer();
-  const unit = 15;
-  const words = pixelWords('what i think');
-  const width = (words.reduce((sum, w) => sum + w.width, 0) + 3 * (words.length - 1)) * unit;
-  const x = (W - width) / 2;
-  const y = 330;
-  const side = (from: number, paper: string, ink: string, id: string) => `<clipPath id="${id}"><rect x="${from}" y="0" width="${half}" height="${H}"/></clipPath>
-  <g clip-path="url(#${id})">
-    <rect x="90" y="270" width="${W - 180}" height="${H}" rx="14" fill="${paper}"/>
-    ${pixelText('what i think', x, y, unit, ink)}
-    <text x="${half}" y="494" text-anchor="middle" font-family="Fira Code" font-size="29" fill="${ink}">AI, startups and work, by Dhruv Pradeep</text>
-    <text x="${half}" y="560" text-anchor="middle" font-family="Fira Code" font-weight="700" font-size="29" fill="${ink}">whatithink.blog</text>
-  </g>`;
-  return paint(back, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  ${glow}
-  ${body(sunPath, 300, 130, 118, '#ffb81f')}
-  ${body(moonPath, 900, 130, 118, '#f3f1e4')}
-  ${side(0, '#f6f4ef', '#141414', 'day')}
-  ${side(half, PAPER, INK, 'night')}
-</svg>`);
+  const size = 270;
+  return png(`${iThink((W - width('I th\u0131nk') * size) / 2, 370, size)}
+  ${type(W / 2, 478, 36, SOFT, 'Dhruv Pradeep, thinking out loud on AI, startups and work', 'text-anchor="middle"')}
+  ${type(W / 2, 548, 36, FG, 'whatithink.blog', 'text-anchor="middle" font-weight="500"')}`);
 }
