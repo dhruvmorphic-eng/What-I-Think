@@ -126,6 +126,18 @@ Link to one or two related posts from words already in the text.
 
 After it's live: resubmit the sitemap in Google Search Console and request indexing for the new address.
 
+### Word meanings
+
+Double-click a word in a post (double-tap on a phone) and its meaning appears in the margin. New posts get this automatically: the build looks every word up in WordNet, an open dictionary, and writes one small file per post at `/words/<slug>.json`. Nothing a reader looks up leaves the site.
+
+WordNet is older than most AI words and sometimes picks the wrong sense. If a post uses a new term, or a meaning reads oddly, add it to `src/data/words.json`:
+
+```json
+{"word": "agent", "kind": "noun", "meaning": "An AI that takes steps on its own to finish a task.", "forms": ["agents"]}
+```
+
+Keep meanings short, plain and neutral. Names of people and companies show no meaning unless they are in that list.
+
 ## 7. Design rules
 
 One look on every page. Values live at the top of `src/styles/global.css`.
@@ -161,6 +173,7 @@ The preview renderer keeps its own copy of the colours and font (`src/og/render.
 | Link previews | `src/og/render.ts` |
 | Topic descriptions | `src/lib/topics.ts` |
 | View counter | `worker/index.js` |
+| Word meanings | `src/lib/words.ts`, our own list in `src/data/words.json` |
 | Checks on the finished site | `scripts/check-seo.mjs` |
 
 The checks protect search ranking and consistency. If one fails, fix the page, not the check.

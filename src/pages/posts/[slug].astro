@@ -109,6 +109,7 @@ const jsonLd = graph(
     <p class="listen" hidden>
       <button type="button" class="listen-play">&#9654; Listen &middot; {minutes} min</button>
       <button type="button" class="listen-stop" hidden>&#9632; Stop</button>
+      <span class="look-up" hidden>Double-click any word for its meaning</span>
     </p>
   </header>
 
@@ -276,7 +277,8 @@ const jsonLd = graph(
     const show = () => {
       const sel = getSelection();
       picked = sel?.toString().trim().replace(/\s+/g, ' ') ?? '';
-      if (!sel?.rangeCount || picked.length < 12 || !text.contains(sel.getRangeAt(0).commonAncestorContainer)) return hide();
+      // a single word shows its meaning instead
+      if (!sel?.rangeCount || picked.length < 12 || !picked.includes(' ') || !text.contains(sel.getRangeAt(0).commonAncestorContainer)) return hide();
       const at = sel.getRangeAt(0).getBoundingClientRect();
       quote.textContent = label;
       quote.hidden = false;
@@ -297,5 +299,124 @@ const jsonLd = graph(
       }
       setTimeout(hide, 1100);
     });
+  }
+</script>
+
+<aside class="meaning" data-words={`/words/${post.id}.json`} role="status" hidden></aside>
+<script>
+  // Double-click a word (double-tap on a phone) and its dictionary meaning appears beside it. The meanings
+  // for this post are one small file made at build time (src/lib/words.ts), so nothing leaves the site.
+  type Entry = [string, string, number, string[]];
+  const note = document.querySelector<HTMLElement>('.meaning');
+  const main = document.querySelector<HTMLElement>('#main-content');
+  const hint = document.querySelector<HTMLElement>('.look-up');
+
+  if (note && main) {
+    const row = hint?.parentElement;
+    if (hint && row) {
+      if (matchMedia('(hover: none)').matches) hint.textContent = 'Double-tap any word for its meaning';
+      hint.hidden = row.hidden = false;
+    }
+    let file: Promise<Record<string, Entry[]>> | undefined;
+    const load = () => (file ??= fetch(note.dataset.words!).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((data) => data.words)
+      .catch((error) => { file = undefined; throw error; }));
+    // start fetching on the first press, so the meaning is there by the second
+    main.addEventListener('pointerdown', () => { load().catch(() => {}); }, { once: true });
+
+    const mark = 'highlights' in CSS ? new Highlight() : undefined;
+    if (mark) CSS.highlights.set('looked-up', mark);
+    const close = () => { note.hidden = true; mark?.clear(); };
+
+    const LETTER = /[\p{L}’']/u;
+    const wordAt = (x: number, y: number) => {
+      const spot = document.caretPositionFromPoint?.(x, y);
+      const old = spot ? undefined : document.caretRangeFromPoint?.(x, y);
+      const text = spot?.offsetNode ?? old?.startContainer;
+      let at = spot?.offset ?? old?.startOffset ?? 0;
+      if (!(text instanceof Text) || !main.contains(text) || text.parentElement?.closest('a, button, summary')) return;
+      const all = text.data;
+      if (!LETTER.test(all[at] ?? '') && at > 0) at -= 1;
+      let from = at;
+      let to = at;
+      while (from > 0 && LETTER.test(all[from - 1])) from -= 1;
+      while (to < all.length && LETTER.test(all[to])) to += 1;
+      while (from < to && /[’']/.test(all[from])) from += 1;
+      while (to > from && /[’']/.test(all[to - 1])) to -= 1;
+      if (from >= to) return;
+      const range = document.createRange();
+      range.setStart(text, from);
+      range.setEnd(text, to);
+      // clicking the empty end of a line shouldn't pick its last word
+      const box = range.getBoundingClientRect();
+      if (x < box.left - 6 || x > box.right + 6 || y < box.top - 6 || y > box.bottom + 6) return;
+      return { range, before: all.slice(0, from), word: all.slice(from, to).replace(/[’']s$/, '') };
+    };
+
+    const choose = (words: Record<string, Entry[]>, word: string, before: string) => {
+      const name = /^\p{Lu}/u.test(word) && /[\p{L}\d,)’'] $/u.test(before);
+      const entries = words[word] ?? (name ? undefined : words[word.toLowerCase()]);
+      if (!entries) return;
+      // "a talk" is a noun and "to talk" is a verb: let the word before decide between common uses
+      const last = before.trim().split(/\s+/).pop()?.toLowerCase() ?? '';
+      const kind = /^(a|an|the|my|your|his|her|its|our|their|this|that|one)$/.test(last) ? 'noun'
+        : /^(to|i|you|we|they|can|could|will|would|should|must|don’t|can’t|won’t|didn’t|gonna)$/.test(last) ? 'verb' : '';
+      return entries.find((entry) => entry[1] === kind && entry[2] >= entries[0][2] * 0.05) ?? entries[0];
+    };
+
+    const say = (tag: string, className: string, text: string) => {
+      const el = document.createElement(tag);
+      el.className = className;
+      el.textContent = text;
+      return el;
+    };
+
+    let latest = 0;
+    const lookUp = async (x: number, y: number) => {
+      const hit = wordAt(x, y);
+      if (!hit) return;
+      const turn = (latest += 1);
+      let entry: Entry | undefined;
+      try {
+        entry = choose(await load(), hit.word, hit.before);
+      } catch {
+        return;
+      }
+      if (turn !== latest) return;
+      note.replaceChildren(...(entry
+        ? [say('p', 'headword', entry[0]), say('p', 'kind', entry[1]), ...entry[3].map((text) => say('p', 'sense', text))]
+        : [say('p', 'headword', hit.word), say('p', 'kind', 'No meaning for this one')]));
+      note.hidden = false;
+      mark?.clear();
+      mark?.add(hit.range);
+      const box = hit.range.getBoundingClientRect();
+      // in the margin the note starts on the word's own line; on small screens it sits along the bottom
+      if (getComputedStyle(note).position === 'absolute') {
+        const column = main.querySelector('article')!.getBoundingClientRect();
+        note.style.left = `${column.right + 32 + scrollX}px`;
+        note.style.top = `${box.top + scrollY}px`;
+      } else {
+        note.style.left = note.style.top = '';
+        const hidden = box.bottom + 24 - note.getBoundingClientRect().top;
+        if (hidden > 0) scrollBy({ top: hidden, behavior: 'smooth' });
+      }
+      // replay the entrance for every new word
+      note.getAnimations().forEach((animation) => { animation.cancel(); animation.play(); });
+    };
+
+    let tap = { time: 0, x: 0, y: 0 };
+    let touched = 0;
+    main.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'mouse') return;
+      touched = e.timeStamp;
+      const again = e.timeStamp - tap.time < 400 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 28;
+      tap = again ? { time: 0, x: 0, y: 0 } : { time: e.timeStamp, x: e.clientX, y: e.clientY };
+      if (again) lookUp(e.clientX, e.clientY);
+    });
+    main.addEventListener('dblclick', (e) => { if (e.timeStamp - touched > 800 || !touched) lookUp(e.clientX, e.clientY); });
+    document.addEventListener('pointerdown', (e) => {
+      if (!note.hidden && !note.contains(e.target as Node)) close();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    addEventListener('resize', close);
   }
 </script>
