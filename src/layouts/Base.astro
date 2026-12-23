@@ -99,6 +99,7 @@ const schema = jsonLd ?? graph();
   {home && <h1 class="sr-only">{SITE_NAME}</h1>}
   <Header home={home} />
   <slot />
+  {home && <p class="views" data-nosnippet title="All-time page views, based on Cloudflare analytics."><span id="views-n"></span> reads so far</p>}
   <footer>
     <p>{year} whatithink.blog</p>
   </footer>
@@ -120,7 +121,7 @@ const schema = jsonLd ?? graph();
     });
   </script>
   <script is:inline>
-    // site-wide page view counter (worker/index.js): counts this page load; the home header shows the 30-day total
+    // site-wide page view counter (worker/index.js): counts this page load; the homepage corner shows the all-time total
     (function () {
       var el = document.getElementById('views-n');
       if (!window.fetch) return;

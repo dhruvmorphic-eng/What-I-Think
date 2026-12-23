@@ -34,7 +34,6 @@ h1, h2, h3 { font-family: var(--poster); font-weight: 400; line-height: 1.12; le
 .k { position: relative; display: inline-block; font: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; text-transform: inherit; color: var(--fg); text-decoration: none; }
 .k a { color: inherit; text-decoration: none; }
 .short .long, .bar:not(.short) .brief { display: none; }
-.views:has(#views-n:empty) { display: none; }
 .topics { display: inline; }
 .topics summary { list-style: none; cursor: pointer; }
 .topics summary::-webkit-details-marker { display: none; }
@@ -84,6 +83,8 @@ h1, h2, h3 { font-family: var(--poster); font-weight: 400; line-height: 1.12; le
 .pics { display: inline-flex; gap: 8px; height: .7em; margin-left: .42em; vertical-align: text-top; align-items: flex-start; }
 .starts .pics { vertical-align: baseline; align-items: flex-end; }
 .pics img { flex: none; display: block; width: auto; height: 84px; }
+.thoughts .end { padding: 6px 0; }
+.thoughts li:not(.ends) + .end { margin-top: 58px; }
 .thoughts .on { color: var(--fg); }
 .word { position: absolute; left: 0; top: 0; padding: 6px 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
 /* the var()s keep the build's CSS minifier from mangling scroll timelines */
@@ -187,9 +188,21 @@ main > .toc h2 { font-size: 27px; }
 .prose li { margin-bottom: 10px; }
 .author { display: flex; gap: 40px; align-items: end; margin: 28px 0 40px; }
 .author figure { margin: 0; flex: 0 0 180px; }
-.author img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+.author img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; }
 
 .screen > footer { margin-top: 88px; padding: 24px 0 40px; font: 400 21px/1.4 var(--poster); text-align: center; }
+
+/* how often the blog has been read: the bottom corner of the window, or of the page when there is no spare margin */
+.screen { position: relative; }
+.views { position: fixed; z-index: 4; right: 24px; bottom: 18px; font-size: 18px; line-height: 1.3; color: var(--soft); }
+.views:has(#views-n:empty) { display: none; }
+@media (max-width: 1439px) {
+  .views { position: static; margin-top: 88px; text-align: right; }
+  .views:not(:has(#views-n:empty)) + footer { margin-top: calc(-24px - 1.3 * 18px); }
+}
+/* select a sentence in a post and this offers to copy it with a link */
+.quote { position: absolute; z-index: 20; padding: 7px 14px; border: 0; font: 400 18px/1.3 var(--poster); color: var(--bg); background: var(--fg); cursor: pointer; transform: translate(-50%, calc(-100% - 8px)); }
+.quote[hidden] { display: none; }
 
 /* where lines can wrap, portraits sit under them */
 @media (max-width: 1080px) {
@@ -197,6 +210,7 @@ main > .toc h2 { font-size: 27px; }
   .pics { display: flex; height: auto; margin: 10px 0 0; }
 }
 @media (max-width: 620px) {
+  .views:not(:has(#views-n:empty)) + footer { margin-top: 0; }
   .bar { padding: 18px 0 12px; font-size: 21px; line-height: 1.4; }
   .bar.short { padding: 12px 0; font-size: 19px; line-height: 1.5; }
   .topics ul { columns: 1; max-height: 74dvh; overflow-y: auto; }
@@ -219,4 +233,4 @@ main > .toc h2 { font-size: 27px; }
   .author { flex-direction: column; align-items: start; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { transition: none !important; animation: none !important; } }
-@media print { .bar nav, .listen, .toc, .related, #wit-gate { display: none !important; } }
+@media print { .bar nav, .views, .quote, .listen, .toc, .related, #wit-gate { display: none !important; } }

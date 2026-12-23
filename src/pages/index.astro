@@ -54,6 +54,8 @@ const jsonLd = graph({
         {lines.map(({ post, pics, step, ends }, i) => (
           <li class:list={[i === 0 && 'on', ends && 'ends', step === 0 && 'starts']} style={`--step: ${step}`}><a href={`/posts/${post.id}/`}><span class="line">{thinkOf(post)}</span>{pics.length > 0 && <span class="pics" aria-hidden="true">{pics.map((name) => <img src={`/images/poster/${name}.webp`} alt="" width="187" height="240" />)}</span>}</a></li>
         ))}
+        {/* the last line of the poem: "I think" lands on it at the very end */}
+        <li class="end"><span class="line">that’s all, for now</span></li>
       </ul>
     </section>
   </main>

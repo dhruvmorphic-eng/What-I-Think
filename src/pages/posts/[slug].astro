@@ -263,3 +263,39 @@ const jsonLd = graph(
     window.addEventListener('pagehide', () => synth.cancel());
   }
 </script>
+
+<button type="button" class="quote" hidden>Copy this thought</button>
+<script>
+  // select a sentence with the mouse and copy it with the author and link; phones keep their own selection menu
+  const quote = document.querySelector<HTMLButtonElement>('.quote');
+  const text = document.querySelector<HTMLElement>('#post');
+  if (quote && text && navigator.clipboard && matchMedia('(hover: hover)').matches) {
+    const label = quote.textContent;
+    let picked = '';
+    const hide = () => { quote.hidden = true; };
+    const show = () => {
+      const sel = getSelection();
+      picked = sel?.toString().trim().replace(/\s+/g, ' ') ?? '';
+      if (!sel?.rangeCount || picked.length < 12 || !text.contains(sel.getRangeAt(0).commonAncestorContainer)) return hide();
+      const at = sel.getRangeAt(0).getBoundingClientRect();
+      quote.textContent = label;
+      quote.hidden = false;
+      const half = quote.offsetWidth / 2 + 8;
+      quote.style.left = `${Math.min(document.documentElement.clientWidth - half, Math.max(half, at.left + at.width / 2)) + scrollX}px`;
+      quote.style.top = `${Math.max(at.top, 60) + scrollY}px`;
+    };
+    document.addEventListener('mouseup', (e) => { if (e.target !== quote) setTimeout(show); });
+    document.addEventListener('selectionchange', () => { if (getSelection()?.isCollapsed) hide(); });
+    quote.addEventListener('mousedown', (e) => e.preventDefault());
+    quote.addEventListener('click', async () => {
+      const link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href;
+      try {
+        await navigator.clipboard.writeText(`“${picked}”\n\nDhruv Pradeep, ${link}`);
+        quote.textContent = 'Copied';
+      } catch {
+        quote.textContent = 'Couldn’t copy';
+      }
+      setTimeout(hide, 1100);
+    });
+  }
+</script>
