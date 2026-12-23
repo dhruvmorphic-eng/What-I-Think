@@ -9,6 +9,8 @@ const posts = defineCollection({
     title: z.string().min(1),
     // the post's claim, written to follow the words "I think"
     think: z.string().min(1).optional(),
+    // small black-and-white portraits beside the post's line on the homepage: public/images/poster/<name>.webp
+    portraits: z.array(z.string().regex(/^[a-z-]+$/)).max(3).default([]),
     seoTitle: z.string().min(1).optional(),
     date: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),

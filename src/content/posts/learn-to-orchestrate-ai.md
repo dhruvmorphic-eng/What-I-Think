@@ -1,6 +1,7 @@
 ---
 title: "Learn to Orchestrate AI or Get Left Behind"
 think: "everyone should learn to orchestrate AI"
+portraits: [conductor, engineer, programmer]
 seoTitle: "What Is AI Orchestration? A Worked Example"
 date: 2026-12-19T12:31:10+05:30
 updatedDate: 2026-12-20T12:04:28+05:30

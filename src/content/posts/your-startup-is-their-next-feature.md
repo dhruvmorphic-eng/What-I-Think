@@ -1,6 +1,7 @@
 ---
 title: "Your startup is their next feature"
 think: "your startup is their next feature"
+portraits: [fish]
 seoTitle: "Will AI Wrapper Startups Survive 2027?"
 date: 2026-12-18T13:28:58+05:30
 tags: [ai, startups, openai, ai-agents, prediction]

@@ -53,7 +53,7 @@ const schema = jsonLd ?? graph();
   <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
   {markdown && <link rel="alternate" type="text/markdown" title="Markdown" href={markdown}>}
   <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml">
-  <meta name="theme-color" content="#f6f6f5">
+  <meta name="theme-color" content="#fbf7f4">
   <script is:inline>
     // pick day or night before anything is drawn: the reader's choice, else their device setting
     (function () {
@@ -89,7 +89,9 @@ const schema = jsonLd ?? graph();
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  {!home && <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>}
+  <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   {/* hold the first frame until the big sentence is parsed, so page transitions have something to land on */}
   <style is:inline>@view-transition { navigation: auto; }</style>
   <script is:inline>
@@ -117,9 +119,13 @@ const schema = jsonLd ?? graph();
       var root = document.documentElement, b = document.getElementById('lights');
       function show() { b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')); }
       b.addEventListener('click', function () {
-        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        try { localStorage.setItem('wit-theme', root.dataset.theme); } catch (e) {}
-        show();
+        var flip = function () {
+          root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('wit-theme', root.dataset.theme); } catch (e) {}
+          show();
+        };
+        if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(flip);
+        else flip();
       });
       show();
     })();

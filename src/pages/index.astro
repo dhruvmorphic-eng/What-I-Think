@@ -6,6 +6,14 @@ import { SITE_DESCRIPTION, SITE_NAME, graph, PERSON_ID, WEBSITE_ID, BLOG_ID, SIT
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// lights on, the list is a poem: lines step to the right, and a stanza ends at a portrait or after four lines
+let step = 0;
+const lines = posts.map((post) => {
+  const pics = post.data.portraits;
+  const line = { post, pics, step, ends: step === 3 || (step > 0 && pics.length > 0) };
+  step = line.ends ? 0 : step + 1;
+  return line;
+});
 // the homepage is the blog: list every post for search and answer engines
 const jsonLd = graph({
   '@type': 'WebPage',
@@ -42,9 +50,9 @@ const jsonLd = graph({
     {/* "I think" moves to the thought you are on, so one sentence reads at a time */}
     <section class="thoughts" id="latest" aria-label="Every post, newest first">
       <p class="word" aria-hidden="true">I think</p>
-      <ul>
-        {posts.map((p, i) => (
-          <li class={i === 0 ? 'on' : undefined}><a href={`/posts/${p.id}/`}>{thinkOf(p)}</a></li>
+      <ul style={`--count: ${posts.length + 1}`}>
+        {lines.map(({ post, pics, step, ends }, i) => (
+          <li class:list={[i === 0 && 'on', ends && 'ends', step === 0 && 'starts']} style={`--step: ${step}`}><a href={`/posts/${post.id}/`}><span class="line">{thinkOf(post)}</span>{pics.length > 0 && <span class="pics" aria-hidden="true">{pics.map((name) => <img src={`/images/poster/${name}.webp`} alt="" width="187" height="240" />)}</span>}</a><p class="why">{post.data.summary}</p></li>
         ))}
       </ul>
     </section>
@@ -85,6 +93,7 @@ const jsonLd = graph({
   let queued = false;
   const walk = () => {
     queued = false;
+    if (hold) { hold = false; return; }
     if (mouse) {
       const row = document.elementFromPoint(mouse.x, mouse.y)?.closest('li');
       if (row && box.contains(row)) pick(row);
@@ -98,6 +107,20 @@ const jsonLd = graph({
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(walk); } }, { passive: true });
   addEventListener('resize', place);
+  // switching the lights swaps posters: stay at the thought you were on
+  let at = null;
+  let hold = false;
+  document.getElementById('lights').addEventListener('click', () => { at = box.getBoundingClientRect().top + on.offsetTop; }, true);
+  new MutationObserver(() => {
+    if (at !== null) {
+      const from = scrollY;
+      scrollTo({ top: box.getBoundingClientRect().top + from + on.offsetTop - at, behavior: 'instant' });
+      hold = scrollY !== from;
+    }
+    at = null;
+    settle();
+    document.fonts.ready.then(settle); // the other poster's font may still be arriving
+  }).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   // coming back from a post: its line is the one waiting for you
   const restore = () => {
     const from = window['navigation']?.activation?.from?.url;
