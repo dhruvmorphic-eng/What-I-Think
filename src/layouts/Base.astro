@@ -3,7 +3,6 @@ import '../styles/fonts.css';
 import '../styles/global.css';
 import { SITE_DESCRIPTION, SITE_NAME, graph, serializeJsonLd, AUTHOR_URL } from '../lib/seo';
 import Header from '../components/Header.astro';
-import Dot from '../components/Dot.astro';
 import HumanGate from '../components/HumanGate.astro';
 
 interface Props {
@@ -103,7 +102,6 @@ const schema = jsonLd ?? graph();
   </footer>
   <HumanGate />
   </div>
-  <Dot />
   <script is:inline>
     (function () {
       var root = document.documentElement, b = document.getElementById('lights');

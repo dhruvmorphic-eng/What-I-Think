@@ -37,7 +37,7 @@ $ git push
 → live at whatithink.blog in about a minute
 ```
 
-No CMS. Off-white or charcoal, one typeface (Schibsted Grotesk), and a dot on the "i" that is alive. A post is a Markdown file, and everything else is generated.
+No CMS. Off-white or charcoal, one typeface (Schibsted Grotesk), and a tiny character behind each header word. A post is a Markdown file, and everything else is generated.
 
 ## ✨ what's inside
 

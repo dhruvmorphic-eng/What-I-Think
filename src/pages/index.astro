@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { thinkOf, day } from '../lib/thoughts';
+import { thinkOf } from '../lib/thoughts';
 import { SITE_DESCRIPTION, SITE_NAME, graph, PERSON_ID, WEBSITE_ID, BLOG_ID, SITE } from '../lib/seo';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
@@ -44,10 +44,9 @@ const jsonLd = graph({
       <p class="word" aria-hidden="true">I think</p>
       <ul>
         {posts.map((p, i) => (
-          <li class={i === 0 ? 'on' : undefined} data-title={p.data.seoTitle ?? p.data.title} data-date={day(p.data.date)}><a href={`/posts/${p.id}/`}>{thinkOf(p)}</a></li>
+          <li class={i === 0 ? 'on' : undefined}><a href={`/posts/${p.id}/`}>{thinkOf(p)}</a></li>
         ))}
       </ul>
-      <p class="caption" aria-hidden="true"><span>{posts[0].data.seoTitle ?? posts[0].data.title}</span> <span>{day(posts[0].data.date)}</span></p>
     </section>
   </main>
 </Base>
@@ -56,8 +55,6 @@ const jsonLd = graph({
   const box = document.querySelector<HTMLElement>('.thoughts')!;
   const word = box.querySelector<HTMLElement>('.word')!;
   const bar = document.querySelector<HTMLElement>('.bar')!;
-  const caption = box.querySelector<HTMLElement>('.caption')!;
-  const [title, date] = caption.querySelectorAll('span');
   const rows = [...box.querySelectorAll('li')];
   let on = rows[0];
   const place = () => { word.style.transform = `translateY(${on.offsetTop}px)`; };
@@ -66,8 +63,6 @@ const jsonLd = graph({
     on.classList.remove('on');
     on = row;
     on.classList.add('on');
-    title.textContent = on.dataset.title ?? '';
-    date.textContent = on.dataset.date ?? '';
     place();
   };
 
@@ -92,7 +87,7 @@ const jsonLd = graph({
     // the reading line drifts from the top of the visible list to its bottom, so it is always on screen
     const top = box.getBoundingClientRect().top;
     const done = Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
-    const at = bar.offsetHeight + 40 + done * (innerHeight - bar.offsetHeight - caption.offsetHeight - 120) - top;
+    const at = bar.offsetHeight + 40 + done * (innerHeight - bar.offsetHeight - 150) - top;
     pick(rows.findLast((row) => row.offsetTop <= at) ?? rows[0]);
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(walk); } }, { passive: true });

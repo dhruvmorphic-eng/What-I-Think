@@ -19,15 +19,12 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; font-weight: 600; text-w
 .skip-link:focus { position: static; display: block; padding: 12px 0; }
 
 /* header: a sentence whose words are the links */
-.bar { position: relative; z-index: 5; padding: 30px 0 26px; font-size: clamp(22px, 2.5vw, 27px); line-height: 1.45; letter-spacing: -.016em; color: var(--soft); background: var(--bg); }
+.bar { position: relative; z-index: 5; padding: 26px 0 14px; font-size: clamp(22px, 2.5vw, 27px); line-height: 1.95; letter-spacing: -.016em; color: var(--soft); background: var(--bg); }
 .bar.short { padding: 18px 0; font-size: 17px; line-height: 1.6; letter-spacing: 0; }
 .say { text-wrap: pretty; }
 .glue { white-space: nowrap; }
-.k { display: inline-block; font: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; color: var(--fg); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--fg) 28%, transparent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.k { position: relative; display: inline-block; font: inherit; line-height: inherit; letter-spacing: inherit; white-space: nowrap; color: var(--fg); text-decoration: none; }
 .k a { color: inherit; text-decoration: none; }
-.k:hover, .topics[open] .k { text-decoration-color: currentColor; }
-.k:hover { animation: flip .42s ease-out; }
-@keyframes flip { 45% { transform: perspective(300px) rotateX(88deg); } 46% { transform: perspective(300px) rotateX(-88deg); } }
 .short .long, .bar:not(.short) .brief { display: none; }
 .views:has(#views-n:empty) { display: none; }
 .topics { display: inline; }
@@ -44,39 +41,45 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; font-weight: 600; text-w
 .lights { background: none; border: 0; padding: 0; cursor: pointer; }
 :root[data-theme="dark"] .to-dark, :root:not([data-theme="dark"]) .to-light { display: none; }
 
-/* the living dot on the "i" */
-#dot { position: fixed; z-index: 30; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--fg); pointer-events: none; will-change: transform; }
-#dot .eyes { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4px; }
-#dot .eyes i { width: 4.6px; height: 7.6px; border-radius: 3px; background: var(--bg); transition: transform .09s; }
-#dot.wow .eyes i { transform: scale(1.22, 1.35); }
-#dot.blink .eyes i, #dot.asleep .eyes i { transform: scaleY(.18); }
-#dot b { position: absolute; left: 20px; top: -14px; font-size: 16px; font-weight: 500; line-height: 1; color: var(--soft); opacity: 0; }
-#dot.asleep b { animation: doze 2.8s ease-in-out infinite; }
-@keyframes doze { 0% { opacity: 0; transform: translate(-6px, 8px) scale(.6); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(8px, -12px) scale(1.1); } }
-.i { display: inline-block; }
-.k .i { text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--fg) 28%, transparent); text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.i.gone { clip-path: inset(calc(50% - .21em) -1em -1em); }
+/* a character pops up behind the word you point at */
+.pop { position: absolute; left: 50%; bottom: calc(50% + .4em); width: 32px; height: 32px; margin-left: -16px; clip-path: inset(-12px -12px 0); pointer-events: none; }
+.short .pop { bottom: calc(50% + .48em); width: 23px; height: 23px; margin-left: -11.5px; }
+.pop svg { display: block; width: 100%; height: 100%; overflow: visible; fill: var(--fg); stroke: var(--fg); stroke-width: 0; stroke-linecap: round; stroke-linejoin: round; transform: translateY(112%); transition: transform .16s ease-in; }
+.pop .eyes, .pop .fill-cut { fill: var(--bg); stroke: none; }
+.pop .cut { fill: none; stroke: var(--bg); stroke-width: 1.5; }
+.pop .eyes { transform-box: fill-box; transform-origin: 50% 50%; }
+@media (hover: hover) {
+  .k:hover .pop svg { transform: none; transition: transform .42s cubic-bezier(.3, 1.7, .5, 1); }
+  .k:hover .eyes { animation: blink 2.6s .7s infinite; }
+  .k:hover .puff { animation: puff 1.5s .3s ease-out infinite both; }
+  .k:hover .puff + .puff { animation-delay: .55s; }
+  .k:hover .wave { animation: wave .5s .3s ease-in-out 4 alternate; transform-origin: 23px 27px; }
+  .k:hover .wing { animation: wave .2s .3s ease-in-out 8 alternate; transform-origin: 7px 22px; }
+  .k:hover .wing.right { animation-direction: alternate-reverse; transform-origin: 25px 22px; }
+  .k:hover .case { animation: hop .45s .45s ease-out 2; }
+  .k:hover .tail { animation: wave .7s .3s ease-in-out infinite alternate; transform-origin: 23px 30px; }
+}
+.k:focus-visible .pop svg, .k:has(a:focus-visible) .pop svg { transform: none; }
+@keyframes blink { 0%, 8%, 100% { transform: none; } 4% { transform: scaleY(.12); } }
+@keyframes puff { from { opacity: 0; transform: translate(-4px, 5px); } 50% { opacity: 1; } to { opacity: 0; transform: translate(1px, -2px); } }
+@keyframes hop { 50% { transform: translateY(-3px) rotate(-6deg); } }
+@keyframes wave { from { transform: rotate(-9deg); } to { transform: rotate(13deg); } }
 
 /* home: a long roll of thoughts under a fixed header */
 [data-home] .bar { position: sticky; top: 0; }
-[data-home] .bar::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); }
 .thoughts { position: relative; padding-left: var(--col); padding-top: clamp(20px, 5vh, 52px); font-size: clamp(22px, 2.5vw, 27px); line-height: 1.3; letter-spacing: -.016em; }
 .thoughts ul { list-style: none; margin: 0; padding: 0; }
 .thoughts li { color: var(--soft); transition: color .25s; text-wrap: balance; }
 .thoughts li a { display: block; padding: 20px 0; color: inherit; text-decoration: none; }
 .thoughts .on { color: var(--fg); }
 .word { position: absolute; left: 0; top: 0; padding: 20px 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-.caption { position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 24px; margin-top: 24px; padding: 14px 0; border-top: 1px solid var(--line); background: var(--bg); color: var(--soft); font-size: 16px; line-height: 1.5; letter-spacing: 0; }
-.caption span + span { flex: none; }
 /* the var()s keep the build's CSS minifier from mangling scroll timelines */
 /* lines turn into view at the bottom and away under the header, like a drum; browsers without scroll timelines just scroll */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .thoughts li { --seen: view(block 64px 53px); animation: roll-in 1s linear both, roll-out 1s linear forwards; animation-timeline: var(--seen); animation-range: var(--turns); --turns: entry 0% entry 160%, exit 0% exit 100%; }
+    .thoughts li { --seen: view(block 64px 0px); animation: roll-in 1s linear both, roll-out 1s linear forwards; animation-timeline: var(--seen); animation-range: var(--turns); --turns: entry 0% entry 160%, exit 0% exit 100%; }
     @keyframes roll-in { from { opacity: 0; transform: perspective(700px) rotateX(-80deg); } }
     @keyframes roll-out { to { opacity: 0; transform: perspective(700px) rotateX(80deg); } }
-    [data-home] .bar::before { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 1px; background: var(--fg); transform-origin: 0 50%; --far: scroll(root); animation: far 1s linear both; animation-timeline: var(--far); }
-    @keyframes far { from { transform: scaleX(0); } }
   }
 }
 
@@ -176,14 +179,13 @@ main > .toc h2 { font-size: 21px; }
 [data-home] .screen > footer { margin-top: 0; padding: 40px 0 32px var(--col); }
 
 @media (max-width: 620px) {
-  .bar { padding: 20px 0 18px; font-size: 21px; }
+  .bar { padding: 20px 0 14px; font-size: 21px; line-height: 1.5; }
   .bar.short { padding: 12px 0; font-size: 16px; line-height: 1.75; }
   .topics ul { columns: 1; max-height: 74dvh; overflow-y: auto; }
   .screen { --col: 78px; }
   .thoughts { font-size: 21px; padding-top: 16px; }
   .thoughts li a, .word { padding: 14px 0; }
-  .thoughts li { --seen: view(block 80px 90px) !important; }
-  .caption { height: 90px; padding: 12px 0; flex-direction: column; justify-content: start; gap: 0; font-size: 15px; }
+  .thoughts li { --seen: view(block 80px 0px) !important; }
   .hero, article, .related, .author-note { margin-left: 0; }
   .related h2 { position: static; width: auto; margin-bottom: 12px; color: var(--soft); }
   .post { grid-template-columns: 1fr; }
@@ -196,4 +198,4 @@ main > .toc h2 { font-size: 21px; }
   .author { flex-direction: column; align-items: start; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { transition: none !important; animation: none !important; } }
-@media print { #dot, .bar nav, .lights, .listen, .toc, .related, #wit-gate { display: none !important; } }
+@media print { .bar nav, .lights, .listen, .toc, .related, #wit-gate { display: none !important; } }
