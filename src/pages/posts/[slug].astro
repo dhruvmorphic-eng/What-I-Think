@@ -417,6 +417,8 @@ const jsonLd = graph(
       if (!note.hidden && !note.contains(e.target as Node)) close();
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    addEventListener('resize', close);
+    // a phone's address bar sliding away changes only the height, so leave the note open for that
+    let wide = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; close(); } });
   }
 </script>
