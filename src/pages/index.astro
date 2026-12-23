@@ -68,7 +68,9 @@ const jsonLd = graph({
   const bar = document.querySelector('.bar');
   const rows = [...box.querySelectorAll('li')];
   let on = rows[0];
-  const place = () => { word.style.transform = `translateY(${on.offsetTop}px)`; };
+  // on a phone "I think" stays pinned and the thoughts pass under it, so it never moves by itself
+  const phone = matchMedia('(max-width: 620px)');
+  const place = () => { word.style.transform = phone.matches ? '' : `translateY(${on.offsetTop}px)`; };
   const pick = (row) => {
     if (row === on) return;
     on.classList.remove('on');
@@ -90,7 +92,12 @@ const jsonLd = graph({
   box.addEventListener('pointerleave', () => { mouse = null; });
   rows.forEach((row) => {
     row.addEventListener('focusin', () => pick(row));
-    row.addEventListener('click', () => { pick(row); settle(); });
+    row.addEventListener('click', () => {
+      pick(row);
+      settle();
+      // remembered with this visit, for browsers that can't say which page you came back from
+      if (phone.matches && row.firstElementChild.pathname) history.replaceState({ thought: row.firstElementChild.pathname }, '');
+    });
   });
   let queued = false;
   const walk = () => {
@@ -98,6 +105,12 @@ const jsonLd = graph({
     if (mouse) {
       const row = document.elementFromPoint(mouse.x, mouse.y)?.closest('li');
       if (row && box.contains(row)) pick(row);
+      return;
+    }
+    if (phone.matches) {
+      // the thought right under "I think" finishes the sentence
+      const line = word.getBoundingClientRect().bottom + 30 - box.getBoundingClientRect().top;
+      pick(rows.findLast((row) => row.offsetTop <= line) ?? rows[0]);
       return;
     }
     // the reading line drifts from the top of the visible list to its bottom, so it is always on screen
@@ -110,16 +123,26 @@ const jsonLd = graph({
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(walk); } }, { passive: true });
   addEventListener('resize', place);
+  word.addEventListener('click', () => { if (phone.matches) scrollTo({ top: 0, behavior: 'smooth' }); });
   // coming back from a post: its line is the one waiting for you
   const restore = () => {
     const from = window['navigation']?.activation?.from?.url;
-    const row = from && rows.find((r) => r.firstElementChild.pathname === new URL(from).pathname);
+    const path = (phone.matches && history.state?.thought) || (from && new URL(from).pathname);
+    const row = path && rows.find((r) => r.firstElementChild.pathname === path);
     if (!row) return;
+    if (phone.matches) { row.scrollIntoView({ behavior: 'instant' }); pick(row); return; }
     const { top, bottom } = row.getBoundingClientRect();
     if (top > bar.offsetHeight && bottom < innerHeight) { pick(row); settle(); }
   };
   settle();
   restore();
+  addEventListener('pageshow', () => {
+    if (!phone.matches) return;
+    // after the browser has put its own scroll position back
+    requestAnimationFrame(() => {
+      if (history.state?.thought) { restore(); history.replaceState(null, ''); } else walk();
+    });
+  });
   addEventListener('pagereveal', restore);
   document.fonts.ready.then(settle);
 })();

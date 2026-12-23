@@ -64,7 +64,10 @@ const topics = [...counts].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] |
     });
     bar.querySelectorAll('.long, .brief').forEach((w) => w.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], 700));
   };
+  // phones keep the full sentence at the top of the page and let it scroll away
+  const phone = matchMedia('(max-width: 620px)');
   const check = () => {
+    if (phone.matches) return;
     const short = bar.classList.contains('short');
     if (!short && scrollY > 48) say(true);
     else if (short && scrollY < 12) say(false);
@@ -75,7 +78,7 @@ const topics = [...counts].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1] |
   addEventListener('resize', () => {
     if (innerWidth === width) return;
     width = innerWidth;
-    size(bar.classList.contains('short'));
+    size(!phone.matches && bar.classList.contains('short'));
   });
-  if (scrollY > 48) size(true);
+  if (scrollY > 48 && !phone.matches) size(true);
 </script>}
