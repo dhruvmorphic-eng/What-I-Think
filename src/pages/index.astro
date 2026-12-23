@@ -97,5 +97,8 @@ const jsonLd = graph({
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(walk); } }, { passive: true });
   addEventListener('resize', place);
-  document.fonts.ready.then(place);
+  // start in place: only later moves glide
+  const settle = () => { word.style.transition = 'none'; place(); void word.offsetTop; word.style.transition = ''; };
+  settle();
+  document.fonts.ready.then(settle);
 </script>
