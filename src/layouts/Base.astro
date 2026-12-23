@@ -124,7 +124,12 @@ const schema = jsonLd ?? graph();
           try { localStorage.setItem('wit-theme', root.dataset.theme); } catch (e) {}
           show();
         };
-        if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(flip);
+        if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          // the whole page changes colour together, header included
+          root.classList.add('flipping');
+          var done = function () { root.classList.remove('flipping'); };
+          document.startViewTransition(flip).finished.then(done, done);
+        }
         else flip();
       });
       show();

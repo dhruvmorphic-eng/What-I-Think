@@ -8,6 +8,9 @@ html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 400 18px/1.6 "Schibsted Grotesk", system-ui, sans-serif; overflow-wrap: break-word; }
 /* a clicked thought glides to the top of its post while the rest of the page melts away */
 .bar { view-transition-name: bar; }
+.flipping .bar { view-transition-name: none; }
+.flipping::view-transition-new(root) { animation: arrive .4s ease-out both; }
+.flipping::view-transition-old(root) { animation: none; }
 .thoughts .on a, .said { view-transition-name: thought; }
 .word { view-transition-name: i-think; }
 ::view-transition-group(*) { animation-duration: .6s; animation-timing-function: cubic-bezier(.3, .9, .2, 1); }
