@@ -1,7 +1,7 @@
 ---
 title: Cursor Is Grok Build Now. Here's How Elon Got There in 8 Months.
 think: "Elon Musk just gets things done"
-seoTitle: "Did Grok Buy Cursor? The SpaceX Timeline"
+seoTitle: "When Did Grok Buy Cursor? The SpaceX Timeline"
 date: 2026-12-01
 updatedDate: 2026-12-20T12:04:28+05:30
 tags: [ai, elon, spacex, cursor]
@@ -23,7 +23,7 @@ sources:
 
 No. **SpaceX was the buyer.** Grok Build is [the name Cursor took on November 30](https://9to5mac.com/2026/11/30/spacex-gives-cursor-a-new-name-and-faster-interface/). If you’re looking for the date your editor changed names, that’s the one.
 
-If you're a developer, you've probably used Cursor. It's one of the most popular AI coding tools out there. Now it lives under the Grok name. I still feel Elon Musk is the craziest, the goatest person ever, because of how fast this whole thing moved. So let me break it down simply.
+If you're a developer, you've probably used Cursor. It's one of the most popular [AI coding tools](/tags/vibe-coding/) out there. Now it lives under the Grok name. I still feel Elon Musk is the craziest, the goatest person ever, because of how fast this whole thing moved. So let me break it down simply.
 
 <span id="the-spacexcursor-acquisition-timeline" aria-hidden="true"></span>
 

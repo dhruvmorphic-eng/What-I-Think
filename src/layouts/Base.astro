@@ -13,7 +13,7 @@ interface Props {
   published?: Date;
   modified?: Date;
   tags?: string[];
-  noindex?: boolean; // utility/error pages only
+  noindex?: boolean; // error pages and topics with one post
   jsonLd?: Record<string, unknown>; // structured data for search engines
   home?: boolean;
   markdown?: string; // site-relative path to a Markdown copy of the page

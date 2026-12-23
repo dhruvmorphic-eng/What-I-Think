@@ -26,14 +26,18 @@ for (const [file, html] of content) {
   const meta = [...html.matchAll(/<meta\b[^>]*>/g)].map((match) => attrs(match[0]));
   assert.equal(links.filter((link) => link.rel === 'canonical').length, 1, `${route}: one canonical`);
   assert.equal(links.find((link) => link.rel === 'canonical').href, url, `${route}: canonical matches built route`);
-  assert.equal(meta.find((item) => item.name === 'robots')?.content.includes('noindex'), false, `${route}: indexable`);
+  // only a topic page listing a single post may (and must) ask search engines to skip it
+  const skipped = meta.find((item) => item.name === 'robots')?.content.includes('noindex');
+  const listed = html.match(/class="post"/g)?.length ?? 0;
+  assert.equal(skipped, route.startsWith('/tags/') && listed < 2, `${route}: indexable`);
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, `${route}: one H1`);
   assert.match(html, /<main\b[^>]*id="main-content"/, `${route}: accessible main landmark`);
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '');
   const description = meta.find((item) => item.name === 'description')?.content;
   assert.ok(title && !titles.has(title), `${route}: unique title`);
   assert.ok(description && !descriptions.has(description), `${route}: unique description`);
-  titles.add(title); descriptions.add(description); canonicalPages.add(url);
+  titles.add(title); descriptions.add(description);
+  if (!skipped) canonicalPages.add(url);
   const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.length, 1, `${route}: one schema graph`);
   const graph = JSON.parse(scripts[0][1])['@graph'];
@@ -161,12 +165,13 @@ for (const [url, links] of navigation) {
   if (url === site + '/' || url.startsWith(site + '/tags/')) {
     for (const post of newest) {
       assert.ok(links.includes(post), url + ': missing recent post ' + post);
-      assert.ok(changes.get(url) >= modifiedPosts.get(post), url + ': stale recent article listing');
+      if (canonicalPages.has(url)) assert.ok(changes.get(url) >= modifiedPosts.get(post), url + ': stale recent article listing');
     }
   }
 }
 assert.deepEqual(reachable, canonicalPages, 'every canonical page is linked from the homepage or a reachable page');
 const redirects = (await readFile(path.join(root, '_redirects'), 'utf8')).split(/\r?\n/);
+assert.ok(redirects.includes('/sitemap.xml /sitemap-index.xml 301'), 'usual sitemap address works');
 for (const alias of ['/feed', '/feed/']) {
   assert.ok(redirects.includes(alias + ' /rss.xml 301'), alias + ': feed alias must redirect to RSS');
 }

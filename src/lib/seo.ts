@@ -2,7 +2,7 @@
 // engines see one consistent author, site and blog across every page.
 export const SITE = 'https://whatithink.blog/';
 export const SITE_NAME = 'What I Think Blog';
-export const SITE_DESCRIPTION = 'What I Think Blog is Dhruv Pradeep’s personal blog about AI tools, startups and work. Read hands-on reviews, coding projects and essays with sources.';
+export const SITE_DESCRIPTION = 'What I Think Blog (whatithink.blog) is Dhruv Pradeep’s personal blog about AI tools, startups and work, with hands-on reviews, essays and sources.';
 export const PERSON_ID = 'https://dhruvpradeep.in/#person';
 export const AUTHOR_URL = `${SITE}about/`;
 export const WEBSITE_ID = `${SITE}#website`;
@@ -30,7 +30,7 @@ export const website = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   name: SITE_NAME,
-  alternateName: ['What I Think', 'whatithink.blog'],
+  alternateName: ['What I Think', 'whatithink', 'whatithink.blog'],
   url: SITE,
   inLanguage: 'en',
   description: SITE_DESCRIPTION,

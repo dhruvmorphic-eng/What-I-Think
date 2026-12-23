@@ -24,9 +24,9 @@ Everyone is building an AI native startup. They call them revolutionising founde
 
 And no one cares about the future of humans. No one cares how bad models could affect them.
 
-The students still going to college and school? They have no idea what is coming for them. Dumb as hell, walking into a future they can't see.
+The students still going to college and school? They have [no idea what is coming for them](/posts/nobody-can-see-2029/). Dumb as hell, walking into a future they can't see.
 
-Big companies like OpenAI, Anthropic and Google are not telling us what is coming ahead or what we should anticipate. In fact, I'm pretty sure they don't have an end goal. At this pace we could hit singularity in no time. And that would really cook us.
+Big companies like OpenAI, Anthropic and Google are not telling us what is coming ahead or what we should anticipate. In fact, I'm pretty sure they don't have an end goal. At this pace we could [hit singularity](/posts/singularity-what-it-is-and-what-we-do/) in no time. And that would really cook us.
 
 We are so close to a global recession. Surely super close to the world going mad.
 

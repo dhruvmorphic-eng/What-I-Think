@@ -56,7 +56,7 @@ So let me say it straight. Video and motion editing as a job is dying. Not in fi
 
 ![@cgtwts on X, Dec 12, 2026: "Video editors watching GPT-6.3 Astra build an entire video in Blender", a stunned trading-floor reaction meme quoting OpenAI's launch post](/images/gpt-63-astra-video-editors-meme-cgtwts.webp)
 
-It's not just editors either. People are building with this every day, and the wrappers are dead. When the base model does the whole thing end to end, the thin layer on top has nothing left to sell.
+It's not just editors either. People are building with this every day, and [the wrappers are dead](/posts/your-startup-is-their-next-feature/). When the base model does the whole thing end to end, the thin layer on top has nothing left to sell.
 
 We are in trouble. I think the next year brings a lot of job losses, and a lot of tension for the people who still have jobs. If this launch doesn't show you where AI is heading, you're not paying attention.
 

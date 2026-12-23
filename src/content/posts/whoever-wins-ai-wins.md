@@ -1,7 +1,7 @@
 ---
 title: "“Whoever Wins AI, Wins” — So Why Does Everyone Feel Like They’re Losing?"
 think: "the rest of us might lose the AI race"
-seoTitle: "Trump’s “Whoever Wins AI, Wins” in Context"
+seoTitle: "“Whoever Wins AI, Wins”: What Trump Meant"
 date: 2026-12-02
 updatedDate: 2026-12-20T12:04:28+05:30
 tags: [ai, anthropic, recession, china]

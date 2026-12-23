@@ -34,10 +34,10 @@ The take, in short paragraphs. ==Two equals signs== highlight a phrase.
 | `think` | **yes** | The claim, worded to follow "I think". See below |
 | `summary` | yes | Opening paragraph, search result text and link description. Must be unique |
 | `date` | yes | With time and `+05:30`. The newest post goes to the top of the homepage |
-| `tags` | yes | At least one. The first tag that isn't `ai` becomes the post's main topic. Describe new topics in `src/lib/topics.ts` |
+| `tags` | yes | At least one, and reuse existing ones where they fit. A topic page with a single post stays out of Google until a second post uses the tag. The first tag that isn't `ai` becomes the post's main topic. Describe new topics in `src/lib/topics.ts` |
 | `sources` | if any | Listed under the post. Their icons appear on the link preview |
 | `portraits` | no | Up to 3 small black-and-white pictures |
-| `seoTitle` | no | A clearer title for search engines. Must be unique |
+| `seoTitle` | recommended | The title Google shows. Put the words people type first, in about 45 characters. Must be unique |
 | `updatedDate` | no | Only after a real edit, never for a typo |
 | `subject` | no | A company the post is about: `name`, `url`, `wordmark`, `icon`. Its logo replaces the portraits on the link preview |
 | `videos` | no | Details of embedded YouTube videos. Copy the pattern in `gpt-6-3-astra-motion-editors.md` |
@@ -121,6 +121,8 @@ npm run preview  # look at it before publishing
 - [ ] New files in `public/favicons/` and `public/images/` are committed with the post
 
 Push to `main` and Cloudflare publishes it in about five minutes. If the build fails there, the current site stays up unchanged.
+
+Link to one or two related posts from words already in the text.
 
 After it's live: resubmit the sitemap in Google Search Console and request indexing for the new address.
 

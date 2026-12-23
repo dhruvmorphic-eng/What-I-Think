@@ -59,7 +59,7 @@ Three names. One rapidly growing category.
 
 I think we're confusing two very different things: building software and building a business.
 
-Tools like Lovable, Replit, Cursor and Claude Code have dramatically reduced the cost of creating software.
+Tools like Lovable, Replit, [Cursor](/posts/cursor-is-grok-build/) and Claude Code have dramatically reduced the cost of creating software.
 
 But they've also reduced the barrier for everyone else to compete with you.
 
