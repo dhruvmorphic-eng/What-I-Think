@@ -99,7 +99,7 @@ const schema = jsonLd ?? graph();
   {home && <h1 class="sr-only">{SITE_NAME}</h1>}
   <Header home={home} />
   <slot />
-  {home && <p class="views" data-nosnippet title="All-time page views, based on Cloudflare analytics."><span id="views-n"></span> reads so far</p>}
+  {home && <p class="views" data-nosnippet title="All-time page views, based on Cloudflare analytics."><span class="badge"><svg viewBox="0 0 28 20" aria-hidden="true"><g class="eye"><path d="M2 10C6 4 10 2 14 2s8 2 12 8c-4 6-8 8-12 8S6 16 2 10Z" /><circle cx="14" cy="10" r="4.6" /><circle class="glint" cx="15.8" cy="8.3" r="1.5" /></g></svg><span><span id="views-n"></span> views</span></span></p>}
   <footer>
     <p>{year} whatithink.blog</p>
   </footer>

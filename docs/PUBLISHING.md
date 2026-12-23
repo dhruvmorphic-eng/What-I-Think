@@ -139,7 +139,7 @@ One look on every page. Values live at the top of `src/styles/global.css`.
 - **Readability first.** If an effect makes text harder to read, drop the effect.
 - **The header is a sentence** whose words are the links, not a menu bar. Tiny characters pop up only when a header word is pointed at (`src/components/Pop.astro`).
 - **The footer** says only "2026 whatithink.blog", with the year kept current automatically.
-- **The read count** sits in the homepage corner, never in the header.
+- **The view count** is a small eye badge in the homepage corner, never in the header.
 - **Motion** must switch off for people who prefer reduced motion.
 - **No email signup.** It was removed on purpose.
 - `/rss.xml` stays plain XML, with no styled feed page.
@@ -158,7 +158,7 @@ The preview renderer keeps its own copy of the colours and font (`src/og/render.
 | Portrait crops | `src/lib/portraits.ts` |
 | Link previews | `src/og/render.ts` |
 | Topic descriptions | `src/lib/topics.ts` |
-| Read counter | `worker/index.js` |
+| View counter | `worker/index.js` |
 | Checks on the finished site | `scripts/check-seo.mjs` |
 
 The checks protect search ranking and consistency. If one fails, fix the page, not the check.
