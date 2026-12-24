@@ -16,13 +16,14 @@ export const GET: APIRoute = async () => {
   // Publication changes topic counts and the latest-post links on every archive.
   // The two latest titles also appear on archives outside their own topics.
   const published = posts.map((p) => p.data.date);
-  // About features the five newest articles and the author bio revised Dec 16.
+  // About features the five newest articles and the author bio revised Dec 24.
   const featured = [...posts].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 5);
   const recent = featured.slice(0, 2).map(modified);
   const pages: { path: string; modified?: string }[] = [
     { path: '', modified: latest(posts.map(modified)) },
-    { path: 'about/', modified: latest([new Date('2026-12-16'), ...featured.map(modified)]) },
+    { path: 'about/', modified: latest([new Date('2026-12-24'), ...featured.map(modified)]) },
     { path: 'topics/', modified: latest(published) },
+    { path: 'brand/', modified: new Date('2026-12-24').toISOString() },
     ...posts.map((p) => ({ path: `posts/${p.id}/`, modified: modified(p).toISOString() })),
     ...tags.map((tag) => ({
       path: `tags/${tag}/`,

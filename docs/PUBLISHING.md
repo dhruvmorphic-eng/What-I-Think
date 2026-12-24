@@ -169,6 +169,8 @@ The preview renderer keeps its own copy of the colours and font (`src/og/render.
 | Homepage list, stepping and "I think" movement | `src/pages/index.astro` |
 | Post page | `src/pages/posts/[slug].astro` |
 | Header sentence | `src/components/Header.astro` |
+| Brand page | `src/pages/brand.astro` |
+| Icon and name files | Drawings in `public/brand/`, then `node scripts/icons.mjs` |
 | Colours, type and spacing | `src/styles/global.css` |
 | Portrait crops | `src/lib/portraits.ts` |
 | Link previews | `src/og/render.ts` |

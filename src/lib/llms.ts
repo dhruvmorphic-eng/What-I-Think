@@ -15,6 +15,7 @@ export const intro = `# ${SITE_NAME} (whatithink.blog)
 - [Dhruv Pradeep, author and co-founder of Cnvrted](${AUTHOR_URL})
 - [Homepage and latest essays](${SITE}/)
 - [Topics](${SITE}/topics/)
+- [Brand: name, colours and font](${SITE}/brand/)
 - [RSS feed](${SITE}/rss.xml)
 - [Full text of all articles](${SITE}/llms-full.txt)
 `;

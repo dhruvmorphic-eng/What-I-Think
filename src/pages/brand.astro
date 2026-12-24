@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import Pop from '../components/Pop.astro';
+import { SITE_NAME, graph, breadcrumbs, SITE, WEBSITE_ID } from '../lib/seo';
+const url = `${SITE}brand/`;
+const description = 'The name, icon, colours, font and characters of What I Think Blog, with files to download.';
+const jsonLd = graph(breadcrumbs([{ name: SITE_NAME, url: SITE }, { name: 'Brand', url }]), {
+  '@type': 'WebPage', '@id': url, url, name: `Brand | ${SITE_NAME}`, description, isPartOf: { '@id': WEBSITE_ID },
+});
+const colours = [
+  { name: 'Cream', hex: '#fbf7f4', use: 'every page' },
+  { name: 'Ink', hex: '#1d1a18', use: 'words and links' },
+  { name: 'Soft', hex: '#6d6763', use: 'quiet words' },
+  { name: 'Line', hex: '#e3dcd7', use: 'thin dividers' },
+];
+const cast = [
+  { who: 'think', name: 'the thinker' },
+  { who: 'dhruv', name: 'Dhruv' },
+  { who: 'topics', name: 'the crowd' },
+  { who: 'x', name: 'the chick' },
+  { who: 'linkedin', name: 'the worker' },
+  { who: 'github', name: 'the cat' },
+] as const;
+---
+<Base title="Brand: Name, Colours and Font" description={description} jsonLd={jsonLd} image="/og/brand.png">
+  <main id="main-content" class="brand">
+    <div class="claim-line">
+      <p class="word">I think</p>
+      <h1 class="said">a blog needs one font and four colours</h1>
+    </div>
+    <p class="lead">This is everything What I Think Blog is made of. If you’re writing about it, take what you need.</p>
+
+    <section>
+      <h2>One name</h2>
+      <div>
+        <p class="mark"><span>whatithink.blog</span><img src="/brand/icon.svg" width="180" height="180" alt="The icon: a round ink face with two cream eyes"></p>
+        <p>Use the name and icon as they are, in ink on cream or cream on ink.</p>
+        <p class="files">Name: <a href="/brand/whatithink-blog.svg" download>SVG</a>, <a href="/brand/whatithink-blog.png" download>PNG</a>. <span>Icon: <a href="/brand/icon.svg" download>SVG</a>, <a href="/brand/icon.png" download>PNG</a>.</span></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Four colours</h2>
+      <div>
+        <ul class="colours">{colours.map(({ name, hex, use }) => <li>
+          <button type="button" class={name.toLowerCase()} data-hex={hex} aria-label={`Copy ${name}, ${hex}`}><b>{name}</b><code>{hex}</code><span>{use}</span></button>
+        </li>)}</ul>
+        <p>Pick a colour to copy it. Every other colour comes from the pictures.</p>
+        <p class="sr-only" role="status" id="copied"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>One font</h2>
+      <div>
+        <p class="letters">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</p>
+        <p><a href="https://fonts.google.com/specimen/EB+Garamond">EB Garamond</a>, in regular weight. Size and space do the work that bold usually does. It’s free to use.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Six characters</h2>
+      <div>
+        <ul class="cast">{cast.map(({ who, name }, i) => <li class="k" style={`--turn: ${i * 2}s`}><Pop who={who} /><span>{name}</span></li>)}</ul>
+        <p>They live behind the words at the top of every page. On a laptop, point at one and somebody pops up.</p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<script>
+  const status = document.getElementById('copied')!;
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.colours button')) {
+    const code = button.querySelector('code')!;
+    const hex = button.dataset.hex!;
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      const done = await navigator.clipboard.writeText(hex).then(() => true, () => false);
+      code.textContent = done ? 'copied' : 'not copied';
+      status.textContent = done ? `${hex} copied` : `Couldn’t copy ${hex}`;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { code.textContent = hex; status.textContent = ''; }, 1400);
+    });
+  }
+</script>
+
+<style is:global>
+  .brand { padding-top: clamp(20px, 5vh, 52px); }
+  .brand .lead { margin: 28px 0 0 var(--col); max-width: 660px; font-size: 25px; }
+  .brand section { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); margin-top: 88px; }
+  .brand h2 { font-size: 25px; line-height: 1.2; letter-spacing: 0; }
+  .brand section p { max-width: 660px; font-size: 22px; }
+  .brand .mark { display: flex; align-items: center; justify-content: space-between; gap: 32px; max-width: none; margin-bottom: 28px; font-size: clamp(48px, 9.4vw, 118px); line-height: 1; letter-spacing: var(--track); white-space: nowrap; }
+  .brand .mark span { margin-top: -.2em; }
+  .brand .mark img { display: block; width: 1.3em; height: 1.3em; margin-right: -.245em; }
+  .brand .files { margin-top: 10px; }
+  .brand .files span { white-space: nowrap; }
+  .brand .files a { display: inline-block; padding: 6px 2px; }
+
+  .colours { display: flex; list-style: none; margin: 0 0 24px; padding: 0; }
+  .colours li { flex: 2; }
+  .colours li:first-child { flex: 4; }
+  .colours li:nth-child(2) { flex: 3; }
+  .colours button { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; height: 280px; padding: 18px 20px; border: 1px solid transparent; border-radius: 0; font: 400 19px/1.35 var(--poster); text-align: left; color: var(--bg); background: var(--fg); cursor: pointer; }
+  .colours b { font-size: 34px; font-weight: 400; line-height: 1.12; letter-spacing: var(--track); }
+  .colours code { font: inherit; }
+  .colours .cream { color: var(--fg); background: var(--bg); border-color: var(--line); }
+  .colours .soft { background: var(--soft); }
+  .colours .line { color: var(--fg); background: var(--line); }
+
+  .brand .letters { max-width: none; margin: -.16em 0 24px; font-size: clamp(36px, 5.6vw, 66px); line-height: 1.16; letter-spacing: var(--track); word-spacing: .12em; }
+
+  /* the characters take turns to move, so only one is ever busy */
+  .cast { display: grid; grid-template-columns: repeat(6, 1fr); gap: 32px 16px; list-style: none; margin: 0 0 28px; padding: 0; font-size: 19px; }
+  .cast .k { display: block; color: var(--soft); }
+  .cast .pop { position: static; display: block; width: 88px; height: 88px; margin: 0 0 14px; clip-path: none; }
+  .cast .pop svg { transform: none; }
+  .cast .eyes { animation: look 6s calc(var(--turn) * .7) infinite; }
+  .cast :is(.wave, .wing, .tail) { animation: wave-turn 12s var(--turn) ease-in-out infinite; }
+  .cast .wave { transform-origin: 23px 27px; }
+  .cast .wing { transform-origin: 7px 22px; }
+  .cast .wing.right { transform-origin: 25px 22px; animation-name: flap-turn; }
+  .cast .tail { transform-origin: 23px 30px; }
+  .cast .case { transform-origin: 30px 32px; animation: hop-turn 12s var(--turn) ease-out infinite; }
+  .cast .puff { animation: puff-turn 12s var(--turn) ease-out infinite; }
+  @keyframes wave-turn { 0%, 16%, 100% { transform: none; } 3%, 9% { transform: rotate(-9deg); } 6%, 12% { transform: rotate(13deg); } }
+  @keyframes flap-turn { 0%, 16%, 100% { transform: none; } 3%, 9% { transform: rotate(9deg); } 6%, 12% { transform: rotate(-13deg); } }
+  @keyframes hop-turn { 0%, 5%, 10%, 100% { transform: none; } 2.5%, 7.5% { transform: translateY(-3px) rotate(-6deg); } }
+  @keyframes puff-turn { 0%, 16%, 100% { opacity: 1; transform: none; } 5% { opacity: 0; transform: translate(1px, -2px); } 6% { opacity: 0; transform: translate(-4px, 5px); } }
+
+  @media (max-width: 860px) {
+    .cast { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .brand { padding-top: 8px; }
+    .brand .lead { margin: 22px 0 0; font-size: 23px; }
+    .brand section { display: block; margin-top: 64px; }
+    .brand h2 { margin-bottom: 18px; color: var(--soft); }
+    .brand section p { font-size: 21px; }
+    .brand .mark { display: block; margin-bottom: 20px; font-size: 13.6vw; }
+    .brand .mark span { display: block; margin: 0 0 24px; }
+    .brand .mark img { width: 112px; height: 112px; margin: -21px 0 -21px -21px; }
+    .colours { display: block; }
+    .colours button { height: 104px; padding: 12px 16px; }
+    .colours li:first-child button { height: 150px; }
+    .colours b { font-size: 30px; }
+    .cast .pop { width: 72px; height: 72px; }
+  }
+</style>
