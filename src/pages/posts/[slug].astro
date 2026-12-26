@@ -98,7 +98,7 @@ const jsonLd = graph(
       {same ? <h1 class="said post-title">{thinkOf(post)}</h1> : <p class="said">{thinkOf(post)}</p>}
     </div>
     {!same && <h1 class="post-title">{post.data.title}</h1>}
-    <p class="post-date"><time datetime={post.data.date.toISOString()}>{day(post.data.date)}</time> by <a rel="author" href="/about/">Dhruv Pradeep</a>{section && <> in <a href={section.url}>{section.name}</a></>}{post.data.updatedDate && <>, updated <time datetime={post.data.updatedDate.toISOString()}>{day(post.data.updatedDate)}</time></>}</p>
+    <p class="post-date"><time datetime={post.data.date.toISOString()}>{day(post.data.date)}</time> by <a rel="author" href="/dhruv-pradeep/">Dhruv Pradeep</a>{section && <> in <a href={section.url}>{section.name}</a></>}{post.data.updatedDate && <>, updated <time datetime={post.data.updatedDate.toISOString()}>{day(post.data.updatedDate)}</time></>}</p>
     {subject && <p class="subject">
       <span>About</span>
       <a href={subject.url} target="_blank" rel="noopener" aria-label={`${subject.name} official website`}>
@@ -146,7 +146,7 @@ const jsonLd = graph(
     <ul>{related.map((p) => <li><a href={`/posts/${p.id}/`}><span class="claim">{thinkOf(p)}</span></a><p>{p.data.seoTitle ?? p.data.title}</p></li>)}</ul>
   </section>}
   <aside class="author-note" aria-label="About the author">
-    <p>Written by <a href="/about/">Dhruv Pradeep</a>. Personal views on AI, tech and the news, with sources linked above.</p>
+    <p>Written by <a href="/dhruv-pradeep/">Dhruv Pradeep</a>. Personal views on AI, tech and the news, with sources linked above.</p>
   </aside>
   </main>
 </Base>

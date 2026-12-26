@@ -14,7 +14,7 @@ short. sourced. opinionated. one idea per post.
 
 [![views (all-time)](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwhatithink.blog%2Fapi%2Fviews&query=%24.views&label=views&color=000&labelColor=333&style=for-the-badge&logo=eye&logoColor=fff&cacheSeconds=1800)](https://whatithink.blog)
 
-[**🌐 whatithink.blog**](https://whatithink.blog) &nbsp;·&nbsp; [📡 RSS](https://whatithink.blog/rss.xml) &nbsp;·&nbsp; [🤖 llms.txt](https://whatithink.blog/llms.txt) &nbsp;·&nbsp; [🧑‍💻 about](https://whatithink.blog/about/)
+[**🌐 whatithink.blog**](https://whatithink.blog) &nbsp;·&nbsp; [📡 RSS](https://whatithink.blog/rss.xml) &nbsp;·&nbsp; [🤖 llms.txt](https://whatithink.blog/llms.txt) &nbsp;·&nbsp; [🧑‍💻 Dhruv Pradeep](https://whatithink.blog/dhruv-pradeep/)
 
 ![Astro](https://img.shields.io/badge/Astro_5-000?style=for-the-badge&logo=astro&logoColor=fff)
 ![Markdown](https://img.shields.io/badge/posts-Markdown-000?style=for-the-badge&logo=markdown&logoColor=fff)

@@ -64,8 +64,8 @@ for (const [file, html] of content) {
   const author = graph.find((node) => node['@type'] === 'Person');
   assert.ok(author, `${route}: author entity`);
   assert.equal(author.name, 'Dhruv Pradeep');
-  assert.equal(author.url, `${site}/about/`, `${route}: author points to local profile`);
-  if (route === '/about/') {
+  assert.equal(author.url, `${site}/dhruv-pradeep/`, `${route}: author points to local profile`);
+  if (route === '/dhruv-pradeep/') {
     const profile = graph.find((node) => node['@type'] === 'ProfilePage');
     assert.equal(profile?.mainEntity['@id'], author['@id'], 'profile identifies the article author');
     assert.match(html, /<h1\b[^>]*>Dhruv Pradeep<\/h1>/, 'profile has a visible author heading');
@@ -212,7 +212,7 @@ for (const url of canonicalPages) {
   const md = url.slice(0, -1) + '.md';
   assert.ok(llms.includes('](' + md + ')'), 'direct link to ' + md);
   const body = await readFile(path.join(root, new URL(md).pathname), 'utf8');
-  assert.ok(body.includes('[Dhruv Pradeep](' + site + '/about/)'), md + ': author link');
+  assert.ok(body.includes('[Dhruv Pradeep](' + site + '/dhruv-pradeep/)'), md + ': author link');
   assert.doesNotMatch(body, /<button|<figure|<span id=|<div class="yt"|\]\(\//, md);
 }
 console.log(`SEO checks passed: ${pages.length} HTML pages, ${sitemapUrls.length} sitemap URLs, ${internalLinks} local links/assets/anchors, valid JSON-LD and feed coverage.`);

@@ -37,7 +37,7 @@ const jsonLd = graph(
     <nav aria-label="Breadcrumb"><a href="/">{SITE_NAME}</a> / <a href="/topics/">topics</a> / <span>{topic.title}</span></nav>
     <h1 class="page-title">{topic.title}</h1>
     <p class="topic-intro">{topic.intro}</p>
-    <p class="post-date">{posts.length} {posts.length === 1 ? 'thought' : 'thoughts'} by <a href="/about/">Dhruv Pradeep</a></p>
+    <p class="post-date">{posts.length} {posts.length === 1 ? 'thought' : 'thoughts'} by <a href="/dhruv-pradeep/">Dhruv Pradeep</a></p>
     <ul class="posts">
       {posts.map((p) => <li class="post">
         <time datetime={p.data.date.toISOString()}>{day(p.data.date)}</time>

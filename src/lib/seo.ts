@@ -4,7 +4,7 @@ export const SITE = 'https://whatithink.blog/';
 export const SITE_NAME = 'What I Think Blog';
 export const SITE_DESCRIPTION = 'What I Think Blog (whatithink.blog) is Dhruv Pradeep’s personal blog about AI tools, startups and work, with hands-on reviews, essays and sources.';
 export const PERSON_ID = 'https://dhruvpradeep.in/#person';
-export const AUTHOR_URL = `${SITE}about/`;
+export const AUTHOR_URL = `${SITE}dhruv-pradeep/`;
 export const WEBSITE_ID = `${SITE}#website`;
 export const BLOG_ID = `${SITE}#blog`;
 
@@ -14,15 +14,23 @@ export const person = {
   name: 'Dhruv Pradeep',
   url: AUTHOR_URL,
   mainEntityOfPage: { '@id': AUTHOR_URL },
-  description: 'Dhruv Pradeep is the author of What I Think Blog, a personal blog about AI, technology and the news, and co-founder and CEO of Cnvrted.',
+  description: 'Dhruv Pradeep is a founder and writer from Bengaluru, India. He is the co-founder and CEO of Cnvrted and the author of What I Think Blog, a personal blog about AI, technology and the news.',
   jobTitle: 'Co-founder & CEO',
   worksFor: { '@type': 'Organization', name: 'Cnvrted', url: 'https://www.cnvrted.com/' },
-  image: { '@type': 'ImageObject', url: `${SITE}images/dhruv-pradeep-960.webp`, width: 960, height: 1200 },
+  // one photo in the shapes search results use: portrait, square and wide
+  image: [['dhruv-pradeep-960', 1200], ['dhruv-pradeep-square', 960], ['dhruv-pradeep-wide', 540]].map(([file, height]) => ({
+    '@type': 'ImageObject', url: `${SITE}images/${file}.webp`, contentUrl: `${SITE}images/${file}.webp`, width: 960, height, caption: 'Dhruv Pradeep',
+  })),
+  homeLocation: { '@type': 'Place', name: 'Bengaluru, India' },
+  knowsAbout: ['Artificial intelligence', 'AI agents', 'Startups'],
   sameAs: [
     'https://dhruvpradeep.in/',
     'https://www.linkedin.com/in/dhruvprad/',
     'https://github.com/dhruvmorphic-eng',
     'https://x.com/dhruvprad',
+    'https://www.instagram.com/dhruvprad/',
+    'https://medium.com/@dhruvpradeep',
+    'https://www.crunchbase.com/person/dhruv-pradeep',
   ],
 };
 

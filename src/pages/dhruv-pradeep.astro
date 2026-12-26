@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { SITE_NAME, graph, breadcrumbs, SITE, AUTHOR_URL as url, PERSON_ID, WEBSITE_ID, person } from '../lib/seo';
+const description = 'Dhruv Pradeep is the co-founder and CEO of Cnvrted and the author of What I Think Blog. Read who he is, what he’s building, his latest posts and links.';
+// revised by hand when the words on this page change; the newest posts below move it on by themselves
+const revised = new Date('2026-12-26T12:00:00+05:30');
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 5);
+const modified = new Date(Math.max(revised.valueOf(), ...posts.map((post) => post.data.date.valueOf())));
+const jsonLd = graph(breadcrumbs([{ name: SITE_NAME, url: SITE }, { name: 'Dhruv Pradeep', url }]), {
+  '@type': 'ProfilePage', '@id': url, url, name: `Dhruv Pradeep, author of ${SITE_NAME}`, description,
+  dateCreated: '2026-12-06T14:42:46+05:30', dateModified: modified.toISOString(),
+  mainEntity: { '@id': PERSON_ID }, about: { '@id': PERSON_ID }, isPartOf: { '@id': WEBSITE_ID },
+  primaryImageOfPage: person.image[0],
+  hasPart: posts.map((post) => ({
+    '@type': 'BlogPosting', '@id': `${SITE}posts/${post.id}/#post`,
+    headline: post.data.title, url: `${SITE}posts/${post.id}/`,
+    datePublished: post.data.date.toISOString(), author: { '@id': PERSON_ID },
+  })),
+});
+---
+<Base title="Dhruv Pradeep, Founder & Writer" description={description} image="/og/dhruv-pradeep.jpg" imageAlt="Dhruv Pradeep, co-founder of Cnvrted and author of What I Think Blog" jsonLd={jsonLd}>
+  <main id="main-content">
+    {/* the same sentence as the rest of the blog, finished with a name */}
+    <header class="hero">
+      <div class="claim-line">
+        <p class="word">I am</p>
+        <h1 class="said">Dhruv Pradeep</h1>
+      </div>
+    </header>
+    <article class="prose">
+      <div class="author">
+        <figure>
+          <img src="/images/dhruv-pradeep-960.webp" srcset="/images/dhruv-pradeep-480.webp 480w, /images/dhruv-pradeep-960.webp 960w" sizes="(max-width: 620px) 60vw, 220px" width="960" height="1200" alt="Dhruv Pradeep, co-founder and CEO of Cnvrted and author of What I Think Blog" fetchpriority="high" decoding="async">
+        </figure>
+        <p>Co-founder and CEO of <a href="https://www.cnvrted.com/">Cnvrted</a>.<br>Author of <a href="/">{SITE_NAME}</a>.<br>Bengaluru, India.</p>
+      </div>
+      <h2>Who is Dhruv Pradeep?</h2>
+      <p>I’m Dhruv Pradeep, a founder and writer from Bengaluru. I left Manipal after my first semester, worked in marketing at Morphic, and now I’m building Cnvrted. We make <a href="https://memularity.com/">Memularity</a>, a memory layer for AI agents.</p>
+      <p>I like building small things too. When I kept missing permission prompts in Claude Code, I made <a href="/posts/pixel-buddy-built-without-a-keyboard/">Pixel Buddy</a> to show me when it needed my attention. The <a href="https://github.com/dhruvmorphic-eng/claude-buddy">code is on GitHub</a>.</p>
+      <h2>What I Think Blog, by Dhruv Pradeep</h2>
+      <p><a href="/">What I Think Blog</a> is where I say what I think about <a href="/tags/ai/">artificial intelligence</a>, <a href="/tags/startups/">startups</a>, <a href="/tags/jobs/">jobs</a> and <a href="/tags/politics/">politics</a>. Every post is one opinion, with links to the reporting or research I used. Here are the newest ones, or browse <a href="/topics/">all topics</a>.</p>
+      <ul>{posts.map((post) => <li><a href={`/posts/${post.id}/`}>{post.data.seoTitle ?? post.data.title}</a></li>)}</ul>
+      <h2>Find Dhruv Pradeep online</h2>
+      <ul>
+        <li><a rel="me" href="https://dhruvpradeep.in/">dhruvpradeep.in</a>, my personal website</li>
+        <li><a rel="me" href="https://www.linkedin.com/in/dhruvprad/">Dhruv Pradeep on LinkedIn</a></li>
+        <li><a rel="me" href="https://x.com/dhruvprad">@dhruvprad on X</a></li>
+        <li><a rel="me" href="https://github.com/dhruvmorphic-eng">Dhruv Pradeep on GitHub</a></li>
+        <li><a rel="me" href="https://www.instagram.com/dhruvprad/">@dhruvprad on Instagram</a></li>
+        <li><a rel="me" href="https://medium.com/@dhruvpradeep">Dhruv Pradeep on Medium</a></li>
+        <li><a href="https://www.crunchbase.com/person/dhruv-pradeep">Dhruv Pradeep on Crunchbase</a></li>
+      </ul>
+      <h2>Corrections</h2>
+      <p>My opinions and predictions are personal views. If a post changes, its updated date appears under the title. Found a mistake? <a href="https://x.com/dhruvprad">Tell me on X</a> with the post’s link and a source.</p>
+      <p>Follow new posts with the <a href="/rss.xml">RSS feed</a>. Writing about this blog? Its name, colours and font are on the <a href="/brand/">brand page</a>.</p>
+    </article>
+  </main>
+</Base>

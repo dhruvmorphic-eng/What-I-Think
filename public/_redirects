@@ -1,5 +1,7 @@
 /feed /rss.xml 301
 /feed/ /rss.xml 301
 /sitemap.xml /sitemap-index.xml 301
-/about /about/ 301
+/about /dhruv-pradeep/ 301
+/about/ /dhruv-pradeep/ 301
+/dhruv-pradeep /dhruv-pradeep/ 301
 /topics /topics/ 301

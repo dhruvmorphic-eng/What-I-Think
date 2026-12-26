@@ -158,3 +158,16 @@ export async function homeImage(portraits: Portrait[]): Promise<Buffer> {
   ${type(PAD, H - 56, 34, SOFT, 'Dhruv Pradeep, thinking out loud')}
   ${type(W - PAD, H - 56, 34, FG, 'whatithink.blog', 'text-anchor="end"')}`);
 }
+
+// the author's page: "I am Dhruv Pradeep" beside his photo, which fills the right edge
+export async function personImage(): Promise<Buffer> {
+  const wide = 504, size = 128, x = PAD, room = W - wide;
+  const photo = await sharp(path.join(process.cwd(), 'public/images/dhruv-pradeep-960.webp')).resize(wide, H).toBuffer();
+  const words = new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${BG}"/>
+  ${type(x, 56 + size * .82, size, SOFT, 'I am', tight(size))}
+  ${type(x, 312, size, FG, 'Dhruv', tight(size))}
+  ${type(x + size * .55, 312 + size * 1.08, size, FG, 'Pradeep', tight(size))}
+  <rect x="${x}" y="${H - 122}" width="${room - PAD * 2}" height="2" fill="${LINE}"/>
+  ${type(x, H - 56, 31, SOFT, 'Author of What I Think Blog')}</svg>`, { font }).render().asPng();
+  return sharp(words).composite([{ input: photo, left: room, top: 0 }]).flatten({ background: BG }).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
+}
