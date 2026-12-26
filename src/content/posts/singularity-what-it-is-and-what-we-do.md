@@ -55,7 +55,7 @@ That loop is called **recursive self-improvement**. It’s one way we might reac
 
 ## When could the AI singularity happen?
 
-Nobody knows. A [survey of 2,778 AI researchers](https://arxiv.org/abs/2401.02843) put the odds of machines outperforming humans at every task at 50% by 2047, assuming scientific progress continues uninterrupted. That’s a forecast about what machines can do. The survey didn’t put a date on a runaway cycle of AI improving itself.
+Nobody knows. A [survey of 2,778 AI researchers](https://arxiv.org/abs/2401.02843) put the odds of machines outperforming humans at every task at 50% by 2047, assuming scientific progress continues uninterrupted. That’s a forecast about what machines can do. The survey didn’t put a date on a [runaway cycle of AI improving itself](/posts/ai-predictions-2027/).
 
 You can feel the uncertainty long before that happens. Take [what Sam Altman said about predicting 2029](/posts/nobody-can-see-2029/) and try picking a degree today.
 

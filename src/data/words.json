@@ -62,5 +62,7 @@
   {"word": "takeaway", "kind": "noun", "meaning": "The main thing to remember.", "forms": ["takeaways"]},
   {"word": "freaking", "kind": "adverb", "meaning": "Very, said with strong feeling."},
   {"word": "replaceable", "kind": "adjective", "meaning": "Able to be swapped for something or someone else."},
+  {"word": "RSI", "kind": "noun", "meaning": "Recursive self-improvement: an AI that keeps making itself better."},
+  {"word": "come", "kind": "verb", "meaning": "To move toward a place, or to arrive.", "forms": ["comes", "coming", "came"]},
   {"word": "cursor", "kind": "noun", "meaning": "The pointer that shows where you are on a screen. Also the name of an AI code editor."}
 ]
