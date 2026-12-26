@@ -25,6 +25,7 @@ export const person = {
   knowsAbout: ['Artificial intelligence', 'AI agents', 'Startups'],
   sameAs: [
     'https://dhruvpradeep.in/',
+    'https://www.cnvrted.com/dhruv-pradeep',
     'https://www.linkedin.com/in/dhruvprad/',
     'https://github.com/dhruvmorphic-eng',
     'https://x.com/dhruvprad',
