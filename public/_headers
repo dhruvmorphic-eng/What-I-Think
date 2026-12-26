@@ -30,3 +30,7 @@
 /words/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
   X-Robots-Tag: noindex
+
+# a post fetched ahead of a tap opens from the browser's memory, then refreshes behind the scenes
+/posts/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=600

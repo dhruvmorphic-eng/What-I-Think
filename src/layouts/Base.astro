@@ -84,15 +84,15 @@ const schema = jsonLd ?? graph();
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  {/* hold the first frame until the big sentence is parsed, so page transitions have something to land on */}
-  <style is:inline>@view-transition { navigation: auto; }</style>
+  {/* wide screens glide between pages, and hold the first frame so the glide has something to land on; phones just open the page */}
+  <style is:inline>@media (min-width: 621px) { @view-transition { navigation: auto; } }</style>
   <script is:inline>
     // a browser may cancel the glide between pages (the page still opens); that is not an error worth logging
     addEventListener('unhandledrejection', function (e) {
       if (e.reason instanceof DOMException && /^Transition was /.test(e.reason.message)) e.preventDefault();
     });
   </script>
-  {(home || type === 'article') && <link rel="expect" href={home ? '#latest' : '#claim'} blocking="render">}
+  {(home || type === 'article') && <link rel="expect" href={home ? '#latest' : '#claim'} blocking="render" media="(min-width: 621px)">}
   <script type="speculationrules" is:inline>{"prefetch":[{"where":{"href_matches":"/posts/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body data-home={home ? '' : undefined}>

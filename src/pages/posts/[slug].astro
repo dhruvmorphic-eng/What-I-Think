@@ -106,11 +106,17 @@ const jsonLd = graph(
         <img src={subject.wordmark} alt={`${subject.name} logo`} width="243" height="59" />
       </a>
     </p>}
-    <p class="listen" hidden>
+    <p class="listen">
       <button type="button" class="listen-play">&#9654; Listen &middot; {minutes} min</button>
       <button type="button" class="listen-stop" hidden>&#9632; Stop</button>
-      <span class="look-up" hidden>Double-click any word for its meaning</span>
+      <span class="look-up">Double-click any word for its meaning</span>
     </p>
+    <noscript><style>.listen { display: none; }</style></noscript>
+    {/* settled before the first frame, so the text below never jumps */}
+    <script is:inline>
+      if (!window.speechSynthesis) document.querySelector('.listen-play').hidden = true;
+      if (matchMedia('(hover: none)').matches) document.querySelector('.look-up').textContent = 'Double-tap any word for its meaning';
+    </script>
   </header>
 
   <article id="post">
@@ -177,7 +183,6 @@ const jsonLd = graph(
   const title = document.querySelector<HTMLElement>('.post-title');
 
   if (synth && box && play && stop && body && title) {
-    box.hidden = false;
     const label = play.textContent ?? '';
     let state: 'idle' | 'playing' | 'paused' = 'idle';
     let queue: string[] = [];
@@ -309,14 +314,8 @@ const jsonLd = graph(
   type Entry = [string, string, number, string[]];
   const note = document.querySelector<HTMLElement>('.meaning');
   const main = document.querySelector<HTMLElement>('#main-content');
-  const hint = document.querySelector<HTMLElement>('.look-up');
 
   if (note && main) {
-    const row = hint?.parentElement;
-    if (hint && row) {
-      if (matchMedia('(hover: none)').matches) hint.textContent = 'Double-tap any word for its meaning';
-      hint.hidden = row.hidden = false;
-    }
     let file: Promise<Record<string, Entry[]>> | undefined;
     const load = () => (file ??= fetch(note.dataset.words!).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((data) => data.words)
       .catch((error) => { file = undefined; throw error; }));

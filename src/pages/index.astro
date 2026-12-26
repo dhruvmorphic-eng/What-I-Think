@@ -52,7 +52,7 @@ const jsonLd = graph({
       <p class="word" aria-hidden="true">I think</p>
       <ul>
         {lines.map(({ post, pics, step, ends }, i) => (
-          <li class:list={[i === 0 && 'on', ends && 'ends', step === 0 && 'starts']} style={`--step: ${step}`}><a href={`/posts/${post.id}/`}><span class="line">{thinkOf(post)}</span>{pics.length > 0 && <span class="pics" aria-hidden="true">{pics.map((_, n) => <img src={`/portraits/${post.id}-${n + 1}.webp`} alt="" width="187" height="240" />)}</span>}</a></li>
+          <li class:list={[i === 0 && 'on', ends && 'ends', step === 0 && 'starts']} style={`--step: ${step}`}><a href={`/posts/${post.id}/`}><span class="line">{thinkOf(post)}</span>{pics.length > 0 && <span class="pics" aria-hidden="true">{pics.map((_, n) => <img src={`/portraits/${post.id}-${n + 1}.webp`} alt="" width="187" height="240" loading={n ? 'lazy' : undefined} />)}</span>}</a></li>
         ))}
         {/* the last line of the poem: "I think" lands on it at the very end */}
         <li class="end"><span class="line">that’s all, for now</span></li>
@@ -68,7 +68,7 @@ const jsonLd = graph({
   const bar = document.querySelector('.bar');
   const rows = [...box.querySelectorAll('li')];
   let on = rows[0];
-  // on a phone "I think" stays pinned and the thoughts pass under it, so it never moves by itself
+  // a phone gets a plain list: "I think" is pinned by CSS and nothing here runs while you scroll
   const phone = matchMedia('(max-width: 620px)');
   const place = () => { word.style.transform = phone.matches ? '' : `translateY(${on.offsetTop}px)`; };
   const pick = (row) => {
@@ -92,12 +92,7 @@ const jsonLd = graph({
   box.addEventListener('pointerleave', () => { mouse = null; });
   rows.forEach((row) => {
     row.addEventListener('focusin', () => pick(row));
-    row.addEventListener('click', () => {
-      pick(row);
-      settle();
-      // remembered with this visit, for browsers that can't say which page you came back from
-      if (phone.matches && row.firstElementChild.pathname) history.replaceState({ thought: row.firstElementChild.pathname }, '');
-    });
+    row.addEventListener('click', () => { pick(row); settle(); });
   });
   let queued = false;
   const walk = () => {
@@ -105,12 +100,6 @@ const jsonLd = graph({
     if (mouse) {
       const row = document.elementFromPoint(mouse.x, mouse.y)?.closest('li');
       if (row && box.contains(row)) pick(row);
-      return;
-    }
-    if (phone.matches) {
-      // the thought right under "I think" finishes the sentence
-      const line = word.getBoundingClientRect().bottom + 46 - box.getBoundingClientRect().top;
-      pick(rows.findLast((row) => row.offsetTop <= line) ?? rows[0]);
       return;
     }
     // the reading line drifts from the top of the visible list to its bottom, so it is always on screen
@@ -121,29 +110,31 @@ const jsonLd = graph({
     const at = bar.offsetHeight + 40 + done * (tall - bar.offsetHeight - 150) - top;
     pick(rows.findLast((row) => row.offsetTop <= at) ?? rows[0]);
   };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(walk); } }, { passive: true });
+  addEventListener('scroll', () => { if (!queued && !phone.matches) { queued = true; requestAnimationFrame(walk); } }, { passive: true });
   addEventListener('resize', place);
-  word.addEventListener('click', () => { if (phone.matches) scrollTo({ top: 0, behavior: 'smooth' }); });
   // coming back from a post: its line is the one waiting for you
   const restore = () => {
+    if (phone.matches) return; // the browser already puts you back where you were
     const from = window['navigation']?.activation?.from?.url;
-    const path = (phone.matches && history.state?.thought) || (from && new URL(from).pathname);
+    const path = from && new URL(from).pathname;
     const row = path && rows.find((r) => r.firstElementChild.pathname === path);
     if (!row) return;
-    if (phone.matches) { row.scrollIntoView({ behavior: 'instant' }); pick(row); return; }
     const { top, bottom } = row.getBoundingClientRect();
     if (top > bar.offsetHeight && bottom < innerHeight) { pick(row); settle(); }
   };
   settle();
   restore();
-  addEventListener('pageshow', () => {
-    if (!phone.matches) return;
-    // after the browser has put its own scroll position back
-    requestAnimationFrame(() => {
-      if (history.state?.thought) { restore(); history.replaceState(null, ''); } else walk();
-    });
-  });
   addEventListener('pagereveal', restore);
   document.fonts.ready.then(settle);
+
+  // phones fetch the posts on screen ahead of time, so a tap opens from memory (public/_headers keeps them fresh)
+  if (phone.matches && !navigator.connection?.saveData) addEventListener('load', () => {
+    const seen = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      seen.unobserve(target);
+      fetch(target.href, { priority: 'low' }).catch(() => {});
+    }));
+    box.querySelectorAll('li a').forEach((link) => seen.observe(link));
+  });
 })();
 </script>

@@ -152,7 +152,7 @@ One look on every page. Values live at the top of `src/styles/global.css`.
 - **Minimal.** No accent colours, cards, shadows or gradients. Colour comes only from pictures inside posts, the photo of Dhruv and small icons.
 - **Readability first.** If an effect makes text harder to read, drop the effect.
 - **The header is a sentence** whose words are the links, not a menu bar. Tiny characters pop up only when a header word is pointed at (`src/components/Pop.astro`).
-- **Phones (620px and narrower) are simpler.** On the homepage "I think" is pinned at the top and never moves; the thoughts scroll up to it, and the one under it is dark. Nothing tilts, indents or changes size while someone scrolls. Keep it that way.
+- **Phones (620px and narrower) are a plain list.** "I think" is pinned at the top, every thought is dark, and each has at most one small portrait beside it. Nothing snaps, fades, highlights or moves while someone scrolls, pages open without an animation, and the posts on screen are fetched ahead of the tap. Keep it that way.
 - **The footer** says only "2026 whatithink.blog", with the year kept current automatically.
 - **The view count** is a fine-line eye and "5.48k reads so far" in soft grey, with no box, in the homepage corner, never in the header.
 - **Motion** must switch off for people who prefer reduced motion.

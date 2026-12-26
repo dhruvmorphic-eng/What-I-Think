@@ -1,5 +1,5 @@
 /* A poem in serif: lines step to the right, with small portraits. "I think" lives in the left column. */
-:root { --bg: #fbf7f4; --fg: #1d1a18; --soft: #6d6763; --line: #e3dcd7; --poster: "EB Garamond", Garamond, Georgia, serif; --track: -.03em; color-scheme: light; }
+:root { --bg: #fbf7f4; --fg: #1d1a18; --soft: #6d6763; --line: #e3dcd7; --poster: "EB Garamond", "Garamond Georgia", "Garamond Noto", "Garamond Times", Georgia, serif; --track: -.03em; color-scheme: light; }
 
 * { box-sizing: border-box; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
@@ -238,24 +238,22 @@ main > .toc h2 { font-size: 27px; }
   .bar.short { padding: 12px 0; font-size: 19px; line-height: 1.5; }
   .say { text-wrap: wrap; }
   .topics ul { columns: auto; max-height: 74dvh; overflow-y: auto; }
-  /* phones: "I think" is pinned at the top and never moves; your thumb pulls the thoughts up to it, one finishing the sentence at a time */
-  .screen { --say: clamp(33px, 10.2vw, 44px); --pin: calc(var(--say) * 1.1 + 20px); }
+  /* phones: a plain list under a pinned "I think". Nothing snaps, fades or moves by itself, so it scrolls like paper */
+  .screen { --say: clamp(27px, 7.6vw, 34px); }
   .thoughts, .claim-line { padding-left: 0; line-height: 1.1; }
   .word { position: static; transition: none; }
-  [data-home] .bar { position: relative; scroll-snap-align: start; }
+  [data-home] .bar { position: relative; }
   .thoughts { padding-top: 4px; }
-  .thoughts .word { position: sticky; z-index: 3; padding: 14px 0 6px; background: var(--bg); }
-  .thoughts li, .thoughts .ends { padding: 0 0 34px; }
-  .thoughts li { animation: none; scroll-snap-align: start; }
-  .thoughts li a, .thoughts .end { padding: 0; }
+  .thoughts .word { position: sticky; z-index: 3; padding: 12px 0 8px; background: var(--bg); }
+  .thoughts li, .thoughts .ends { padding: 0; animation: none; transition: none; color: var(--fg); }
+  .thoughts li a { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 12px 0; }
+  .thoughts .end { margin-top: 0; padding: 12px 0; color: var(--soft); }
   .thoughts li:not(.ends) + .end { margin-top: 0; }
-  .thoughts .end { min-height: calc(100lvh - var(--pin) - 128px); }
-  .thoughts .end .line { position: sticky; top: var(--pin); }
-  .pics { margin-top: 14px; }
-  .pics img { height: 84px; opacity: .45; transition: opacity .25s; }
-  .on .pics img { opacity: 1; }
-  html:has([data-home]) { scroll-snap-type: y proximity; scroll-padding-top: calc(clamp(33px, 10.2vw, 44px) * 1.1 + 20px); }
-  [data-home] .views { margin-top: 0; }
+  /* one small portrait beside the thought; the rest wait inside the post */
+  .pics, .starts .pics { flex: none; margin: 4px 0 0; }
+  .pics img { height: 60px; }
+  .pics img + img { display: none; }
+  [data-home] .views { margin-top: 48px; }
   .claim-line .word { padding: 6px 0 0; }
   .claim-line .said { padding: 0; }
   article, .related, .author-note, .hero > :not(.claim-line) { margin-left: 0; }

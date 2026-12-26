@@ -8,6 +8,8 @@ export default defineConfig({
   trailingSlash: 'always',
   // Preserve spaces between inline elements across the Astro 7 migration.
   compressHTML: true,
+  // the styles travel inside each page: one less trip before a phone can show anything
+  build: { inlineStylesheets: 'always' },
   markdown: {
     processor: unified({ remarkPlugins: [remarkHighlight, remarkImageSize] }),
   },

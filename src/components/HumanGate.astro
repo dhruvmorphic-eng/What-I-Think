@@ -21,6 +21,8 @@ const SITE_KEY = '0x4AAAAAAGnn5zd9-dj3Ji3Y';
 <script is:inline define:vars={{ siteKey: SITE_KEY }}>
   (function () {
     var force = /[?&]gate=1\b/.test(location.search);
+    // it is only decoration: on a phone it costs a download and makes the end of the page jump
+    if (!force && matchMedia('(max-width: 620px)').matches) return;
     try { if (!force && sessionStorage.getItem('wit-human')) return; } catch (e) {}
 
     var gate = document.createElement('div');
